@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INFORME Mazz Manager© TRADER - PREMARKET 01/12/2026</title>
+    <title>INFORME Mazz Manager© TRADER - PREMARKET 02/12/2026</title>
 
     <!-- SEO GENERAL & META ESTRATÉGICAS -->
-    <meta name="description" content="Informe de mercado Premarket Mazz Manager© TRADER — Martes 01/12/2026: balance de noviembre en los mercados mundiales, comparecencia de Jensen Huang ante el Congreso de EE. UU., rally de Anthropic (+15,86%), Merval en 85.708 pts, Riesgo País perforando los 1.000 pts (985 pts) y cotizaciones de divisas, cripto, ADRs y tecnológicas.">
-    <meta name="keywords" content="informe de mercado, premarket, mazz manager trader, noviembre 2026, jensen huang, nvidia, anthropic, nasdaq 100, s&p 500, merval, riesgo pais, dolar blue, dolar mep, pix, adrs argentinos">
+    <meta name="description" content="Informe de mercado Premarket Mazz Manager© TRADER — Miércoles 02/12/2026: fallecimiento de Warren Buffett a los 96 años marca el fin de una era en Wall Street mientras Jensen Huang comparece en el Congreso por exportaciones de chips; Merval en 83.894 pts, Riesgo País perfora los 1.000 pts (969 pts), dólar y ADRs.">
+    <meta name="keywords" content="informe de mercado, premarket, mazz manager trader, warren buffett, berkshire hathaway, jensen huang, nvidia, nasdaq 100, s&p 500, merval, riesgo pais, dolar blue, dolar mep, pix, adrs argentinos">
     <meta name="author" content="Mazz Manager">
     <meta name="robots" content="index, follow">
-    <meta property="og:title" content="INFORME Mazz Manager© TRADER - PREMARKET 01/12/2026">
-    <meta property="og:description" content="Premarket 01/12/2026: balance mensual de noviembre (SENSEX +14,2%, IBEX 35 +10,87%, Bitcoin -23,1%), comparecencia de Jensen Huang en el Capitolio, Riesgo País en 985 pts (-7,94% semanal), Merval, cotizaciones locales y paneles de tecnológicas, cripto y ADRs.">
+    <meta property="og:title" content="INFORME Mazz Manager© TRADER - PREMARKET 02/12/2026">
+    <meta property="og:description" content="Premarket 02/12/2026: homenaje y análisis tras la muerte de Warren Buffett (96 años), comparecencia de Jensen Huang ante legisladores de EE. UU., rebote de semiconductores (SOXX +22,5% en 4 ruedas), Riesgo País en 969 pts (-7,94% semanal), Merval, cotizaciones locales y ADRs.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://mazzmanager.com.ar/informe-de-mercado.html">
 
@@ -45,6 +45,7 @@
             --bg-card:          #1e1e1e;
             --bg-card-hover:    #252525;
             --green:            #27ae60;
+            --gold-memorial:    #d4af37;
         }
 
         /* TEMA CLARO */
@@ -61,6 +62,7 @@
             --bg-card:          #ffffff;
             --bg-card-hover:    #f1f3f5;
             --green:            #27ae60;
+            --gold-memorial:    #b58900;
         }
 
         *, *::before, *::after {
@@ -448,7 +450,7 @@
             border-left: 4px solid var(--accent-red);
             padding: 12px 16px;
             border-radius: 0 6px 6px 0;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
             font-size: 14px;
             color: var(--text-primary);
         }
@@ -456,6 +458,52 @@
         .alert-banner strong {
             color: #e74c3c;
             font-family: 'Montserrat', sans-serif;
+        }
+
+        /* TARJETA TRIBUTO ESPECIAL WARREN BUFFETT */
+        .memorial-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.11), rgba(18, 18, 18, 0.95));
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-left: 5px solid var(--gold-memorial);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        [data-theme="light"] .memorial-card {
+            background: linear-gradient(135deg, rgba(181, 137, 0, 0.08), #ffffff);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .memorial-badge {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--gold-memorial);
+            margin-bottom: 6px;
+        }
+
+        .memorial-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        .memorial-card p {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: var(--text-secondary);
+        }
+
+        .memorial-card p:last-child {
+            margin-bottom: 0;
         }
 
         .hero-divider {
@@ -893,11 +941,20 @@
 
         <!-- HERO SECTION -->
         <section class="hero">
-            <span class="hero-meta">🗓️ PREMARKET — MARTES, 01 DE DICIEMBRE DE 2026 (ARRANQUE DE MES)</span>
+            <span class="hero-meta">🗓️ PREMARKET — MIÉRCOLES, 02 DE DICIEMBRE DE 2026</span>
             <h1 class="hero-title">INFORME <em><span class="brand-font">Mazz Manager</span>© TRADER</em></h1>
             <div class="alert-banner">
-                ⚡ <strong>HEADLINE DE APERTURA:</strong> Un extraño rally navideño abre diciembre tras un noviembre dispar (SENSEX +14,2% e IBEX 35 +10,87% frente a Nasdaq 100 -4,65% y Bitcoin -23,1%): hoy el foco pasa por la comparecencia bajo juramento de Jensen Huang en el Congreso de EE. UU. a puerta cerrada (15:00 hora española), el salto de Anthropic (+15,86%) y el Merval argentino en 85.708 pts con el Riesgo País perforando los 1.000 puntos (985 pts).
+                ⚡ <strong>HEADLINE DE APERTURA:</strong> Wall Street despide a <strong>Warren Buffett</strong>, fallecido durante la madrugada a los <strong>96 años</strong>, mientras los focos políticos se posan sobre <strong>Jensen Huang</strong> tras su comparecencia a puerta cerrada en el Congreso y los requerimientos del Departamento de Justicia a Nvidia; los futuros del Nasdaq 100 retroceden un <strong>-1,08%</strong> (27.268,00) y el rendimiento del bono del Tesoro a 10 años supera el 5% (<strong>5,054%</strong>).
             </div>
+
+            <!-- BLOQUE DESTACADO: IN MEMORIAM WARREN BUFFETT -->
+            <div class="memorial-card">
+                <span class="memorial-badge">🕯️ FIN DE UNA ERA EN LAS FINANZAS MUNDIALES — IN MEMORIAM</span>
+                <h2 class="memorial-title">Fallece Warren Buffett a los 96 años: el adiós al "Oráculo de Omaha"</h2>
+                <p>Durante la madrugada se conoció la noticia del fallecimiento de <strong>Warren Buffett</strong>, fundador de <strong>Berkshire Hathaway</strong> y considerado la mayor leyenda de la inversión de todos los tiempos.</p>
+                <p>Su partida ocurre en un momento profundamente simbólico para los mercados, marcando un relevo generacional entre dos modelos radicalmente opuestos del capitalismo estadounidense: frente a la disrupción frenética, la audacia de Silicon Valley y la chaqueta de cuero de Jensen Huang, Buffett encarnó durante décadas la acumulación gradual de riqueza, la paciencia, la discreción desde Nebraska, el traje y la corbata y una saludable dosis de escepticismo frente a las euforias pasajeras.</p>
+            </div>
+
             <div class="hero-divider"></div>
         </section>
 
@@ -905,114 +962,40 @@
         <div class="kpi-grid">
             <div class="kpi-card">
                 <span class="kpi-label">Nasdaq 100 Fut</span>
-                <span class="kpi-value badge-up">27.198,50 (+0,34%)</span>
+                <span class="kpi-value badge-down">27.268,00 (-1,08%)</span>
             </div>
             <div class="kpi-card">
                 <span class="kpi-label">S&amp;P 500 Fut</span>
-                <span class="kpi-value badge-up">7.373,75 (+0,30%)</span>
+                <span class="kpi-value badge-down">7.392,50 (-0,32%)</span>
             </div>
             <div class="kpi-card">
-                <span class="kpi-label">Índice VIX</span>
-                <span class="kpi-value badge-down">20,75 (-3,07%)</span>
+                <span class="kpi-label">Bono EE. UU. 10Y</span>
+                <span class="kpi-value badge-up">5,054% (+2,66%)</span>
             </div>
             <div class="kpi-card">
                 <span class="kpi-label">BTC / USD</span>
-                <span class="kpi-value badge-up">$60.975,63 (+0,82%)</span>
+                <span class="kpi-value badge-down">$59.600,00 (-0,75%)</span>
             </div>
         </div>
 
-        <!-- 1. PANORAMA GLOBAL Y BALANCE DE NOVIEMBRE -->
+        <!-- 1. PANORAMA GLOBAL Y MACROECONOMÍA -->
         <div class="section-header">
-            <h2 class="section-title">🌐 PANORAMA GLOBAL Y BALANCE DE NOVIEMBRE 2026</h2>
+            <h2 class="section-title">🌐 PANORAMA GLOBAL Y MACROECONOMÍA</h2>
         </div>
         <ul class="bullet-list">
-            <li><strong>Audiencia de Jensen Huang y Regulación de IA:</strong> La cita principal de este martes será la comparecencia bajo juramento del CEO de Nvidia, <strong>Jensen Huang</strong>, ante dos comisiones de la Cámara de Representantes de EE. UU. (a las 15:00 hora peninsular española, a puerta cerrada) por el control de exportaciones de tecnología de IA tras su dimisión y restitución respaldada por Donald Trump. En paralelo, <strong>Anthropic</strong> se disparó ayer un <strong>+15,86%</strong> ($106,45) mientras los líderes de OpenAI y Anthropic reclaman regulación más estricta frente a riesgos de ciberseguridad y cifrado.</li>
-            <li><strong>Tensión Comercial EE. UU. – China y Apertura de Hoy:</strong> La Casa Blanca advirtió a las empresas estadounidenses sobre un "deterioro significativo" del clima de negocios en China, sumado al regreso de aranceles y restricciones a chips de IA. En la jornada de hoy, el índice <strong>MSCI AC Asia Pacific</strong> sube un <strong>0,4%</strong> impulsado por Corea del Sur (<strong>+1,2%</strong>) y Taiwán (<strong>+1,0%</strong>), frente a caídas en Hong Kong (-0,6%) e India (-0,8%), mientras Europa apunta al alza (DAX +0,5%, Euro Stoxx 50 +0,4%) y los futuros estadounidenses avanzan moderadamente (Nasdaq 100 +0,34%, S&amp;P 500 +0,30%).</li>
-            <li><strong>Estacionalidad de Diciembre:</strong> Aunque noviembre suele ser el mes de mayor rentabilidad media para el S&amp;P 500 desde 1970, este año cerró en negativo (-3,1%). Diciembre registra un 71% de probabilidades históricas de cerrar en positivo (40 subidas y 16 bajadas desde 1970), aunque encadena dos caídas consecutivas en 2024 (-2,5%) y 2025 (-0,05%).</li>
+            <li><strong>Comparecencia de Jensen Huang y Citaciones del DOJ a Nvidia:</strong> Mientras el mundo financiero despedía a Warren Buffett, el CEO de Nvidia, <strong>Jensen Huang</strong>, declaró ayer a puerta cerrada ante los legisladores estadounidenses, reconociendo por primera vez que se desviaron chips avanzados hacia China y que Alice Huang —sospechosa de espionaje— tuvo acceso a sus dispositivos electrónicos durante sus ausencias. Los legisladores calificaron su postura de "ceguera deliberada", y Nvidia recibió además requerimientos judiciales del Departamento de Justicia de EE. UU. por contrabando de chips de IA (apartando temporalmente a una vicepresidenta vinculada a Huang). Este jueves volverá a declarar en público ante la Comisión de Banca del Senado.</li>
+            <li><strong>Rally de Semiconductores vs. Repunte del Crudo y Tasas:</strong> El ETF de semiconductores <strong>SOXX</strong> acumula una suba del <strong>+22,5%</strong> en cuatro sesiones (con Nvidia cerrando ayer +2,7%), eclipsando las presiones inflacionarias derivadas del encarecimiento del petróleo (WTI en $87,52, +1,32%) y la perspectiva de subidas de tipos más agresivas por parte de la Reserva Federal, que impulsa al bono del Tesoro a 10 años hasta el <strong>5,054%</strong> (+2,66%).</li>
+            <li><strong>Alerta sobre el Yen (Carry Trade) y Controles en China:</strong> El yen retrocede hasta <strong>161,36 por dólar</strong> (niveles de julio, cuando EE. UU. y Japón intervinieron para sostenerlo), poniendo nuevamente bajo vigilancia el mecanismo global del <em>carry trade</em>. En China, Pekín habría instado a las gestoras de activos a abstenerse de realizar ventas masivas para contener la atonía bursátil.</li>
+            <li><strong>Asia Dispar y Apertura en Rojo en Europa y Wall Street:</strong> Las bolsas de Asia-Pacífico ceden un 0,2% regional hacia el cierre, con caídas en India (<strong>-1,4%</strong>) y Hong Kong (<strong>-0,8%</strong>), mientras Corea del Sur avanza (<strong>+1,2%</strong>). En Europa, los futuros del DAX (-0,1%) y Euro Stoxx 50 (-0,2%) abren ligeramente a la baja, y en EE. UU. los futuros del Nasdaq 100 amplían pérdidas (-1,08%) tras las declaraciones de los legisladores sobre Huang.</li>
         </ul>
-
-        <p><strong>Radiografía de Cierre de Noviembre 2026 por Activo:</strong></p>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Mercado / Activo</th>
-                        <th>Var. Noviembre</th>
-                        <th>Factor Clave del Mes</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>SENSEX (India)</strong></td>
-                        <td><span class="badge-up">+14,20% 🟢</span></td>
-                        <td>Recupera el pulso tras quedar rezagado frente al resto de Asia.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>IBEX 35 (España)</strong></td>
-                        <td><span class="badge-up">+10,87% 🟢</span></td>
-                        <td>Lidera Europa impulsado por el fuerte avance de energéticas y bancos.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Bono EE. UU. 10 Años</strong></td>
-                        <td><span class="badge-up">+0,50% 🟢</span></td>
-                        <td>Estabilización tras elecciones de mitad de mandato pese a política restrictiva.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>FTSE 100 (Reino Unido)</strong></td>
-                        <td><span class="badge-down">-0,32% 🔴</span></td>
-                        <td>Repunte final de mineras, bancos, Imperial Brands y 3i Group compensa caída del crudo.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Stoxx Europe 600</strong></td>
-                        <td><span class="badge-down">-0,44% 🔴</span></td>
-                        <td>Menor exposición a IA amortigua la caída; acumula +8,5% en el año (+11,4% con dividendos).</td>
-                    </tr>
-                    <tr>
-                        <td><strong>EUR / USD</strong></td>
-                        <td><span class="badge-down">-2,50% 🔴</span></td>
-                        <td>Apreciación del dólar (+7,4% en el año frente al euro) por tipos y turbulencias.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>MSCI AC Asia Pacific</strong></td>
-                        <td><span class="badge-down">-3,00% 🔴</span></td>
-                        <td>Rebote final recorta el desplome mensual que alcanzaba -9,1% el 23 de noviembre.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>S&amp;P 500 (EE. UU.)</strong></td>
-                        <td><span class="badge-down">-3,10% 🔴</span></td>
-                        <td>Renovado interés en valores de IA recortó las pérdidas hacia el cierre de mes.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Nasdaq 100 (EE. UU.)</strong></td>
-                        <td><span class="badge-down">-4,65% 🔴</span></td>
-                        <td>Fuerte recuperación en últimas ruedas tras caer más de 12% al 21 de noviembre.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Oro (Onza)</strong></td>
-                        <td><span class="badge-down">-6,60% 🔴</span></td>
-                        <td>Penalizado por fortaleza del dólar y ventas para cubrir pérdidas en tecnológicas.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Petróleo (Brent)</strong></td>
-                        <td><span class="badge-down">-19,40% 🔴</span></td>
-                        <td>Indicios de mayor oferta presionan a la baja pese a tensión entre Arabia Saudí y hutíes.</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Bitcoin (BTC)</strong></td>
-                        <td><span class="badge-down">-23,10% 🔴</span></td>
-                        <td>Escepticismo regulatorio tras cambio de equilibrio en el Capitolio y promesas incumplidas.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
 
         <!-- 2. CALENDARIO ECONÓMICO Y CLAVE DEL DÍA -->
         <div class="section-header">
             <h2 class="section-title">📅 CALENDARIO ECONÓMICO Y CLAVE DEL DÍA</h2>
         </div>
         <ul class="bullet-list">
-            <li><strong>Asia y Europa (Hoy):</strong> Permisos de construcción e índice de la industria Ai Group en Australia; PMI manufacturero en China; precios de la vivienda en Reino Unido; ventas minoristas en Suiza; PMI manufacturero en España, Suiza e Italia; y dato de inflación en la zona euro.</li>
-            <li><strong>Norteamérica (Hoy):</strong> PMI manufacturero en Canadá; en Estados Unidos se publican el <strong>PMI manufacturero ISM</strong>, el empleo manufacturero ISM, las ofertas de empleo <strong>JOLTs</strong> y el cambio de existencias de petróleo crudo API.</li>
+            <li><strong>Asia y Europa (Hoy):</strong> Tasa de crecimiento del PIB interanual y trimestral en Australia; confianza del consumidor en Japón; tasa de inflación en Suiza; cambio de desempleo en España; tasa de desempleo en Italia y en la zona euro; y discurso de la presidenta del BCE, <strong>Christine Lagarde</strong>.</li>
+            <li><strong>Estados Unidos (Hoy):</strong> Tasa hipotecaria MBA a 30 años, cambio de empleo privado <strong>ADP</strong> y cambios en los inventarios de petróleo crudo y gasolina de la <strong>EIA</strong>.</li>
         </ul>
 
         <!-- 3. EARNINGS CORPORATIVOS Y NOTICIAS -->
@@ -1020,29 +1003,29 @@
             <h2 class="section-title">🏢 EARNINGS CORPORATIVOS Y NOTICIAS</h2>
         </div>
         <ul class="bullet-list">
-            <li><strong>Desde Europa y España:</strong>
+            <li><strong>Desde Norteamérica:</strong>
                 <ul class="bullet-list" style="margin-top: 8px;">
-                    <li><strong>Corporativas y M&amp;A:</strong> Iberdrola (filial ScottishPower) presenta plan de £10.400M para modernizar la red eléctrica; JD.com lanza OPA sobre Ceconomy a €4,60 por acción; CEZ agrupa activos por $14.000M para posible venta; Elia lanza ampliación de capital de ~€1.625M; Gerresheimer espera €1.400M por la venta de Centor y envases plásticos; TotalEnergies negocia compra de la solar alemana Enerparc; Mercedes-Benz y Nissan venderían su planta conjunta en México a VinFast por ~$370M (Nikkei); Saipem y Subsea 7 reciben luz verde en Australia para fusionarse; Amplifon completa compra de GN Hearing; Prysmian logra contrato de Terna por hasta €300M; Tenaris invertirá $580M en Texas.</li>
-                    <li><strong>Actualidad Empresarial y Resultados:</strong> Inditex afronta examen de márgenes y ventas navideñas; LVMH nombra a Damien Bertrand CEO de Louis Vuitton desde enero de 2027; Roche obtiene aprobación en Canadá para tratamiento subcutáneo contra esclerosis múltiple; Rockhopper Exploration y Eco Atlantic celebran fallo judicial sobre islas Malvinas; Barclays estudia volver a gestión patrimonial en Hong Kong; matriculaciones en Francia suben 13% interanual en noviembre (PFA); Airtificial (filial Manresa Automation) solicita concurso voluntario; Atrys aprueba cambios en bonos convertibles por €25M. Resultados del día: Greencore, Pennon, Paragon Banking y Ackermans &amp; Van Haaren.</li>
-                    <li><strong>Recomendaciones de Analistas:</strong> Renta4 eleva precio objetivo de Banco Sabadell a €4,04 (sobreponderar) y sube ACS a sobreponderar con PO de €114,30; JP Morgan eleva Amadeus a €82 (sobreponderar); JB Capital sube Arteche a €41 (comprar); MP Capital sube Daimler Truck a €55 (comprar); Santander recorta Solaria a €13,60 (neutral); Rothschild recorta Dassault Aviation a €395 (comprar) y Airbus a €195 (neutral); Deutsche Bank ajusta Banca Generali a €75 (comprar); Oddo BHF recorta Nexity a €9 (sobreponderar).</li>
+                    <li><strong>Legado Buffett / Nvidia / Tech:</strong> Berkshire Hathaway confirma el fallecimiento de su fundador Warren Buffett a los 96 años; Nvidia enfrenta citaciones del DOJ por contrabando de chips de IA; caída del servicio de Outlook de Microsoft podría costarle cerca de $500M en ingresos; grupo de padres demanda a Google para prohibir Gemini en las aulas.</li>
+                    <li><strong>Bonos, Dividendos, Índices y Reacciones Post-Cierre:</strong> Amazon fija en 0,75% el cupón de su emisión de bonos convertibles sénior por <strong>$13.000 millones</strong> (vencimiento 2030); Mastercard aprueba recompra de acciones por <strong>$16.000 millones</strong> y sube dividendo; Rocket Companies entrará en el S&amp;P 500; ExxonMobil prevé elevar su producción en 2027; J&amp;J estima impacto de -$0,07 en BPA ajustado 2027 por Ollin Biosciences; Conagra se reorganizará en tres divisiones. En el <em>after-hours</em> cayeron tras resultados: <strong>Okta (-8,4%), Marvell Technology (-5,1%), NetApp (-2,7%) y CrowdStrike (-1%)</strong>.</li>
+                    <li><strong>Resultados Empresariales del Día:</strong> Costco Wholesale, Salesforce, Snowflake y Zscaler.</li>
                 </ul>
             </li>
-            <li><strong>Desde América del Norte:</strong>
+            <li><strong>Desde Europa y España:</strong>
                 <ul class="bullet-list" style="margin-top: 8px;">
-                    <li><strong>Tecnología, IA y Salud:</strong> Apple identifica al menos 481 secretos comerciales presuntamente sustraídos por OpenAI (Bloomberg); OpenAI pide a sus investigadores evitar desarrollos matemáticos que vulneren sistemas de cifrado (The Information); SpaceX usará pilas de combustible de Bloom Energy para un centro de datos de IA en Texas; Queensland suspende evaluación de centro de datos de Anthropic por AUD 32.000M; Summit Therapeutics se disparó <strong>+92%</strong> tras superar a Keytruda (Merck) en cáncer de pulmón.</li>
-                    <li><strong>Financiamiento, Mercados y Resultados:</strong> CoreWeave busca captar $4.300M en bonos; Block emitirá bonos convertibles y deuda sénior; Robinhood planea negociación de acciones y ETF los fines de semana desde enero (WSJ); Netflix contrata exdirectivos de Warner Bros. para nuevo sello audiovisual; L3Harris atribuye suspensión de vuelos en EE. UU. a incompatibilidad de routers. Resultados clave del día: <strong>CrowdStrike, Marvell Technology, Okta y NetApp</strong>.</li>
+                    <li><strong>Operaciones, Energía y Automoción:</strong> Lonza vende su negocio de cápsulas e ingredientes a Lone Star Funds por CHF 2.300M y lanza recompra por CHF 500M; Nestlé vende su negocio de vitaminas y complementos por <strong>$1.000 millones</strong>; BP obtiene nueva licencia de exploración y producción frente a las costas de Venezuela; Elia capta €1.625M mediante colocación acelerada (13M de acciones a €125); BMW pagará $23,7M en EE. UU. por acusaciones de elusión de aranceles en barras de techo del X7 (DOJ); Saipem y Subsea 7 cerca del visto bueno de Bruselas a su fusión; Aixtron comprará ISAC Research; Softcat completa compra de GDT Topco.</li>
+                    <li><strong>Cambios Directivos, Índices y Resultados:</strong> Grifols no renovará el mandato de su CEO José Ignacio Abia Buenache (dejará el cargo el 31/03/2027); PGE, Camurus, Optima Bank, Helios Towers y Strabag entrarán en el Stoxx Europe 600 el 21 de diciembre (salen Zealand Pharma, Tomra Systems, Hochschild Mining, Delivery Hero y CSG); Argenx anuncia resultados positivos de fase III; Aurubis mejora resultados 2025/2026; Iceye abierta a socio público italiano en Avio; EDP renuncia a subasta de baterías en Brasil. Resultados del día: <strong>Inditex y Volvo Car</strong>.</li>
                 </ul>
             </li>
             <li><strong>Desde Asia y Resto del Mundo:</strong>
                 <ul class="bullet-list" style="margin-top: 8px;">
-                    <li><strong>Industria y Energía:</strong> Samsung Heavy Industries espera contrato para construir el primer centro de datos flotante a gran escala en EE. UU.; Samsung Electronics y SK Hynix se suman a un nuevo polo de semiconductores en Corea del Sur; Petrobras (filial logística) construirá terminal de combustibles en el principal estado agrícola de Brasil; China Shenhua inicia generación comercial en Bozhou; Hitachi, Mitsubishi Heavy Industries y Kansai Electric Power se unen a alianza de fusión nuclear.</li>
+                    <li><strong>Semiconductores, Energía e Infraestructura:</strong> Tencent, Alibaba y ByteDance redirigen hacia chips chinos presupuestos antes destinados a semiconductores estadounidenses; acciones de Santos se disparan tras anunciar MidOcean Energy una participación del 13,05% por ~$3.000M; consorcio liderado por Sumitomo firma concesión de 15 años para la terminal 3 del aeropuerto de Daca; Tribunal Superior de Australia desestima demandas colectivas contra Commonwealth Bank of Australia.</li>
                 </ul>
             </li>
         </ul>
 
-        <!-- 4. FUTUROS, FOREX, BONOS Y CRIPTO EN PREMARKET -->
+        <!-- 4. FUTUROS, FOREX Y BONOS EN PREMARKET -->
         <div class="section-header">
-            <h2 class="section-title">📊 FUTUROS, FOREX, BONOS Y CRIPTO EN PREMARKET</h2>
+            <h2 class="section-title">📊 FUTUROS, FOREX Y BONOS EN PREMARKET</h2>
         </div>
 
         <p><strong>Futuros (Índices, Commodities y Volatilidad):</strong></p>
@@ -1059,57 +1042,57 @@
                 <tbody>
                     <tr>
                         <td><strong>Natural Gas (Gas Natural)</strong></td>
-                        <td>$3,4320</td>
-                        <td>+0,0470</td>
-                        <td><span class="badge-up">+1,39% 🟢</span></td>
+                        <td>$3,5470</td>
+                        <td>+0,0630</td>
+                        <td><span class="badge-up">+1,81% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>Crude Oil (Petróleo)</strong></td>
-                        <td>$83,38</td>
-                        <td>+1,11</td>
-                        <td><span class="badge-up">+1,35% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Nasdaq 100</strong></td>
-                        <td>27.198,50</td>
-                        <td>+92,25</td>
-                        <td><span class="badge-up">+0,34% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>S&amp;P 500</strong></td>
-                        <td>7.373,75</td>
-                        <td>+22,25</td>
-                        <td><span class="badge-up">+0,30% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>Russell 2000</strong></td>
-                        <td>2.761,30</td>
-                        <td>+7,80</td>
-                        <td><span class="badge-up">+0,28% 🟢</span></td>
+                        <td>$87,52</td>
+                        <td>+1,14</td>
+                        <td><span class="badge-up">+1,32% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>Gold (Oro)</strong></td>
-                        <td>$3.673,40</td>
-                        <td>+6,10</td>
-                        <td><span class="badge-up">+0,17% 🟢</span></td>
+                        <td>$3.647,60</td>
+                        <td>+20,30</td>
+                        <td><span class="badge-up">+0,56% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>Dow (Dow Jones)</strong></td>
-                        <td>50.911,00</td>
-                        <td>+52,00</td>
-                        <td><span class="badge-up">+0,10% 🟢</span></td>
+                        <td>51.081,00</td>
+                        <td>+102,00</td>
+                        <td><span class="badge-up">+0,20% 🟢</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Russell 2000</strong></td>
+                        <td>2.765,90</td>
+                        <td>-5,20</td>
+                        <td><span class="badge-down">-0,19% 🔴</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>S&amp;P 500</strong></td>
+                        <td>7.392,50</td>
+                        <td>-23,75</td>
+                        <td><span class="badge-down">-0,32% 🔴</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nasdaq 100</strong></td>
+                        <td>27.268,00</td>
+                        <td>-298,75</td>
+                        <td><span class="badge-down">-1,08% 🔴</span></td>
                     </tr>
                     <tr>
                         <td><strong>VIX (Volatilidad)</strong></td>
-                        <td>20,75</td>
-                        <td>-0,66</td>
-                        <td><span class="badge-down">-3,07% 📉</span></td>
+                        <td>19,90</td>
+                        <td>+0,25</td>
+                        <td><span class="badge-up">+1,28% ⚠️</span></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <p><strong>Forex &amp; Bonos del Tesoro (EE. UU.):</strong></p>
+        <p><strong>Forex, Cripto &amp; Bonos del Tesoro (EE. UU.):</strong></p>
         <div class="table-container">
             <table>
                 <thead>
@@ -1122,170 +1105,60 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>GBP / USD</strong></td>
-                        <td>1,3086</td>
-                        <td>+0,0046</td>
-                        <td><span class="badge-up">+0,35% 🟢</span></td>
+                        <td><strong>USD / JPY</strong></td>
+                        <td>161,36</td>
+                        <td>+0,55</td>
+                        <td><span class="badge-up">+0,34% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>EUR / USD</strong></td>
-                        <td>1,0919</td>
-                        <td>+0,0036</td>
-                        <td><span class="badge-up">+0,33% 🟢</span></td>
+                        <td>1,0864</td>
+                        <td>+0,0007</td>
+                        <td><span class="badge-up">+0,06% 🟢</span></td>
                     </tr>
                     <tr>
-                        <td><strong>USD / JPY</strong></td>
-                        <td>159,73</td>
-                        <td>+0,13</td>
-                        <td><span class="badge-up">+0,08% 🟢</span></td>
+                        <td><strong>GBP / USD</strong></td>
+                        <td>1,3016</td>
+                        <td>0,0000</td>
+                        <td><span class="badge-neutral">0,00% ⚪</span></td>
                     </tr>
                     <tr>
-                        <td><strong>5-Year Treasury</strong></td>
-                        <td>4,756%</td>
-                        <td>+0,010</td>
-                        <td><span class="badge-up">+0,21% 🟢</span></td>
+                        <td><strong>BTC / USD (Bitcoin)</strong></td>
+                        <td>$59.600,00</td>
+                        <td>-448,70</td>
+                        <td><span class="badge-down">-0,75% 🔴</span></td>
                     </tr>
                     <tr>
                         <td><strong>3-Month Treasury</strong></td>
-                        <td>4,147%</td>
-                        <td>-0,006</td>
-                        <td><span class="badge-down">-0,14% 🔴</span></td>
+                        <td>4,207%</td>
+                        <td>+0,060</td>
+                        <td><span class="badge-up">+1,45% 🟢</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5-Year Treasury</strong></td>
+                        <td>4,887%</td>
+                        <td>+0,131</td>
+                        <td><span class="badge-up">+2,75% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>10-Year Treasury</strong></td>
-                        <td>4,923%</td>
-                        <td>-0,013</td>
-                        <td><span class="badge-down">-0,26% 🔴</span></td>
+                        <td>5,054%</td>
+                        <td>+0,131</td>
+                        <td><span class="badge-up">+2,66% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>30-Year Treasury</strong></td>
-                        <td>5,301%</td>
-                        <td>-0,024</td>
-                        <td><span class="badge-down">-0,45% 🔴</span></td>
+                        <td>5,415%</td>
+                        <td>+0,114</td>
+                        <td><span class="badge-up">+2,15% 🟢</span></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <p><strong>Mercado Cripto (En Tiempo Real):</strong></p>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ticker</th>
-                        <th>Criptomoneda</th>
-                        <th>Último (USD)</th>
-                        <th>% Cambio</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>BTC</strong></td>
-                        <td>Bitcoin</td>
-                        <td>$60.975,63</td>
-                        <td><span class="badge-up">+0,82% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>XRP</strong></td>
-                        <td>XRP</td>
-                        <td>$0,9582</td>
-                        <td><span class="badge-up">+0,78% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>ETH</strong></td>
-                        <td>Ethereum</td>
-                        <td>$1.705,30</td>
-                        <td><span class="badge-up">+0,42% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>SOL</strong></td>
-                        <td>Solana</td>
-                        <td>$73,40</td>
-                        <td><span class="badge-down">-0,05% 🔴</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- 5. PANEL DE ACCIONES: TECNOLÓGICAS EE. UU., ADRs ARGENTINA Y BRASIL -->
+        <!-- 5. ADRs ARGENTINA Y BRASIL -->
         <div class="section-header">
-            <h2 class="section-title">📈 ACCIONES: BIG TECH / IA, ADRs ARGENTINA Y BRASIL</h2>
-        </div>
-
-        <p><strong>Tecnológicas &amp; IA (EE. UU.):</strong></p>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Ticker</th>
-                        <th>Empresa</th>
-                        <th>Último (USD)</th>
-                        <th>% Cambio</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>ANT</strong></td>
-                        <td>Anthropic PBC</td>
-                        <td>$106,45</td>
-                        <td><span class="badge-up">+15,86% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>GOOGL</strong></td>
-                        <td>Alphabet Inc</td>
-                        <td>$295,16</td>
-                        <td><span class="badge-up">+7,35% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>AVGO</strong></td>
-                        <td>Broadcom Inc</td>
-                        <td>$324,30</td>
-                        <td><span class="badge-up">+3,83% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>TSLA</strong></td>
-                        <td>Tesla Inc</td>
-                        <td>$413,73</td>
-                        <td><span class="badge-up">+3,43% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>SPCX</strong></td>
-                        <td>Space Exploration Tech</td>
-                        <td>$137,92</td>
-                        <td><span class="badge-up">+3,24% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>AMZN</strong></td>
-                        <td>Amazon.com</td>
-                        <td>$258,74</td>
-                        <td><span class="badge-up">+1,82% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>NVDA</strong></td>
-                        <td>Nvidia Corporation</td>
-                        <td>$152,55</td>
-                        <td><span class="badge-up">+1,37% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>META</strong></td>
-                        <td>Meta Platforms Inc</td>
-                        <td>$633,47</td>
-                        <td><span class="badge-up">+0,72% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>MSFT</strong></td>
-                        <td>Microsoft Corp</td>
-                        <td>$487,20</td>
-                        <td><span class="badge-down">-1,15% 🔴</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>AAPL</strong></td>
-                        <td>Apple Inc</td>
-                        <td>$354,00</td>
-                        <td><span class="badge-down">-1,27% 🔴</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2 class="section-title">🌎 ADRs ARGENTINOS Y ACCIONES DE BRASIL</h2>
         </div>
 
         <p><strong>ADRs Argentinos (Wall Street):</strong></p>
@@ -1301,164 +1174,102 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>EDN</strong></td>
-                        <td>Edenor</td>
-                        <td>$13,57</td>
-                        <td><span class="badge-up">+9,52% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>BMA</strong></td>
-                        <td>Banco Macro</td>
-                        <td>$55,09</td>
-                        <td><span class="badge-up">+5,17% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>SUPV</strong></td>
-                        <td>Grupo Supervielle</td>
-                        <td>$5,26</td>
-                        <td><span class="badge-up">+4,78% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>GGAL</strong></td>
-                        <td>Grupo Financiero Galicia</td>
-                        <td>$29,20</td>
-                        <td><span class="badge-up">+3,99% 🟢</span></td>
-                    </tr>
-                    <tr>
                         <td><strong>YPF</strong></td>
                         <td>YPF S.A.</td>
-                        <td>$33,11</td>
-                        <td><span class="badge-up">+3,96% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>BBAR</strong></td>
-                        <td>BBVA Argentina</td>
-                        <td>$9,58</td>
-                        <td><span class="badge-up">+3,68% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>PAM</strong></td>
-                        <td>Pampa Energía</td>
-                        <td>$64,95</td>
-                        <td><span class="badge-up">+2,75% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>TGS</strong></td>
-                        <td>Transportadora de Gas del Sur</td>
-                        <td>$20,96</td>
-                        <td><span class="badge-up">+2,64% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>CEPU</strong></td>
-                        <td>Central Puerto</td>
-                        <td>$11,20</td>
-                        <td><span class="badge-up">+2,28% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>TEO</strong></td>
-                        <td>Telecom Argentina</td>
-                        <td>$10,63</td>
-                        <td><span class="badge-up">+1,33% 🟢</span></td>
+                        <td>$34,49</td>
+                        <td><span class="badge-up">+4,17% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>TX</strong></td>
                         <td>Ternium</td>
-                        <td>$51,25</td>
-                        <td><span class="badge-up">+0,85% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>LOMA</strong></td>
-                        <td>Loma Negra</td>
-                        <td>$8,84</td>
-                        <td><span class="badge-up">+0,80% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>MELI</strong></td>
-                        <td>MercadoLibre</td>
-                        <td>$1.542,00</td>
-                        <td><span class="badge-up">+0,59% 🟢</span></td>
+                        <td>$52,29</td>
+                        <td><span class="badge-up">+2,03% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>VIST</strong></td>
                         <td>Vista Energy</td>
-                        <td>$51,93</td>
-                        <td><span class="badge-up">+0,35% 🟢</span></td>
+                        <td>$52,86</td>
+                        <td><span class="badge-up">+1,79% 🟢</span></td>
                     </tr>
                     <tr>
-                        <td><strong>IRS</strong></td>
-                        <td>IRSA Inversiones</td>
-                        <td>$11,34</td>
-                        <td><span class="badge-down">-0,79% 🔴</span></td>
+                        <td><strong>TEO</strong></td>
+                        <td>Telecom Argentina</td>
+                        <td>$10,72</td>
+                        <td><span class="badge-up">+0,85% 🟢</span></td>
                     </tr>
                     <tr>
-                        <td><strong>CRESY</strong></td>
-                        <td>Cresud</td>
-                        <td>$8,50</td>
-                        <td><span class="badge-down">-1,16% 🔴</span></td>
+                        <td><strong>MELI</strong></td>
+                        <td>MercadoLibre</td>
+                        <td>$1.551,04</td>
+                        <td><span class="badge-up">+0,59% 🟢</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>PAM</strong></td>
+                        <td>Pampa Energía</td>
+                        <td>$63,54</td>
+                        <td><span class="badge-down">-2,17% 🔴</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>BMA</strong></td>
+                        <td>Banco Macro</td>
+                        <td>$52,34</td>
+                        <td><span class="badge-down">-4,99% 🔴</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>GGAL</strong></td>
+                        <td>Grupo Financiero Galicia</td>
+                        <td>$27,25</td>
+                        <td><span class="badge-down">-6,68% 🔴</span></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <p><strong>Acciones &amp; ADRs de Brasil:</strong></p>
+        <p><strong>Acciones &amp; ADRs de Brasil (Variación):</strong></p>
         <div class="table-container">
             <table>
                 <thead>
                     <tr>
                         <th>Ticker</th>
                         <th>Empresa</th>
-                        <th>Último (USD)</th>
                         <th>% Cambio</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td><strong>ITUB</strong></td>
-                        <td>Itaú Unibanco</td>
-                        <td>$7,81</td>
-                        <td><span class="badge-up">+1,96% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>BOLSY</strong></td>
-                        <td>B3 S.A. Brasil Bolsa Balcão</td>
-                        <td>$9,23</td>
-                        <td><span class="badge-up">+1,32% 🟢</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>VALE</strong></td>
-                        <td>Vale S.A.</td>
-                        <td>$10,33</td>
-                        <td><span class="badge-up">+0,58% 🟢</span></td>
+                        <td><strong>PBR</strong></td>
+                        <td>Petrobras (Petróleo Brasileiro)</td>
+                        <td><span class="badge-up">+0,60% 🟢</span></td>
                     </tr>
                     <tr>
                         <td><strong>NU</strong></td>
                         <td>Nu Holdings Ltd</td>
-                        <td>$12,97</td>
-                        <td><span class="badge-up">+0,46% 🟢</span></td>
+                        <td><span class="badge-down">-0,54% 🔴</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>WEGZY</strong></td>
+                        <td>WEG S.A.</td>
+                        <td><span class="badge-down">-1,01% 🔴</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>VALE</strong></td>
+                        <td>Vale S.A.</td>
+                        <td><span class="badge-down">-1,55% 🔴</span></td>
                     </tr>
                     <tr>
                         <td><strong>SBS</strong></td>
                         <td>Sabesp (Saneamento Básico)</td>
-                        <td>$5,41</td>
-                        <td><span class="badge-neutral">0,00% ⚪</span></td>
-                    </tr>
-                    <tr>
-                        <td><strong>PBR</strong></td>
-                        <td>Petrobras (Petróleo Brasileiro)</td>
-                        <td>$16,77</td>
-                        <td><span class="badge-down">-0,42% 🔴</span></td>
+                        <td><span class="badge-down">-2,59% 🔴</span></td>
                     </tr>
                     <tr>
                         <td><strong>ABEV</strong></td>
                         <td>Ambev</td>
-                        <td>$2,840</td>
-                        <td><span class="badge-down">-1,39% 🔴</span></td>
+                        <td><span class="badge-down">-2,82% 🔴</span></td>
                     </tr>
                     <tr>
-                        <td><strong>SUZ</strong></td>
-                        <td>Suzano S.A.</td>
-                        <td>$9,51</td>
-                        <td><span class="badge-down">-2,06% 🔴</span></td>
+                        <td><strong>ITUB</strong></td>
+                        <td>Itaú Unibanco</td>
+                        <td><span class="badge-down">-3,46% 🔴</span></td>
                     </tr>
                 </tbody>
             </table>
@@ -1483,20 +1294,20 @@
                 <tbody>
                     <tr>
                         <td><strong>Merval (Pesos)</strong></td>
-                        <td>85.708 pts</td>
-                        <td><span class="badge-up">+2,20% 🟢</span></td>
-                        <td><span class="badge-up">+5,62%</span></td>
+                        <td>83.894 pts</td>
+                        <td><span class="badge-down">-2,10% 🔴</span></td>
+                        <td><span class="badge-up">+3,25%</span></td>
                     </tr>
                     <tr>
                         <td><strong>Merval USD</strong></td>
-                        <td>49 pts</td>
-                        <td><span class="badge-up">+2,10% 🟢</span></td>
-                        <td><span class="badge-up">+8,50%</span></td>
+                        <td>48 pts</td>
+                        <td><span class="badge-down">-1,90% 🔴</span></td>
+                        <td><span class="badge-up">+1,72%</span></td>
                     </tr>
                     <tr>
                         <td><strong>Riesgo País</strong></td>
-                        <td>985 pts</td>
-                        <td><span class="badge-down">+2,60% 🔴</span></td>
+                        <td>969 pts</td>
+                        <td><span class="badge-up">-1,62% 🟢</span></td>
                         <td><span class="badge-up">-7,94%</span></td>
                     </tr>
                 </tbody>
@@ -1518,45 +1329,45 @@
                 <tbody>
                     <tr>
                         <td><strong>Dólar Oficial</strong></td>
-                        <td>$1.580</td>
-                        <td>$1.630</td>
-                        <td><span class="badge-up">+0,31% 🟢</span></td>
-                        <td>$50 (3,16%)</td>
+                        <td>$1.590</td>
+                        <td>$1.640</td>
+                        <td><span class="badge-up">+0,61% 🟢</span></td>
+                        <td>$50 (3,14%)</td>
                     </tr>
                     <tr>
                         <td><strong>Dólar Blue</strong></td>
-                        <td>$1.675</td>
-                        <td>$1.695</td>
-                        <td><span class="badge-neutral">0% ⚪</span></td>
-                        <td>$20 (1,19%)</td>
+                        <td>$1.645</td>
+                        <td>$1.665</td>
+                        <td><span class="badge-down">-1,77% 🔴</span></td>
+                        <td>$20 (1,22%)</td>
                     </tr>
                     <tr>
                         <td><strong>Dólar Tarjeta</strong></td>
-                        <td>$1.580</td>
-                        <td>$2.119</td>
-                        <td><span class="badge-up">+0,31% 🟢</span></td>
-                        <td>$539 (34,11%)</td>
+                        <td>$1.590</td>
+                        <td>$2.132</td>
+                        <td><span class="badge-up">+0,61% 🟢</span></td>
+                        <td>$542 (34,09%)</td>
                     </tr>
                     <tr>
                         <td><strong>Dólar MEP</strong></td>
                         <td>—</td>
-                        <td>$1.653,14</td>
-                        <td><span class="badge-down">-0,29% 🔴</span></td>
+                        <td>$1.663,29</td>
+                        <td><span class="badge-up">+0,61% 🟢</span></td>
                         <td>—</td>
                     </tr>
                     <tr>
                         <td><strong>Dólar CCL</strong></td>
                         <td>—</td>
-                        <td>$1.738,11</td>
-                        <td><span class="badge-down">-0,89% 🔴</span></td>
+                        <td>$1.754,01</td>
+                        <td><span class="badge-up">+0,91% 🟢</span></td>
                         <td>—</td>
                     </tr>
                     <tr>
                         <td><strong>Dólar Cripto</strong></td>
-                        <td>$1.736,93</td>
-                        <td>$1.744,87</td>
-                        <td><span class="badge-up">+0,22% 🟢</span></td>
-                        <td>$7,94 (0,46%)</td>
+                        <td>$1.741,63</td>
+                        <td>$1.744,99</td>
+                        <td><span class="badge-up">+0,46% 🟢</span></td>
+                        <td>$3,36 (0,19%)</td>
                     </tr>
                 </tbody>
             </table>
@@ -1575,48 +1386,48 @@
                 <tbody>
                     <tr>
                         <td><strong>Real Cocos</strong></td>
-                        <td>$299,08</td>
+                        <td>$298,66</td>
                         <td>Pagando con tarjeta Cocos</td>
                     </tr>
                     <tr>
                         <td><strong>Banco Credicoop</strong></td>
-                        <td>$307,09</td>
+                        <td>$307,87</td>
                         <td>Requiere cuenta USD vinculada</td>
                     </tr>
                     <tr>
-                        <td><strong>Cocos</strong></td>
-                        <td>$313,82</td>
+                        <td><strong>P2P.me</strong></td>
+                        <td>$310,82</td>
+                        <td>Intercambio P2P</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pix Cocos</strong></td>
+                        <td>$311,37</td>
                         <td>Suma Puntos</td>
                     </tr>
                     <tr>
                         <td><strong>ARQ</strong></td>
-                        <td>$313,96</td>
+                        <td>$312,16</td>
                         <td>Billetera digital</td>
                     </tr>
                     <tr>
-                        <td><strong>P2P.me</strong></td>
-                        <td>$314,55</td>
-                        <td>Intercambio P2P</td>
-                    </tr>
-                    <tr>
                         <td><strong>Satoshi Tango</strong></td>
-                        <td>$317,02</td>
+                        <td>$315,32</td>
                         <td>Plataforma digital</td>
                     </tr>
                     <tr>
                         <td><strong>Ripio</strong></td>
-                        <td>$317,88</td>
+                        <td>$316,34</td>
                         <td>Exchange cripto</td>
                     </tr>
                     <tr>
-                        <td><strong>Vesseo</strong></td>
-                        <td>$318,71</td>
-                        <td>Billetera digital</td>
+                        <td><strong>Global66</strong></td>
+                        <td>$316,36</td>
+                        <td>Plan Pro gratis 30 días</td>
                     </tr>
                     <tr>
-                        <td><strong>Global66</strong></td>
-                        <td>$318,98</td>
-                        <td>Plan Pro gratis 30 días</td>
+                        <td><strong>Astropay</strong></td>
+                        <td>$316,59</td>
+                        <td>Billetera digital</td>
                     </tr>
                 </tbody>
             </table>
@@ -1626,11 +1437,11 @@
         <div class="section-header">
             <h2 class="section-title">📝 RESUMEN ESTRATÉGICO</h2>
         </div>
-        <p>Diciembre comienza con el mercado digiriendo un noviembre atípico —con fuerte rotación hacia India (SENSEX +14,2%) y España (IBEX 35 +10,87%), mientras los índices tecnológicos estadounidenses y las criptomonedas cedieron terreno— y con la atención puesta hoy en la declaración a puerta cerrada de Jensen Huang ante el Congreso estadounidense por las exportaciones de chips de IA. En el premarket predominan los números verdes en futuros de EE. UU. (Nasdaq 100 +0,34%, S&amp;P 500 +0,30%), retroceso del VIX a 20,75 (-3,07%) y recuperación en Bitcoin sobre los $60.975 (+0,82%). En el frente local, el Merval subió a 85.708 puntos (+2,20%) impulsado por fuertes alzas en ADRs como Edenor (+9,52%) y Banco Macro (+5,17%), con el Riesgo País en 985 puntos (-7,94% en 7 días) y los dólares financieros operando a la baja (MEP $1.653,14 y CCL $1.738,11).</p>
+        <p>La jornada queda marcada por el luto histórico tras el fallecimiento de Warren Buffett a los 96 años, símbolo máximo de la inversión en valor y la disciplina de largo plazo, en contraste con la tormenta política y judicial que rodea a Nvidia y Jensen Huang tras su audiencia a puerta cerrada en el Congreso. En el plano financiero, el avance del petróleo ($87,52, +1,32%) y el salto de los rendimientos del Tesoro estadounidense (con la tasa a 10 años tocando el 5,054%, +2,66%) presionan a los futuros del Nasdaq 100 (-1,08%) y al Bitcoin ($59.600, -0,75%). En Argentina, el Riesgo País profundizó su baja hasta los 969 puntos (-1,62% diario y -7,94% en 7 días), mientras el Merval tomó ganancias en 83.894 puntos (-2,10%) ante bajas en bancos (GGAL -6,68%, BMA -4,99%) compensadas por energéticas como YPF (+4,17%) y Vista (+1,79%), con el Dólar Blue cayendo a $1.665 (-1,77%) frente al repunte de los dólares financieros (MEP $1.663,29; CCL $1.754,01).</p>
 
         <blockquote>
-            💡 PARA PENSAR<br>
-            "Cuando las estadísticas históricas chocan con dos cierres de diciembre consecutivos en rojo y una audiencia clave sobre semiconductores en el Capitolio, la ventaja no está en adivinar el rally navideño, sino en gestionar la exposición antes de los datos de empleo y la reunión de la Fed."
+            💡 EN MEMORIA DE WARREN BUFFETT (1930 – 2026)<br>
+            "El mercado es un dispositivo para transferir dinero del impaciente al paciente. Hoy que el ruido tecnológico y las tasas sobre el 5% ponen a prueba los nervios de corto plazo, el legado del Oráculo de Omaha recuerda que la disciplina, el margen de seguridad y el temple siguen siendo el verdadero activo refugio."
         </blockquote>
 
         <div class="social-bar">
