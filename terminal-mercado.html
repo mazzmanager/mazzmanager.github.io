@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Dashboard interactivo de análisis técnico con IA cada 15 minutos, Heatmap de liquidez, RSI multi-temporalidad, flujo de órdenes y noticias en tiempo real por Mazz Manager©." />
+  <meta name="description" content="Dashboard interactivo de análisis técnico con IA cada 15 minutos, Heatmap de liquidez, RSI multi-temporalidad, flujo de órdenes, derivados y noticias en tiempo real por Mazz Manager©." />
   <meta name="author" content="Juan Martín Díaz Mazz" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Terminal de Mercado en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Monitor en tiempo real de acción del precio, análisis cuantitativo IA, Heatmap de liquidez, RSI multi-temporalidad y noticias de mercado." />
+  <meta property="og:description" content="Monitor en tiempo real de acción del precio, análisis cuantitativo IA, Heatmap de liquidez, derivados, RSI multi-temporalidad y noticias de mercado." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
@@ -296,7 +296,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .asset-controls {
@@ -788,6 +788,108 @@
       line-height: 1;
     }
 
+    /* =========================================================
+       FILA INFERIOR DE DERIVADOS (BINANCE FUTURES PERPETUOS)
+       ========================================================= */
+    .derivatives-panel {
+      margin-top: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 13px 16px;
+    }
+
+    .derivatives-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 8px;
+      margin-bottom: 11px;
+    }
+
+    .derivatives-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .deriv-card {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .deriv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .deriv-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .deriv-pill {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .pill-bull { background: rgba(16, 185, 129, 0.16); color: var(--accent-green); }
+    .pill-bear { background: rgba(220, 38, 38, 0.18); color: var(--brand-red); }
+    .pill-cyan { background: rgba(0, 207, 180, 0.15); color: var(--accent-cyan); }
+
+    .deriv-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .deriv-val {
+      font-family: 'Squada One', sans-serif;
+      font-size: 25px;
+      line-height: 1.05;
+      color: var(--text-primary);
+    }
+
+    .deriv-sub {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .ls-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--brand-red);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .ls-bar-fill {
+      height: 100%;
+      width: 50%;
+      background: var(--accent-green);
+      transition: width 0.4s ease;
+    }
+
     /* Cinta Inferior de Noticias en Tiempo Real */
     .news-ticker-bar {
       position: fixed;
@@ -864,12 +966,12 @@
 
     /* Aviso Educativo y Footer */
     .disclaimer-banner {
-      margin-top: 16px;
+      margin-top: 14px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-left: 4px solid var(--brand-red);
       border-radius: 8px;
-      padding: 12px 16px;
+      padding: 11px 16px;
       font-size: 12px;
       color: var(--text-muted);
       display: flex;
@@ -995,10 +1097,16 @@
       .dashboard-grid {
         grid-template-columns: 1fr 1fr;
       }
+      .derivatives-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 860px) {
       .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .derivatives-grid {
         grid-template-columns: 1fr;
       }
       .chart-container-box {
@@ -1210,6 +1318,70 @@
       </div>
     </section>
 
+    <!-- Fila de Derivados & Futuros Perpetuos (Binance Futures) -->
+    <section class="derivatives-panel">
+      <div class="derivatives-header">
+        <h2 class="panel-title"><i class="fa-solid fa-layer-group"></i> Derivados &amp; Futuros Perpetuos (<span id="derivSymbolLabel">BTCUSDT</span>)</h2>
+        <span class="flow-meta">BINANCE FUTURES • ACTUALIZACIÓN 30S</span>
+      </div>
+
+      <div class="derivatives-grid">
+        <!-- 1. Funding Rate -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">Funding Rate (8H)</span>
+            <span class="deriv-pill pill-bull" id="fundingBiasBadge">CARGANDO</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-val" id="fundingRateVal">--%</span>
+            <span class="deriv-sub" id="fundingCountdown">Corte: --:--:--</span>
+          </div>
+        </div>
+
+        <!-- 2. Open Interest -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">Open Interest (Interés Abierto)</span>
+            <span class="deriv-pill pill-cyan">PERPETUO</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-val" id="openInterestUsd">US$ --</span>
+            <span class="deriv-sub" id="openInterestCoin">-- BTC</span>
+          </div>
+        </div>
+
+        <!-- 3. Ratio Long / Short Global -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">Ratio Long / Short (Cuentas)</span>
+            <span class="deriv-pill pill-cyan" id="globalLsRatioVal">Ratio --</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-sub" style="color:var(--accent-green);" id="globalLongPct">L: --%</span>
+            <span class="deriv-sub" style="color:var(--brand-red);" id="globalShortPct">S: --%</span>
+          </div>
+          <div class="ls-bar-wrap">
+            <div class="ls-bar-fill" id="globalLsBar"></div>
+          </div>
+        </div>
+
+        <!-- 4. Top Traders Long / Short -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">Top Traders (Posiciones)</span>
+            <span class="deriv-pill pill-cyan" id="topLsRatioVal">Ratio --</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-sub" style="color:var(--accent-green);" id="topLongPct">L: --%</span>
+            <span class="deriv-sub" style="color:var(--brand-red);" id="topShortPct">S: --%</span>
+          </div>
+          <div class="ls-bar-wrap">
+            <div class="ls-bar-fill" id="topLsBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Aviso Educativo -->
     <div class="disclaimer-banner">
       <i class="fa-solid fa-circle-info" style="color: var(--brand-red); font-size: 16px;"></i>
@@ -1353,7 +1525,7 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA
+    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA + DERIVADOS
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -1367,6 +1539,7 @@
     let supplyLine = null;
     let demandLine = null;
     let allCandles = [];
+    let nextFundingTimeMs = 0;
 
     // Heatmap Canvas
     const heatmapCanvas = document.getElementById('heatmapCanvas');
@@ -1597,7 +1770,14 @@
           updateEma50Badge(lastCandle.close, lastPoint.value);
         }
 
-        chart.timeScale().fitContent();
+        if (allCandles.length > 50) {
+          chart.timeScale().setVisibleLogicalRange({
+            from: 50,
+            to: allCandles.length - 1
+          });
+        } else {
+          chart.timeScale().fitContent();
+        }
 
         const recent = allCandles.slice(-30);
         const sup = Math.min(...recent.map(c => c.low));
@@ -1608,6 +1788,99 @@
       } catch (err) {
         console.error('Error cargando velas:', err);
       }
+    }
+
+    // =========================================================
+    // CARGA DE MÉTRICAS DE DERIVADOS (BINANCE FUTURES)
+    // =========================================================
+    async function loadDerivativesData(symbol) {
+      document.getElementById('derivSymbolLabel').textContent = symbol;
+      const baseAsset = symbol.replace('USDT', '');
+
+      try {
+        const [premiumRes, oiRes, globalLsRes, topLsRes] = await Promise.all([
+          fetch(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${symbol}`),
+          fetch(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${symbol}`),
+          fetch(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=5m&limit=1`),
+          fetch(`https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=${symbol}&period=5m&limit=1`)
+        ]);
+
+        const premium = await premiumRes.json();
+        const oi = await oiRes.json();
+        const globalLs = await globalLsRes.json();
+        const topLs = await topLsRes.json();
+
+        // 1. Funding Rate
+        if (premium && premium.lastFundingRate !== undefined) {
+          const ratePct = parseFloat(premium.lastFundingRate) * 100;
+          const rateEl = document.getElementById('fundingRateVal');
+          const biasBadge = document.getElementById('fundingBiasBadge');
+
+          rateEl.textContent = `${ratePct >= 0 ? '+' : ''}${ratePct.toFixed(4)}%`;
+          rateEl.style.color = ratePct >= 0 ? 'var(--accent-green)' : 'var(--brand-red)';
+
+          biasBadge.textContent = ratePct >= 0 ? 'PAGAN LONGS' : 'PAGAN SHORTS';
+          biasBadge.className = `deriv-pill ${ratePct >= 0 ? 'pill-bull' : 'pill-bear'}`;
+
+          if (premium.nextFundingTime) {
+            nextFundingTimeMs = parseInt(premium.nextFundingTime, 10);
+          }
+        }
+
+        // 2. Open Interest
+        if (oi && oi.openInterest !== undefined && premium && premium.markPrice) {
+          const oiCoins = parseFloat(oi.openInterest);
+          const markPrice = parseFloat(premium.markPrice);
+          const oiUsd = oiCoins * markPrice;
+
+          let oiUsdFormatted = '';
+          if (oiUsd >= 1e9) oiUsdFormatted = `US$ ${(oiUsd / 1e9).toFixed(2)}B`;
+          else if (oiUsd >= 1e6) oiUsdFormatted = `US$ ${(oiUsd / 1e6).toFixed(1)}M`;
+          else oiUsdFormatted = formatUSD(oiUsd);
+
+          document.getElementById('openInterestUsd').textContent = oiUsdFormatted;
+          document.getElementById('openInterestCoin').textContent =
+            `${Math.round(oiCoins).toLocaleString('en-US')} ${baseAsset}`;
+        }
+
+        // 3. Ratio Long/Short Global
+        if (Array.isArray(globalLs) && globalLs.length > 0) {
+          const item = globalLs[0];
+          const longPct = (parseFloat(item.longAccount) * 100).toFixed(1);
+          const shortPct = (parseFloat(item.shortAccount) * 100).toFixed(1);
+          const ratio = parseFloat(item.longShortRatio).toFixed(2);
+
+          document.getElementById('globalLsRatioVal').textContent = `Ratio ${ratio}`;
+          document.getElementById('globalLongPct').textContent = `L: ${longPct}%`;
+          document.getElementById('globalShortPct').textContent = `S: ${shortPct}%`;
+          document.getElementById('globalLsBar').style.width = `${longPct}%`;
+        }
+
+        // 4. Top Traders Long/Short
+        if (Array.isArray(topLs) && topLs.length > 0) {
+          const item = topLs[0];
+          const longPct = (parseFloat(item.longAccount) * 100).toFixed(1);
+          const shortPct = (parseFloat(item.shortAccount) * 100).toFixed(1);
+          const ratio = parseFloat(item.longShortRatio).toFixed(2);
+
+          document.getElementById('topLsRatioVal').textContent = `Ratio ${ratio}`;
+          document.getElementById('topLongPct').textContent = `L: ${longPct}%`;
+          document.getElementById('topShortPct').textContent = `S: ${shortPct}%`;
+          document.getElementById('topLsBar').style.width = `${longPct}%`;
+        }
+      } catch (err) {
+        console.error('Error cargando datos de derivados:', err);
+      }
+    }
+
+    function updateFundingCountdown() {
+      if (!nextFundingTimeMs) return;
+      const diff = Math.max(0, nextFundingTimeMs - Date.now());
+      const hrs = Math.floor(diff / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+      document.getElementById('fundingCountdown').textContent =
+        `Corte: ${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
     async function loadAIAndNews(symbol) {
@@ -1691,7 +1964,7 @@
             allCandles[lastIdx] = bar;
           } else if (bar.time > allCandles[lastIdx].time) {
             allCandles.push(bar);
-            if (allCandles.length > 300) allCandles.shift();
+            if (allCandles.length > 350) allCandles.shift();
           }
 
           const emaPoints = buildEMA50Points(allCandles, 50);
@@ -1975,14 +2248,20 @@
       connectSockets(currentSymbol, currentTimeframe);
       updateMultiTimeframeRSI(currentSymbol);
       loadAIAndNews(currentSymbol);
+      loadDerivativesData(currentSymbol);
     }
 
     initTerminal();
     updateMarketSessions();
     loadFearAndGreed();
     updateAICountdown();
+    updateFundingCountdown();
 
-    setInterval(updateAICountdown, 1000);
+    setInterval(() => {
+      updateAICountdown();
+      updateFundingCountdown();
+    }, 1000);
+    setInterval(() => loadDerivativesData(currentSymbol), 30000);
     setInterval(() => updateMultiTimeframeRSI(currentSymbol), 60000);
     setInterval(updateMarketSessions, 30000);
     setInterval(loadFearAndGreed, 300000);
