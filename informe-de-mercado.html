@@ -1493,5 +1493,153 @@
         document.addEventListener('dragstart', function(e) { e.preventDefault(); });
     </script>
 
+<!-- =========================================================
+     CINTA DE NOTICIAS EN VIVO — MAZZ MANAGER©
+     ========================================================= -->
+<style>
+  /* Asegura espacio inferior para que la cinta no tape el footer ni los botones flotantes */
+  body {
+    padding-bottom: 44px !important;
+  }
+
+  .fixed-floating-stack {
+    bottom: 50px !important;
+  }
+
+  .mazz-news-ticker-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: #0a0a0a;
+    border-top: 1px solid #DC2626;
+    z-index: 9400;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  [data-theme="light"] .mazz-news-ticker-bar {
+    background: #141414;
+  }
+
+  .mazz-news-badge {
+    background: #DC2626;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 14px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  .mazz-news-marquee-wrap {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .mazz-news-marquee-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: mazzMarqueeScroll 45s linear infinite;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #f4f4f4;
+  }
+
+  .mazz-news-marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  .mazz-news-marquee-track a {
+    color: #f4f4f4;
+    text-decoration: none;
+    margin-right: 42px;
+    transition: color 0.2s ease;
+  }
+
+  .mazz-news-marquee-track a:hover {
+    color: #00cfb4;
+  }
+
+  .mazz-news-sep {
+    color: #DC2626;
+    margin-right: 10px;
+    font-weight: 900;
+  }
+
+  @keyframes mazzMarqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  @media (max-width: 640px) {
+    .mazz-news-badge {
+      padding: 0 10px;
+      font-size: 10px;
+    }
+    .mazz-news-marquee-track {
+      font-size: 11px;
+    }
+  }
+</style>
+
+<div class="mazz-news-ticker-bar" role="region" aria-label="Últimas noticias financieras">
+  <div class="mazz-news-badge">
+    <i class="fa-solid fa-satellite-dish"></i>
+    <span>ÚLTIMAS NOTICIAS</span>
+  </div>
+  <div class="mazz-news-marquee-wrap">
+    <div class="mazz-news-marquee-track" id="mazzNewsTickerTrack">
+      <span><span class="mazz-news-sep">///</span> Sincronizando titulares financieros en vivo...</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function initMazzLiveNewsTicker() {
+    const WORKER_NEWS_URL = "https://mazz-terminal-ai.jmartin-mazz.workers.dev?symbol=BTCUSDT";
+    const trackEl = document.getElementById("mazzNewsTickerTrack");
+    if (!trackEl) return;
+
+    async function fetchLiveHeadlines() {
+      try {
+        const res = await fetch(WORKER_NEWS_URL);
+        const data = await res.json();
+
+        if (data && Array.isArray(data.news) && data.news.length > 0) {
+          trackEl.innerHTML = data.news.map(item => {
+            const safeTitle = String(item.title || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            const safeLink = item.link || "#";
+            return `<a href="${safeLink}" target="_blank" rel="noopener noreferrer"><span class="mazz-news-sep">///</span> ${safeTitle}</a>`;
+          }).join("");
+
+          // Ajusta dinámicamente la velocidad según la cantidad de titulares para mantener ritmo constante
+          const durationSec = Math.max(35, data.news.length * 6);
+          trackEl.style.animationDuration = `${durationSec}s`;
+        }
+      } catch (err) {
+        console.error("Error cargando titulares en vivo:", err);
+      }
+    }
+
+    fetchLiveHeadlines();
+    // Refresca cada 15 minutos sincronizado con el ciclo del Worker
+    setInterval(fetchLiveHeadlines, 15 * 60 * 1000);
+  })();
+</script>
+
 </body>
 </html>
