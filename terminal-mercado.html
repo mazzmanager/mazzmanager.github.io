@@ -1473,11 +1473,16 @@
       wickUpColor: '#10B981'
     });
 
-    window.addEventListener('resize', () => {
-      chart.applyOptions({ width: chartContainer.clientWidth, height: chartContainer.clientHeight });
+    new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const { width, height } = entry.contentRect;
+        if (width > 0 && height > 0) {
+          chart.applyOptions({ width: Math.floor(width), height: Math.floor(height) });
+        }
+      }
       resizeHeatmapCanvas();
       renderHeatmap();
-    });
+    }).observe(chartContainer);
 
     function formatUSD(num) {
       return 'US$ ' + Number(num).toLocaleString('en-US', {
