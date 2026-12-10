@@ -1676,14 +1676,13 @@
       wickUpColor: '#10B981'
     });
 
-    // Serie de línea para EMA 50 con cambio dinámico de color (verde/rojo)
-    const ema50Series = chart.addLineSeries({
-      lineWidth: 2,
-      priceLineVisible: false,
-      lastValueVisible: false,
-      title: 'EMA 50'
-    });
-
+// Serie de línea para EMA 50 con cambio dinámico de color (verde/rojo)
+const ema50Series = chart.addLineSeries({
+  lineWidth: 2,
+  priceLineVisible: false,
+  lastValueVisible: false
+});
+    
     new ResizeObserver(entries => {
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
