@@ -647,6 +647,22 @@
 
     #tvChart { width: 100%; height: 100%; }
 
+    .ema-badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-green);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ema-badge.bearish {
+      background: rgba(220, 38, 38, 0.18);
+      color: var(--brand-red);
+    }
+
     .quick-stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1132,7 +1148,10 @@
       <div class="panel-card">
         <div class="panel-header">
           <h2 class="panel-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio en Tiempo Real</h2>
-          <span class="flow-meta" id="chartSubtitle">BTCUSDT • 5M</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="ema-badge" id="emaStatusBadge">EMA 50: --</span>
+            <span class="flow-meta" id="chartSubtitle">BTCUSDT • 5M</span>
+          </div>
         </div>
 
         <div class="chart-container-box">
@@ -1347,6 +1366,7 @@
     let flowCounter = 0;
     let supplyLine = null;
     let demandLine = null;
+    let allCandles = [];
 
     // Heatmap Canvas
     const heatmapCanvas = document.getElementById('heatmapCanvas');
@@ -1473,6 +1493,14 @@
       wickUpColor: '#10B981'
     });
 
+    // Serie de línea para EMA 50 con cambio dinámico de color (verde/rojo)
+    const ema50Series = chart.addLineSeries({
+      lineWidth: 2,
+      priceLineVisible: false,
+      lastValueVisible: true,
+      title: 'EMA 50'
+    });
+
     new ResizeObserver(entries => {
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
@@ -1489,6 +1517,40 @@
         minimumFractionDigits: num < 10 ? 4 : 2,
         maximumFractionDigits: num < 10 ? 4 : 2
       });
+    }
+
+    // Cálculo y pintado dinámico de EMA 50
+    function buildEMA50Points(candles, period = 50) {
+      if (candles.length < period) return [];
+      const k = 2 / (period + 1);
+      let sum = 0;
+      for (let i = 0; i < period; i++) {
+        sum += candles[i].close;
+      }
+      let ema = sum / period;
+      const points = [];
+
+      for (let i = period - 1; i < candles.length; i++) {
+        if (i > period - 1) {
+          ema = (candles[i].close - ema) * k + ema;
+        }
+        const isBullish = candles[i].close >= ema;
+        points.push({
+          time: candles[i].time,
+          value: ema,
+          color: isBullish ? '#10B981' : '#DC2626'
+        });
+      }
+      return points;
+    }
+
+    function updateEma50Badge(lastClose, lastEma) {
+      const badge = document.getElementById('emaStatusBadge');
+      if (!badge || lastEma == null) return;
+      const isBullish = lastClose >= lastEma;
+      const decimals = lastEma < 10 ? 4 : 2;
+      badge.textContent = `EMA 50: ${lastEma.toFixed(decimals)} (${isBullish ? 'ALCISTA' : 'BAJISTA'})`;
+      badge.className = isBullish ? 'ema-badge' : 'ema-badge bearish';
     }
 
     function drawZonesOnChart(support, resistance) {
@@ -1516,19 +1578,28 @@
 
     async function loadHistoricalCandles(symbol, tf) {
       try {
-        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=200`);
+        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=250`);
         const data = await res.json();
-        const candles = data.map(d => ({
+        allCandles = data.map(d => ({
           time: d[0] / 1000,
           open: parseFloat(d[1]),
           high: parseFloat(d[2]),
           low: parseFloat(d[3]),
           close: parseFloat(d[4])
         }));
-        candleSeries.setData(candles);
+        candleSeries.setData(allCandles);
+
+        const emaPoints = buildEMA50Points(allCandles, 50);
+        ema50Series.setData(emaPoints);
+        if (emaPoints.length > 0) {
+          const lastCandle = allCandles[allCandles.length - 1];
+          const lastPoint = emaPoints[emaPoints.length - 1];
+          updateEma50Badge(lastCandle.close, lastPoint.value);
+        }
+
         chart.timeScale().fitContent();
 
-        const recent = candles.slice(-30);
+        const recent = allCandles.slice(-30);
         const sup = Math.min(...recent.map(c => c.low));
         const resLvl = Math.max(...recent.map(c => c.high));
         document.getElementById('aiSupplyZone').textContent = formatUSD(resLvl);
@@ -1605,13 +1676,31 @@
       klineSocket.onmessage = (event) => {
         const msg = JSON.parse(event.data);
         const k = msg.k;
-        candleSeries.update({
+        const bar = {
           time: k.t / 1000,
           open: parseFloat(k.o),
           high: parseFloat(k.h),
           low: parseFloat(k.l),
           close: parseFloat(k.c)
-        });
+        };
+        candleSeries.update(bar);
+
+        if (allCandles.length > 0) {
+          const lastIdx = allCandles.length - 1;
+          if (allCandles[lastIdx].time === bar.time) {
+            allCandles[lastIdx] = bar;
+          } else if (bar.time > allCandles[lastIdx].time) {
+            allCandles.push(bar);
+            if (allCandles.length > 300) allCandles.shift();
+          }
+
+          const emaPoints = buildEMA50Points(allCandles, 50);
+          if (emaPoints.length > 0) {
+            const latestEmaPoint = emaPoints[emaPoints.length - 1];
+            ema50Series.update(latestEmaPoint);
+            updateEma50Badge(bar.close, latestEmaPoint.value);
+          }
+        }
       };
 
       tickerSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${symLower}@ticker`);
