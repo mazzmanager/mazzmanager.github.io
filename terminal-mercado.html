@@ -1237,6 +1237,17 @@
     // CONFIGURACIÓN DE WORKER IA Y PROTECCIÓN
     // =========================================================
     const WORKER_URL = "https://mazz-terminal-ai.jmartin-mazz.workers.dev";
+    function syncTopMargin() {
+      const nav = document.querySelector('.mazz-navbar, header, nav');
+      const wrapper = document.querySelector('.terminal-wrapper');
+      if (nav && wrapper) {
+        const navHeight = nav.getBoundingClientRect().height;
+        wrapper.style.paddingTop = (navHeight + 12) + 'px';
+      }
+    }
+    window.addEventListener('load', syncTopMargin);
+    window.addEventListener('resize', syncTopMargin);
+    syncTopMargin();
 
     document.getElementById('dynamicYear').textContent = new Date().getFullYear();
 
