@@ -7,6 +7,7 @@
   ].includes(currentPage);
   const isFinanzas = [
     'informe-de-mercado.html',
+    'terminal-mercado.html',
     'aprende-a-leer-earnings.html',
     'opera-bien-cedears.html',
     'calculadora-renta-fija.html',
@@ -62,6 +63,11 @@
             <li>
               <a href="informe-de-mercado.html">
                 <i class="fas fa-newspaper"></i> Informe de Mercados
+              </a>
+            </li>
+            <li>
+              <a href="terminal-mercado.html">
+                <i class="fas fa-terminal"></i> Terminal en Vivo
               </a>
             </li>
 
