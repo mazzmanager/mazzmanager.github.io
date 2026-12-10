@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Dashboard interactivo de análisis técnico, Heatmap de liquidez, RSI multi-temporalidad, flujo de órdenes institucionales y sesiones globales en tiempo real por Mazz Manager©." />
+  <meta name="description" content="Dashboard interactivo de análisis técnico con IA cada 15 minutos, Heatmap de liquidez, RSI multi-temporalidad, flujo de órdenes y noticias en tiempo real por Mazz Manager©." />
   <meta name="author" content="Juan Martín Díaz Mazz" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Terminal de Mercado en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Monitor en tiempo real de acción del precio, Heatmap de liquidez, RSI multi-temporalidad, Live Flow de ballenas y sesiones de mercado." />
+  <meta property="og:description" content="Monitor en tiempo real de acción del precio, análisis cuantitativo IA, Heatmap de liquidez, RSI multi-temporalidad y noticias de mercado." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
@@ -65,7 +65,6 @@
       --watermark-opacity: 0.04;
     }
 
-    /* Ocultamiento de Scrollbars */
     html, body {
       scrollbar-width: none !important;
       -ms-overflow-style: none !important;
@@ -79,6 +78,7 @@
       font-size: 15px;
       line-height: 1.6;
       padding-top: 66px;
+      padding-bottom: 40px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -89,7 +89,6 @@
       height: 0 !important;
     }
 
-    /* Bloqueo de Selección y Arrastre */
     body, * {
       box-sizing: border-box;
       user-select: none !important;
@@ -107,7 +106,6 @@
       pointer-events: auto !important;
     }
 
-    /* Marca de Agua Diagonal */
     .bg-watermark {
       position: fixed;
       inset: 0;
@@ -118,7 +116,7 @@
       background-repeat: repeat;
     }
 
-    /* Estilos para la Barra Inyectada por mazz-nav.js */
+    /* Barra Global mazz-nav.js */
     .mazz-navbar {
       position: fixed;
       top: 0;
@@ -132,7 +130,7 @@
     }
 
     .nav-container {
-      max-width: 1520px;
+      max-width: 1580px;
       height: 100%;
       margin: 0 auto;
       padding: 0 24px;
@@ -170,9 +168,7 @@
       padding: 0;
     }
 
-    .nav-item {
-      position: relative;
-    }
+    .nav-item { position: relative; }
 
     .nav-link {
       background: transparent;
@@ -198,9 +194,7 @@
       background: rgba(220, 38, 38, 0.14);
     }
 
-    .nav-link.active {
-      border-bottom: 2px solid var(--brand-red);
-    }
+    .nav-link.active { border-bottom: 2px solid var(--brand-red); }
 
     .nav-dropdown {
       position: absolute;
@@ -270,10 +264,7 @@
       color: var(--accent-cyan);
     }
 
-    .nav-dropdown a.coming-soon {
-      opacity: 0.55;
-      cursor: default;
-    }
+    .nav-dropdown a.coming-soon { opacity: 0.55; cursor: default; }
 
     .nav-toggle {
       display: none;
@@ -290,12 +281,12 @@
     .terminal-wrapper {
       position: relative;
       z-index: 1;
-      max-width: 1520px;
+      max-width: 1580px;
       margin: 0 auto;
-      padding: 18px 20px 80px;
+      padding: 16px 20px 60px;
     }
 
-    /* Barra Superior de Ticker y Controles */
+    /* Barra Superior de Ticker */
     .ticker-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
@@ -329,9 +320,7 @@
       outline: none;
     }
 
-    .asset-select:focus {
-      border-color: var(--brand-red);
-    }
+    .asset-select:focus { border-color: var(--brand-red); }
 
     .price-display {
       display: flex;
@@ -354,15 +343,8 @@
       border-radius: 5px;
     }
 
-    .positive {
-      color: var(--accent-green);
-      background: rgba(16, 185, 129, 0.14);
-    }
-
-    .negative {
-      color: var(--brand-red);
-      background: rgba(220, 38, 38, 0.14);
-    }
+    .positive { color: var(--accent-green); background: rgba(16, 185, 129, 0.14); }
+    .negative { color: var(--brand-red); background: rgba(220, 38, 38, 0.14); }
 
     .tf-buttons {
       display: flex;
@@ -412,9 +394,7 @@
       transition: border-color 0.2s;
     }
 
-    .theme-switcher-btn:hover {
-      border-color: var(--accent-cyan);
-    }
+    .theme-switcher-btn:hover { border-color: var(--accent-cyan); }
 
     .status-badge {
       display: flex;
@@ -441,11 +421,11 @@
       50% { opacity: 0.4; transform: scale(0.85); }
     }
 
-    /* Grilla Modular del Dashboard */
+    /* Grilla de 4 Columnas en Escritorio */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: 330px 1fr 330px;
-      gap: 16px;
+      grid-template-columns: 290px 290px 1fr 310px;
+      gap: 14px;
       align-items: stretch;
     }
 
@@ -453,10 +433,10 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .panel-header {
@@ -469,26 +449,89 @@
 
     .panel-title {
       font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       margin: 0;
     }
 
-    .panel-title i {
-      color: var(--brand-red);
+    .panel-title i { color: var(--brand-red); }
+
+    /* Columna 1: Análisis IA cada 15 minutos */
+    .ai-header-badge {
+      background: rgba(0, 207, 180, 0.15);
+      color: var(--accent-cyan);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
     }
 
-    /* Heatmap de Liquidez (Fase 3) */
+    .ai-analysis-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ai-levels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .level-box {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .level-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .level-val {
+      font-family: 'Squada One', sans-serif;
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    .ai-timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Columna 2: Heatmap + Live Flow */
     .heatmap-wrapper {
       position: relative;
       width: 100%;
-      height: 220px;
+      height: 195px;
       background: #09090d;
       border: 1px solid var(--border-color);
       border-radius: 8px;
@@ -506,7 +549,7 @@
       align-items: center;
       justify-content: space-between;
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--text-muted);
       margin-top: -6px;
@@ -514,39 +557,32 @@
 
     .legend-gradient {
       flex: 1;
-      height: 6px;
+      height: 5px;
       margin: 0 8px;
       border-radius: 4px;
       background: linear-gradient(90deg, #120924 0%, #581c87 35%, #ea580c 70%, #fde047 100%);
     }
 
-    /* Columna Izquierda: Live Flow + Flow Pressure */
     .flow-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      height: 215px;
+      gap: 5px;
+      height: 225px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
-    .flow-list::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    .flow-list::-webkit-scrollbar-thumb {
-      background: var(--border-color);
-      border-radius: 4px;
-    }
+    .flow-list::-webkit-scrollbar { width: 4px; }
+    .flow-list::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
 
     .flow-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 6px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       background: var(--bg-subcard);
       border-left: 3px solid transparent;
@@ -558,20 +594,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .flow-buy {
-      border-left-color: var(--accent-green);
-      color: var(--accent-green);
-    }
-
-    .flow-sell {
-      border-left-color: var(--brand-red);
-      color: var(--brand-red);
-    }
-
-    .flow-whale {
-      background: rgba(243, 186, 47, 0.14);
-      border-left-color: var(--accent-gold);
-    }
+    .flow-buy { border-left-color: var(--accent-green); color: var(--accent-green); }
+    .flow-sell { border-left-color: var(--brand-red); color: var(--brand-red); }
+    .flow-whale { background: rgba(243, 186, 47, 0.14); border-left-color: var(--accent-gold); }
 
     .flow-meta {
       color: var(--text-muted);
@@ -579,26 +604,25 @@
       font-weight: 600;
     }
 
-    /* Medidor de Presión (Flow Pressure) */
     .pressure-box {
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
 
     .pressure-labels {
       display: flex;
       justify-content: space-between;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       margin-bottom: 6px;
     }
 
     .pressure-bar-bg {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: var(--brand-red);
       border-radius: 999px;
       overflow: hidden;
@@ -611,7 +635,7 @@
       transition: width 0.4s ease;
     }
 
-    /* Columna Central: Gráfico Principal */
+    /* Columna 3: Gráfico Principal */
     .chart-container-box {
       position: relative;
       width: 100%;
@@ -622,10 +646,7 @@
       background: #0d0d0d;
     }
 
-    #tvChart {
-      width: 100%;
-      height: 100%;
-    }
+    #tvChart { width: 100%; height: 100%; }
 
     .quick-stats-row {
       display: grid;
@@ -637,12 +658,12 @@
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 12px;
     }
 
     .stat-mini-label {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -650,12 +671,12 @@
 
     .stat-mini-val {
       font-family: 'Squada One', sans-serif;
-      font-size: 22px;
+      font-size: 21px;
       color: var(--text-primary);
       margin-top: 2px;
     }
 
-    /* Columna Derecha: RSI Multi-TF, Sesiones y Fear & Greed */
+    /* Columna 4: RSI Multi-TF, Sesiones y Fear & Greed */
     .rsi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -666,7 +687,7 @@
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 10px;
+      padding: 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -674,23 +695,23 @@
 
     .rsi-tf {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--text-muted);
     }
 
     .rsi-value {
       font-family: 'Squada One', sans-serif;
-      font-size: 24px;
+      font-size: 23px;
       line-height: 1;
     }
 
     .rsi-tag {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
       text-transform: uppercase;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 4px;
     }
 
@@ -698,11 +719,10 @@
     .tag-oversold { background: rgba(16,185,129,0.2); color: #10B981; }
     .tag-neutral { background: rgba(136,136,136,0.2); color: var(--text-secondary); }
 
-    /* Sesiones Mundiales */
     .sessions-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .session-row {
@@ -711,31 +731,23 @@
       justify-content: space-between;
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 6px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
     }
 
     .session-status {
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
     }
 
-    .status-open {
-      background: rgba(16, 185, 129, 0.18);
-      color: var(--accent-green);
-    }
+    .status-open { background: rgba(16, 185, 129, 0.18); color: var(--accent-green); }
+    .status-closed { background: rgba(220, 38, 38, 0.18); color: var(--brand-red); }
 
-    .status-closed {
-      background: rgba(220, 38, 38, 0.18);
-      color: var(--brand-red);
-    }
-
-    /* Fear & Greed */
     .fg-box {
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
@@ -753,9 +765,83 @@
       line-height: 1;
     }
 
+    /* Cinta Inferior de Noticias en Tiempo Real */
+    .news-ticker-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 36px;
+      background: #0a0a0a;
+      border-top: 1px solid var(--brand-red);
+      z-index: 9400;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .news-badge {
+      background: var(--brand-red);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .news-marquee-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .news-marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 45s linear infinite;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #f4f4f4;
+    }
+
+    .news-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .news-marquee-track a {
+      color: #f4f4f4;
+      text-decoration: none;
+      margin-right: 42px;
+      transition: color 0.2s;
+    }
+
+    .news-marquee-track a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .news-sep {
+      color: var(--brand-red);
+      margin-right: 10px;
+      font-weight: 900;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
     /* Aviso Educativo y Footer */
     .disclaimer-banner {
-      margin-top: 18px;
+      margin-top: 16px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-left: 4px solid var(--brand-red);
@@ -770,19 +856,19 @@
 
     .mazz-footer {
       text-align: center;
-      padding: 24px 16px;
+      padding: 20px 16px;
       font-family: 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
       border-top: 1px solid var(--border-color);
-      margin-top: 24px;
+      margin-top: 20px;
     }
 
     /* Widgets Flotantes Apilados */
     .fixed-floating-stack {
       position: fixed;
-      bottom: 24px;
+      bottom: 48px;
       right: 24px;
       z-index: 9999;
       display: flex;
@@ -814,9 +900,7 @@
       transition: transform 0.2s;
     }
 
-    .fixed-share-btn:hover {
-      transform: scale(1.06);
-    }
+    .fixed-share-btn:hover { transform: scale(1.06); }
 
     .fixed-donation-btn {
       background: var(--bg-card);
@@ -859,9 +943,7 @@
       gap: 4px;
     }
 
-    .floating-popover.show {
-      display: flex;
-    }
+    .floating-popover.show { display: flex; }
 
     .floating-popover a, .floating-popover button {
       background: transparent;
@@ -886,19 +968,20 @@
     }
 
     /* Responsive */
-    @media (max-width: 1200px) {
+    @media (max-width: 1360px) {
       .dashboard-grid {
-        grid-template-columns: 1fr;
-      }
-      .chart-container-box {
-        height: 380px;
+        grid-template-columns: 1fr 1fr;
       }
     }
 
     @media (max-width: 860px) {
-      .nav-toggle {
-        display: block;
+      .dashboard-grid {
+        grid-template-columns: 1fr;
       }
+      .chart-container-box {
+        height: 360px;
+      }
+      .nav-toggle { display: block; }
       .nav-links {
         position: fixed;
         top: 66px;
@@ -911,9 +994,7 @@
         padding: 16px;
         display: none;
       }
-      .nav-links.mobile-open {
-        display: flex;
-      }
+      .nav-links.mobile-open { display: flex; }
       .nav-dropdown {
         position: static;
         opacity: 1;
@@ -923,18 +1004,16 @@
         box-shadow: none;
         margin-top: 4px;
       }
-      .nav-item.open .nav-dropdown {
-        display: block;
-      }
+      .nav-item.open .nav-dropdown { display: block; }
     }
   </style>
 </head>
 <body>
   <div class="bg-watermark"></div>
 
-  <!-- Contenedor Raíz para tu barra global mazz-nav.js -->
+  <!-- Barra de Navegación Global -->
   <div id="mazz-nav-root"></div>
-  <script src="mazz-nav.js"></script>
+  <script src="mazz-nav.js?v=2"></script>
 
   <!-- Terminal Principal -->
   <main class="terminal-wrapper">
@@ -976,12 +1055,40 @@
       </div>
     </section>
 
-    <!-- Grilla Principal -->
+    <!-- Grilla Principal de 4 Módulos -->
     <section class="dashboard-grid">
-      <!-- Columna Izquierda: Heatmap de Liquidez (Fase 3) + Live Flow -->
+      <!-- Columna 1: Análisis IA cada 15 Minutos (Fase 4) -->
       <div class="panel-card">
         <div class="panel-header">
-          <h2 class="panel-title"><i class="fa-solid fa-fire-flame-curved"></i> Heatmap Liquidez (Order Book)</h2>
+          <h2 class="panel-title"><i class="fa-solid fa-robot"></i> Analizador IA</h2>
+          <span class="ai-header-badge">CADA 15 MIN</span>
+        </div>
+
+        <div class="ai-analysis-body" id="aiAnalysisText">
+          <p style="margin:0;">Sincronizando estructura de mercado y niveles clave con el motor de análisis...</p>
+        </div>
+
+        <div class="ai-levels-grid">
+          <div class="level-box">
+            <div class="level-label">Supply Zone (15M)</div>
+            <div class="level-val" style="color: var(--brand-red);" id="aiSupplyZone">US$ --</div>
+          </div>
+          <div class="level-box">
+            <div class="level-label">Demand Zone (15M)</div>
+            <div class="level-val" style="color: var(--accent-green);" id="aiDemandZone">US$ --</div>
+          </div>
+        </div>
+
+        <div class="ai-timer-bar">
+          <span style="color: var(--text-muted);"><i class="fa-regular fa-clock"></i> PRÓXIMO ANÁLISIS</span>
+          <span style="color: var(--accent-cyan);" id="aiCountdown">15:00</span>
+        </div>
+      </div>
+
+      <!-- Columna 2: Heatmap de Liquidez + Live Flow -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2 class="panel-title"><i class="fa-solid fa-fire-flame-curved"></i> Heatmap Liquidez</h2>
           <span class="flow-meta">100ms</span>
         </div>
 
@@ -1014,7 +1121,7 @@
         </div>
       </div>
 
-      <!-- Columna Central: Gráfico Interactivo -->
+      <!-- Columna 3: Gráfico Interactivo -->
       <div class="panel-card">
         <div class="panel-header">
           <h2 class="panel-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio en Tiempo Real</h2>
@@ -1041,10 +1148,10 @@
         </div>
       </div>
 
-      <!-- Columna Derecha: RSI Multi-TF, Sesiones y Fear & Greed -->
+      <!-- Columna 4: RSI Multi-TF, Sesiones y Fear & Greed -->
       <div class="panel-card">
         <div class="panel-header">
-          <h2 class="panel-title"><i class="fa-solid fa-wave-square"></i> RSI Multi-Temporalidad (14)</h2>
+          <h2 class="panel-title"><i class="fa-solid fa-wave-square"></i> RSI Multi-TF (14)</h2>
           <span class="flow-meta">Auto 60s</span>
         </div>
 
@@ -1056,7 +1163,7 @@
         </div>
 
         <div class="panel-header" style="margin-top:4px;">
-          <h2 class="panel-title"><i class="fa-solid fa-globe"></i> Sesiones de Mercado (UTC)</h2>
+          <h2 class="panel-title"><i class="fa-solid fa-globe"></i> Sesiones Mundiales (UTC)</h2>
         </div>
 
         <div class="sessions-list" id="sessionsList"></div>
@@ -1078,7 +1185,7 @@
     <!-- Aviso Educativo -->
     <div class="disclaimer-banner">
       <i class="fa-solid fa-circle-info" style="color: var(--brand-red); font-size: 16px;"></i>
-      <span><strong>Solo con fines educativos:</strong> Esta terminal muestra datos públicos en tiempo real con propósito informativo y de análisis técnico. No constituye recomendación ni asesoramiento financiero.</span>
+      <span><strong>Solo con fines educativos:</strong> Esta terminal muestra datos públicos en tiempo real y análisis automatizados con propósito informativo. No constituye recomendación ni asesoramiento financiero.</span>
     </div>
 
     <footer class="mazz-footer">
@@ -1086,9 +1193,18 @@
     </footer>
   </main>
 
+  <!-- Cinta Inferior de Noticias en Tiempo Real -->
+  <div class="news-ticker-bar">
+    <div class="news-badge"><i class="fa-solid fa-satellite-dish"></i> ÚLTIMAS NOTICIAS</div>
+    <div class="news-marquee-wrap">
+      <div class="news-marquee-track" id="newsTickerTrack">
+        <span><span class="news-sep">///</span> Sincronizando titulares financieros en vivo...</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Widgets Flotantes Apilados -->
   <div class="fixed-floating-stack" id="floatingStack">
-    <!-- Compartir -->
     <div class="floating-item-wrap">
       <div class="floating-popover" id="sharePopover">
         <a href="https://wa.me/?text=Mirá%20la%20Terminal%20de%20Mercado%20en%20vivo%20de%20Mazz%20Manager%20https://mazzmanager.com.ar/terminal-mercado.html" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> WhatsApp</a>
@@ -1103,7 +1219,6 @@
       </button>
     </div>
 
-    <!-- Donaciones -->
     <div class="floating-item-wrap">
       <div class="floating-popover" id="donationPopover">
         <a href="https://ko-fi.com/mazzmanager" target="_blank" rel="noopener"><i class="fa-solid fa-mug-hot" style="color:#FF5E5B;"></i> Ko-fi (Internacional)</a>
@@ -1119,10 +1234,13 @@
   </div>
 
   <script>
-    // Año dinámico
+    // =========================================================
+    // CONFIGURACIÓN DE WORKER IA Y PROTECCIÓN
+    // =========================================================
+    const WORKER_URL = "https://mazz-terminal-ai.jmartin-mazz.workers.dev";
+
     document.getElementById('dynamicYear').textContent = new Date().getFullYear();
 
-    // Protección de contenido y atajos
     document.addEventListener('contextmenu', e => e.preventDefault());
     ['copy', 'cut', 'paste', 'dragstart'].forEach(evt => {
       document.addEventListener(evt, e => e.preventDefault());
@@ -1155,15 +1273,14 @@
       localStorage.setItem('theme', theme);
     }
 
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem('theme') || 'dark');
 
     themeToggleBtn.addEventListener('click', () => {
       const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       applyTheme(current === 'light' ? 'dark' : 'light');
     });
 
-    // Widgets Flotantes Apilados
+    // Widgets Flotantes
     const shareBtn = document.getElementById('shareToggleBtn');
     const donationBtn = document.getElementById('donationToggleBtn');
     const sharePopover = document.getElementById('sharePopover');
@@ -1196,7 +1313,7 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO EN TIEMPO REAL + HEATMAP (FASE 3)
+    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA (FASE 4)
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -1207,12 +1324,14 @@
     let buyVolume = 0;
     let sellVolume = 0;
     let flowCounter = 0;
+    let supplyLine = null;
+    let demandLine = null;
 
-    // Configuración del Canvas Heatmap de Liquidez
+    // Heatmap Canvas
     const heatmapCanvas = document.getElementById('heatmapCanvas');
     const hCtx = heatmapCanvas.getContext('2d');
     let heatmapHistory = [];
-    const MAX_HEATMAP_COLS = 90;
+    const MAX_HEATMAP_COLS = 85;
 
     function resizeHeatmapCanvas() {
       const rect = heatmapCanvas.parentElement.getBoundingClientRect();
@@ -1222,7 +1341,6 @@
     resizeHeatmapCanvas();
 
     function getHeatColor(intensity) {
-      // intensity de 0 a 1 -> gradiente violeta oscuro -> naranja -> amarillo brillante
       if (intensity < 0.2) return '#120924';
       if (intensity < 0.45) return '#4c1d95';
       if (intensity < 0.7) return '#c2410c';
@@ -1239,20 +1357,18 @@
       if (heatmapHistory.length === 0) return;
 
       const colWidth = w / MAX_HEATMAP_COLS;
-      const rows = 40; // 20 asks arriba + 20 bids abajo
+      const rows = 40;
       const rowHeight = h / rows;
 
       heatmapHistory.forEach((snapshot, colIdx) => {
         const x = w - (heatmapHistory.length - colIdx) * colWidth;
 
-        // Asks (parte superior, de mayor precio a menor precio hacia el centro)
         snapshot.asks.forEach((lvl, idx) => {
           const y = (19 - idx) * rowHeight;
           hCtx.fillStyle = getHeatColor(lvl.norm);
           hCtx.fillRect(x, y, Math.ceil(colWidth), Math.ceil(rowHeight));
         });
 
-        // Bids (parte inferior, desde el centro hacia abajo)
         snapshot.bids.forEach((lvl, idx) => {
           const y = (20 + idx) * rowHeight;
           hCtx.fillStyle = getHeatColor(lvl.norm);
@@ -1260,7 +1376,6 @@
         });
       });
 
-      // Línea divisoria del Spread (precio actual)
       const midY = h / 2;
       hCtx.strokeStyle = '#00cfb4';
       hCtx.lineWidth = 1.5;
@@ -1271,19 +1386,18 @@
       hCtx.stroke();
       hCtx.setLineDash([]);
 
-      // Etiquetas de muros máximos actuales
       const latest = heatmapHistory[heatmapHistory.length - 1];
       if (latest) {
         hCtx.font = 'bold 10px Montserrat, sans-serif';
         hCtx.fillStyle = '#fef08a';
         hCtx.textAlign = 'right';
-        hCtx.fillText(`ASK MAX: US$ ${(latest.maxAskUsd / 1000).toFixed(0)}K @ ${latest.maxAskPrice}`, w - 6, 14);
+        hCtx.fillText(`ASK: US$ ${(latest.maxAskUsd / 1000).toFixed(0)}K @ ${latest.maxAskPrice}`, w - 6, 14);
         hCtx.fillStyle = '#10B981';
-        hCtx.fillText(`BID MAX: US$ ${(latest.maxBidUsd / 1000).toFixed(0)}K @ ${latest.maxBidPrice}`, w - 6, h - 6);
+        hCtx.fillText(`BID: US$ ${(latest.maxBidUsd / 1000).toFixed(0)}K @ ${latest.maxBidPrice}`, w - 6, h - 6);
       }
     }
 
-    // Inicializar Gráfico TradingView Lightweight Charts
+    // Gráfico TradingView
     const chartContainer = document.getElementById('tvChart');
     const chart = LightweightCharts.createChart(chartContainer, {
       layout: {
@@ -1295,17 +1409,9 @@
         vertLines: { color: '#1b1b1b' },
         horzLines: { color: '#1b1b1b' }
       },
-      crosshair: {
-        mode: LightweightCharts.CrosshairMode.Normal
-      },
-      rightPriceScale: {
-        borderColor: '#2a2a2a'
-      },
-      timeScale: {
-        borderColor: '#2a2a2a',
-        timeVisible: true,
-        secondsVisible: false
-      }
+      crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+      rightPriceScale: { borderColor: '#2a2a2a' },
+      timeScale: { borderColor: '#2a2a2a', timeVisible: true, secondsVisible: false }
     });
 
     const candleSeries = chart.addCandlestickSeries({
@@ -1318,10 +1424,7 @@
     });
 
     window.addEventListener('resize', () => {
-      chart.applyOptions({
-        width: chartContainer.clientWidth,
-        height: chartContainer.clientHeight
-      });
+      chart.applyOptions({ width: chartContainer.clientWidth, height: chartContainer.clientHeight });
       resizeHeatmapCanvas();
       renderHeatmap();
     });
@@ -1330,6 +1433,29 @@
       return 'US$ ' + Number(num).toLocaleString('en-US', {
         minimumFractionDigits: num < 10 ? 4 : 2,
         maximumFractionDigits: num < 10 ? 4 : 2
+      });
+    }
+
+    function drawZonesOnChart(support, resistance) {
+      if (supplyLine) candleSeries.removePriceLine(supplyLine);
+      if (demandLine) candleSeries.removePriceLine(demandLine);
+
+      supplyLine = candleSeries.createPriceLine({
+        price: parseFloat(resistance),
+        color: '#DC2626',
+        lineWidth: 2,
+        lineStyle: LightweightCharts.LineStyle.Dashed,
+        axisLabelVisible: true,
+        title: 'SUPPLY ZONE'
+      });
+
+      demandLine = candleSeries.createPriceLine({
+        price: parseFloat(support),
+        color: '#10B981',
+        lineWidth: 2,
+        lineStyle: LightweightCharts.LineStyle.Dashed,
+        axisLabelVisible: true,
+        title: 'DEMAND ZONE'
       });
     }
 
@@ -1346,9 +1472,65 @@
         }));
         candleSeries.setData(candles);
         chart.timeScale().fitContent();
+
+        const recent = candles.slice(-30);
+        const sup = Math.min(...recent.map(c => c.low));
+        const resLvl = Math.max(...recent.map(c => c.high));
+        document.getElementById('aiSupplyZone').textContent = formatUSD(resLvl);
+        document.getElementById('aiDemandZone').textContent = formatUSD(sup);
+        drawZonesOnChart(sup, resLvl);
       } catch (err) {
         console.error('Error cargando velas:', err);
       }
+    }
+
+    // Cargar Análisis IA y Noticias desde Cloudflare Worker
+    async function loadAIAndNews(symbol) {
+      const textBox = document.getElementById('aiAnalysisText');
+      const newsTrack = document.getElementById('newsTickerTrack');
+
+      try {
+        const res = await fetch(`${WORKER_URL}?symbol=${symbol}`);
+        const data = await res.json();
+
+        if (data.analysis) {
+          const paragraphs = data.analysis.split('\n').filter(p => p.trim() !== '');
+          textBox.innerHTML = paragraphs.map(p => `<p style="margin:0;">${p}</p>`).join('');
+        }
+
+        if (data.levels) {
+          document.getElementById('aiSupplyZone').textContent = formatUSD(data.levels.resistance);
+          document.getElementById('aiDemandZone').textContent = formatUSD(data.levels.support);
+          drawZonesOnChart(data.levels.support, data.levels.resistance);
+        }
+
+        if (data.news && data.news.length > 0) {
+          newsTrack.innerHTML = data.news.map(n =>
+            `<a href="${n.link}" target="_blank" rel="noopener"><span class="news-sep">///</span> ${n.title}</a>`
+          ).join('');
+        }
+      } catch (err) {
+        console.error("Error conectando con Worker IA:", err);
+      }
+    }
+
+    let lastTriggeredQuarter = -1;
+    function updateAICountdown() {
+      const now = new Date();
+      const mins = now.getMinutes();
+      const secs = now.getSeconds();
+      const currentQuarter = Math.floor(mins / 15);
+
+      const remMins = 14 - (mins % 15);
+      const remSecs = 59 - secs;
+
+      document.getElementById('aiCountdown').textContent =
+        `${String(remMins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
+
+      if (lastTriggeredQuarter !== -1 && lastTriggeredQuarter !== currentQuarter) {
+        loadAIAndNews(currentSymbol);
+      }
+      lastTriggeredQuarter = currentQuarter;
     }
 
     function connectSockets(symbol, tf) {
@@ -1362,7 +1544,6 @@
       document.getElementById('chartSubtitle').textContent = `${symbol} • ${tf.toUpperCase()}`;
       document.getElementById('wsStatusText').textContent = 'CONECTANDO...';
 
-      // 1. Stream de Velas
       klineSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${symLower}@kline_${tf}`);
       klineSocket.onopen = () => {
         document.getElementById('wsStatusText').textContent = 'EN VIVO • BINANCE WS';
@@ -1379,7 +1560,6 @@
         });
       };
 
-      // 2. Stream Ticker 24h
       tickerSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${symLower}@ticker`);
       tickerSocket.onmessage = (event) => {
         const t = JSON.parse(event.data);
@@ -1397,12 +1577,11 @@
         document.getElementById('statVol24h').textContent = `US$ ${volM}M`;
       };
 
-      // 3. Stream de Profundidad de Libro (Heatmap 100ms)
       let lastHeatDraw = 0;
       depthSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${symLower}@depth20@100ms`);
       depthSocket.onmessage = (event) => {
         const now = Date.now();
-        if (now - lastHeatDraw < 250) return; // 4 FPS fluidos para desplazamiento histórico
+        if (now - lastHeatDraw < 250) return;
         lastHeatDraw = now;
 
         const d = JSON.parse(event.data);
@@ -1446,7 +1625,6 @@
         renderHeatmap();
       };
 
-      // 4. Stream de Grandes Órdenes (Live Flow)
       buyVolume = 0;
       sellVolume = 0;
       flowCounter = 0;
@@ -1487,7 +1665,7 @@
             : `US$ ${(usdVal / 1e3).toFixed(1)}K`;
 
           item.innerHTML = `
-            <span>${isSell ? '▼ VENTA' : '▲ COMPRA'} ${valFormatted}</span>
+            <span>${isSell ? '▼' : '▲'} ${valFormatted}</span>
             <span class="flow-meta">@ ${price.toLocaleString('en-US')} • ${timeStr}</span>
           `;
 
@@ -1499,7 +1677,6 @@
       };
     }
 
-    // Cálculo de RSI (14 períodos)
     function calculateRSI(closes, period = 14) {
       if (closes.length <= period) return 50;
       let gains = 0, losses = 0;
@@ -1549,13 +1726,10 @@
             tagEl.textContent = 'NEUTRAL';
             tagEl.className = 'rsi-tag tag-neutral';
           }
-        } catch (e) {
-          console.error(`Error RSI ${tf}:`, e);
-        }
+        } catch (e) {}
       }
     }
 
-    // Relojes de Sesiones Mundiales (UTC)
     function updateMarketSessions() {
       const now = new Date();
       const utcHour = now.getUTCHours();
@@ -1580,7 +1754,6 @@
       }).join('');
     }
 
-    // Fear & Greed Index (Alternative.me)
     async function loadFearAndGreed() {
       try {
         const res = await fetch('https://api.alternative.me/fng/?limit=1');
@@ -1593,7 +1766,6 @@
       }
     }
 
-    // Eventos de cambio de activo y temporalidad
     document.getElementById('symbolSelect').addEventListener('change', (e) => {
       currentSymbol = e.target.value;
       initTerminal();
@@ -1613,13 +1785,15 @@
       loadHistoricalCandles(currentSymbol, currentTimeframe);
       connectSockets(currentSymbol, currentTimeframe);
       updateMultiTimeframeRSI(currentSymbol);
+      loadAIAndNews(currentSymbol);
     }
 
-    // Arranque inicial
     initTerminal();
     updateMarketSessions();
     loadFearAndGreed();
+    updateAICountdown();
 
+    setInterval(updateAICountdown, 1000);
     setInterval(() => updateMultiTimeframeRSI(currentSymbol), 60000);
     setInterval(updateMarketSessions, 30000);
   </script>
