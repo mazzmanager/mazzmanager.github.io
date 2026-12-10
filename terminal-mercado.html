@@ -278,12 +278,12 @@
 
     /* Contenedor Principal */
     .terminal-wrapper {
-  position: relative;
-  z-index: 1;
-  max-width: 1580px;
-  margin: 0 auto;
-  padding: 112px 20px 60px;
-}
+      position: relative;
+      z-index: 1;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 80px 20px 60px;
+    }
 
     /* Barra Superior de Ticker */
     .ticker-bar {
@@ -712,10 +712,9 @@
       text-transform: uppercase;
       padding: 2px 5px;
       border-radius: 4px;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    .tag-overbought { background: rgba(220,38,38,0.2); color: #ef4444; }
-    .tag-oversold { background: rgba(16,185,129,0.2); color: #10B981; }
     .tag-neutral { background: rgba(136,136,136,0.2); color: var(--text-secondary); }
 
     .sessions-list {
@@ -755,11 +754,20 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fg-subnote {
+      font-family: 'Lexend', sans-serif;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
     }
 
     .fg-score {
       font-family: 'Squada One', sans-serif;
-      font-size: 36px;
+      font-size: 38px;
       color: var(--accent-gold);
       line-height: 1;
     }
@@ -1056,7 +1064,7 @@
 
     <!-- Grilla Principal de 4 Módulos -->
     <section class="dashboard-grid">
-      <!-- Columna 1: Análisis IA cada 15 Minutos (Fase 4) -->
+      <!-- Columna 1: Análisis IA cada 15 Minutos -->
       <div class="panel-card">
         <div class="panel-header">
           <h2 class="panel-title"><i class="fa-solid fa-robot"></i> Análisis</h2>
@@ -1088,7 +1096,7 @@
       <div class="panel-card">
         <div class="panel-header">
           <h2 class="panel-title"><i class="fa-solid fa-fire-flame-curved"></i> Heatmap Liquidez</h2>
-          <span class="flow-meta">100ms</span>
+          <span class="flow-meta">ORDER BOOK • VIVO</span>
         </div>
 
         <div class="heatmap-wrapper">
@@ -1169,12 +1177,14 @@
 
         <div class="panel-header" style="margin-top:4px;">
           <h2 class="panel-title"><i class="fa-solid fa-brain"></i> Crypto Fear &amp; Greed</h2>
+          <span class="flow-meta">Índice 24H</span>
         </div>
 
         <div class="fg-box">
           <div>
             <div class="stat-mini-label">Sentimiento Global</div>
             <div style="font-family:'Montserrat',sans-serif; font-weight:800; font-size:14px; margin-top:2px;" id="fgLabel">Cargando...</div>
+            <div class="fg-subnote" id="fgNextUpdate">Próxima actualización en 24hs (el sentimiento puede variar fuerte en 1 día).</div>
           </div>
           <div class="fg-score" id="fgScore">--</div>
         </div>
@@ -1237,6 +1247,7 @@
     // CONFIGURACIÓN DE WORKER IA Y PROTECCIÓN
     // =========================================================
     const WORKER_URL = "https://mazz-terminal-ai.jmartin-mazz.workers.dev";
+
     function syncTopMargin() {
       const nav = document.querySelector('.mazz-navbar, header, nav');
       const wrapper = document.querySelector('.terminal-wrapper');
@@ -1323,7 +1334,7 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA (FASE 4)
+    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -1366,12 +1377,14 @@
 
       if (heatmapHistory.length === 0) return;
 
-      const colWidth = w / MAX_HEATMAP_COLS;
+      const scaleWidth = 64;
+      const plotW = w - scaleWidth;
+      const colWidth = plotW / MAX_HEATMAP_COLS;
       const rows = 40;
       const rowHeight = h / rows;
 
       heatmapHistory.forEach((snapshot, colIdx) => {
-        const x = w - (heatmapHistory.length - colIdx) * colWidth;
+        const x = plotW - (heatmapHistory.length - colIdx) * colWidth;
 
         snapshot.asks.forEach((lvl, idx) => {
           const y = (19 - idx) * rowHeight;
@@ -1392,18 +1405,45 @@
       hCtx.setLineDash([4, 4]);
       hCtx.beginPath();
       hCtx.moveTo(0, midY);
-      hCtx.lineTo(w, midY);
+      hCtx.lineTo(plotW, midY);
       hCtx.stroke();
       hCtx.setLineDash([]);
 
+      hCtx.fillStyle = '#0d0d12';
+      hCtx.fillRect(plotW, 0, scaleWidth, h);
+      hCtx.strokeStyle = '#2a2a2a';
+      hCtx.lineWidth = 1;
+      hCtx.beginPath();
+      hCtx.moveTo(plotW, 0);
+      hCtx.lineTo(plotW, h);
+      hCtx.stroke();
+
       const latest = heatmapHistory[heatmapHistory.length - 1];
       if (latest) {
+        const decimals = latest.midPrice < 10 ? 4 : 2;
         hCtx.font = 'bold 10px Montserrat, sans-serif';
-        hCtx.fillStyle = '#fef08a';
-        hCtx.textAlign = 'right';
-        hCtx.fillText(`ASK: US$ ${(latest.maxAskUsd / 1000).toFixed(0)}K @ ${latest.maxAskPrice}`, w - 6, 14);
+        hCtx.textAlign = 'left';
+
+        hCtx.fillStyle = '#ef4444';
+        hCtx.fillText(latest.topAskPrice.toFixed(decimals), plotW + 5, 14);
+
+        hCtx.fillStyle = '#9ca3af';
+        hCtx.fillText(((latest.topAskPrice + latest.midPrice) / 2).toFixed(decimals), plotW + 5, h * 0.27);
+
+        hCtx.fillStyle = '#00cfb4';
+        hCtx.fillText(latest.midPrice.toFixed(decimals), plotW + 5, midY + 3);
+
+        hCtx.fillStyle = '#9ca3af';
+        hCtx.fillText(((latest.midPrice + latest.bottomBidPrice) / 2).toFixed(decimals), plotW + 5, h * 0.76);
+
         hCtx.fillStyle = '#10B981';
-        hCtx.fillText(`BID: US$ ${(latest.maxBidUsd / 1000).toFixed(0)}K @ ${latest.maxBidPrice}`, w - 6, h - 6);
+        hCtx.fillText(latest.bottomBidPrice.toFixed(decimals), plotW + 5, h - 6);
+
+        hCtx.textAlign = 'right';
+        hCtx.fillStyle = '#fef08a';
+        hCtx.fillText(`MURO ASK: US$ ${(latest.maxAskUsd / 1000).toFixed(0)}K @ ${latest.maxAskPrice}`, plotW - 6, 14);
+        hCtx.fillStyle = '#10B981';
+        hCtx.fillText(`MURO BID: US$ ${(latest.maxBidUsd / 1000).toFixed(0)}K @ ${latest.maxBidPrice}`, plotW - 6, h - 6);
       }
     }
 
@@ -1494,7 +1534,6 @@
       }
     }
 
-    // Cargar Análisis IA y Noticias desde Cloudflare Worker
     async function loadAIAndNews(symbol) {
       const textBox = document.getElementById('aiAnalysisText');
       const newsTrack = document.getElementById('newsTickerTrack');
@@ -1618,6 +1657,9 @@
         });
 
         if (maxVol === 0) maxVol = 1;
+        const topAskPrice = asksRaw.length ? asksRaw[asksRaw.length - 1].price : 0;
+        const bottomBidPrice = bidsRaw.length ? bidsRaw[bidsRaw.length - 1].price : 0;
+        const midPrice = asksRaw.length && bidsRaw.length ? (asksRaw[0].price + bidsRaw[0].price) / 2 : 0;
 
         heatmapHistory.push({
           asks: asksRaw.map(a => ({ norm: a.usd / maxVol })),
@@ -1625,7 +1667,10 @@
           maxAskUsd,
           maxAskPrice,
           maxBidUsd,
-          maxBidPrice
+          maxBidPrice,
+          topAskPrice,
+          bottomBidPrice,
+          midPrice
         });
 
         if (heatmapHistory.length > MAX_HEATMAP_COLS) {
@@ -1709,6 +1754,44 @@
       return 100 - (100 / (1 + rs));
     }
 
+    function getRsiStyle(rsi) {
+      if (rsi >= 46 && rsi <= 54) {
+        return {
+          label: 'NEUTRAL',
+          bg: 'rgba(136, 136, 136, 0.22)',
+          color: 'var(--text-secondary)'
+        };
+      }
+      if (rsi < 46) {
+        const ratio = Math.max(0, Math.min(1, (45 - rsi) / 25));
+        const alpha = (0.16 + ratio * 0.24).toFixed(2);
+        return {
+          label: rsi <= 30 ? 'SOBREVENTA' : 'DÉBIL / BAJO',
+          bg: `rgba(16, 185, 129, ${alpha})`,
+          color: rsi <= 30 ? '#059669' : '#10B981'
+        };
+      }
+      if (rsi < 62) {
+        return {
+          label: 'ALCISTA',
+          bg: 'rgba(234, 179, 8, 0.24)',
+          color: '#ca8a04'
+        };
+      }
+      if (rsi < 70) {
+        return {
+          label: 'TENSIÓN',
+          bg: 'rgba(249, 115, 22, 0.26)',
+          color: '#ea580c'
+        };
+      }
+      return {
+        label: 'SOBRECOMPRA',
+        bg: 'rgba(220, 38, 38, 0.28)',
+        color: '#DC2626'
+      };
+    }
+
     async function updateMultiTimeframeRSI(symbol) {
       const timeframes = ['5m', '15m', '1h', '4h'];
       for (const tf of timeframes) {
@@ -1721,21 +1804,15 @@
 
           const valEl = document.getElementById(`rsi-${tf}`);
           const tagEl = document.getElementById(`tag-${tf}`);
-          valEl.textContent = rounded;
+          const style = getRsiStyle(rounded);
 
-          if (rounded >= 70) {
-            valEl.style.color = '#ef4444';
-            tagEl.textContent = 'SOBRECOMPRA';
-            tagEl.className = 'rsi-tag tag-overbought';
-          } else if (rounded <= 30) {
-            valEl.style.color = '#10B981';
-            tagEl.textContent = 'SOBREVENTA';
-            tagEl.className = 'rsi-tag tag-oversold';
-          } else {
-            valEl.style.color = 'var(--text-primary)';
-            tagEl.textContent = 'NEUTRAL';
-            tagEl.className = 'rsi-tag tag-neutral';
-          }
+          valEl.textContent = rounded;
+          valEl.style.color = style.color;
+
+          tagEl.textContent = style.label;
+          tagEl.className = 'rsi-tag';
+          tagEl.style.backgroundColor = style.bg;
+          tagEl.style.color = style.color;
         } catch (e) {}
       }
     }
@@ -1771,6 +1848,14 @@
         const item = json.data[0];
         document.getElementById('fgScore').textContent = item.value;
         document.getElementById('fgLabel').textContent = item.value_classification.toUpperCase();
+
+        if (item.time_until_update) {
+          const secsLeft = parseInt(item.time_until_update, 10);
+          const hrs = Math.floor(secsLeft / 3600);
+          const mins = Math.floor((secsLeft % 3600) / 60);
+          document.getElementById('fgNextUpdate').textContent =
+            `Próxima actualización en ${hrs}h ${mins}m (ciclo 24hs; en 1 día puede cambiar mucho).`;
+        }
       } catch (e) {
         document.getElementById('fgLabel').textContent = 'No disponible';
       }
@@ -1806,6 +1891,7 @@
     setInterval(updateAICountdown, 1000);
     setInterval(() => updateMultiTimeframeRSI(currentSymbol), 60000);
     setInterval(updateMarketSessions, 30000);
+    setInterval(loadFearAndGreed, 300000);
   </script>
 </body>
 </html>
