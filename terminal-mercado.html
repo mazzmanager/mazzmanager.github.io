@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor en tiempo real con gráfico de velas y EMA 50, análisis cuantitativo IA cada 15 min, Heatmap de liquidez (Order Book), Live Flow (> US$ 25K), Derivados (Funding Rate, Open Interest, Long/Short), RSI Multi-TF y noticias." />
+  <meta name="description" content="Monitor en tiempo real con gráfico de velas y EMA 50, análisis cuantitativo IA cada 15 min, Heatmap de liquidez (Order Book), Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y noticias." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="index, follow" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <meta property="og:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 15 min, Heatmap de liquidez (Order Book), Live Flow (> US$ 25K), Derivados (Funding Rate, Open Interest, Long/Short), RSI Multi-TF y noticias en vivo." />
+  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 15 min, Heatmap de liquidez, Live Flow, Derivados, DXY e Índices EE.UU. (SPY, QQQ, NASDAQ 100, RUSSELL 2000)." />
 
   <!-- Twitter / X Card (Compacta sin imagen) -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 15 min, Heatmap de liquidez, Live Flow, Derivados (Funding, OI, L/S), RSI Multi-TF y noticias." />
+  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 15 min, Heatmap, Live Flow, Derivados y Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL)." />
 
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
 
@@ -82,7 +82,7 @@
       overflow-y: auto !important;
       margin: 0 !important;
       padding: 0 !important;
-      padding-bottom: 38px !important;
+      padding-bottom: 36px !important;
       background-color: var(--bg-body);
       color: var(--text-primary);
       font-family: 'Lexend', sans-serif;
@@ -292,7 +292,7 @@
       z-index: 1;
       max-width: 1580px;
       margin: 0 auto;
-      padding: 76px 20px 50px;
+      padding: 74px 20px 44px;
     }
 
     /* Barra Superior de Ticker */
@@ -300,13 +300,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 10px 18px;
+      padding: 8px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .asset-controls {
@@ -321,7 +321,7 @@
       color: var(--text-primary);
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
       font-size: 14px;
@@ -339,7 +339,7 @@
 
     .live-price {
       font-family: 'Squada One', sans-serif;
-      font-size: 30px;
+      font-size: 29px;
       letter-spacing: 1px;
       color: var(--text-primary);
     }
@@ -434,7 +434,7 @@
     .dashboard-grid {
       display: grid;
       grid-template-columns: 290px 290px 1fr 310px;
-      gap: 12px;
+      gap: 10px;
       align-items: stretch;
     }
 
@@ -442,10 +442,10 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 13px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .panel-header {
@@ -453,7 +453,7 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border-color);
-      padding-bottom: 7px;
+      padding-bottom: 6px;
     }
 
     .panel-title {
@@ -471,7 +471,7 @@
 
     .panel-title i { color: var(--brand-red); }
 
-    /* Columna 1: Análisis IA cada 15 minutos (altura controlada para 1080p OBS) */
+    /* Columna 1: Análisis IA cada 15 minutos */
     .ai-header-badge {
       background: rgba(0, 207, 180, 0.15);
       color: var(--accent-cyan);
@@ -491,12 +491,12 @@
       border-radius: 8px;
       padding: 12px;
       flex: 1;
-      max-height: 315px;
+      max-height: 300px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
 
     .ai-levels-grid {
@@ -509,7 +509,7 @@
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 7px 10px;
+      padding: 6px 10px;
     }
 
     .level-label {
@@ -533,7 +533,7 @@
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 6px;
-      padding: 7px 12px;
+      padding: 6px 12px;
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
       font-weight: 800;
@@ -543,7 +543,7 @@
     .heatmap-wrapper {
       position: relative;
       width: 100%;
-      height: 165px;
+      height: 155px;
       background: #09090d;
       border: 1px solid var(--border-color);
       border-radius: 8px;
@@ -564,7 +564,7 @@
       font-size: 9px;
       font-weight: 700;
       color: var(--text-muted);
-      margin-top: -4px;
+      margin-top: -3px;
     }
 
     .legend-gradient {
@@ -579,7 +579,7 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      height: 175px;
+      height: 165px;
       overflow-y: auto;
       padding-right: 2px;
     }
@@ -620,7 +620,7 @@
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 8px 11px;
+      padding: 7px 11px;
     }
 
     .pressure-labels {
@@ -651,7 +651,7 @@
     .chart-container-box {
       position: relative;
       width: 100%;
-      height: 410px;
+      height: 390px;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border-color);
@@ -686,7 +686,7 @@
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 7px 11px;
+      padding: 6px 11px;
     }
 
     .stat-mini-label {
@@ -708,14 +708,14 @@
     .rsi-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
+      gap: 6px;
     }
 
     .rsi-card {
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 7px 9px;
+      padding: 6px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -758,7 +758,7 @@
       justify-content: space-between;
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 6px;
       font-family: 'Montserrat', sans-serif;
       font-size: 10px;
@@ -779,7 +779,7 @@
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -790,7 +790,7 @@
       font-family: 'Lexend', sans-serif;
       font-size: 10px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 2px;
       line-height: 1.3;
     }
 
@@ -802,65 +802,72 @@
     }
 
     /* =========================================================
-       FILA INFERIOR DE DERIVADOS (BINANCE FUTURES PERPETUOS)
+       FILAS INFERIORES: DERIVADOS + CORRELACIÓN MACRO & ÍNDICES
        ========================================================= */
-    .derivatives-panel {
-      margin-top: 12px;
+    .sub-panel-row {
+      margin-top: 10px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 9px 15px;
     }
 
-    .derivatives-header {
+    .sub-panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border-color);
-      padding-bottom: 6px;
-      margin-bottom: 9px;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
     }
 
     .derivatives-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
     }
 
     .deriv-card {
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 8px 13px;
+      padding: 7px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 5px;
+      gap: 4px;
     }
 
     .deriv-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .deriv-label {
       font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       text-transform: uppercase;
       color: var(--text-muted);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .deriv-pill {
       font-family: 'Montserrat', sans-serif;
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 4px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .pill-bull { background: rgba(16, 185, 129, 0.16); color: var(--accent-green); }
@@ -876,7 +883,7 @@
 
     .deriv-val {
       font-family: 'Squada One', sans-serif;
-      font-size: 24px;
+      font-size: 22px;
       line-height: 1.05;
       color: var(--text-primary);
     }
@@ -890,7 +897,7 @@
 
     .ls-bar-wrap {
       width: 100%;
-      height: 6px;
+      height: 5px;
       background: var(--brand-red);
       border-radius: 999px;
       overflow: hidden;
@@ -979,13 +986,13 @@
 
     /* Aviso Educativo y Footer */
     .disclaimer-banner {
-      margin-top: 14px;
+      margin-top: 10px;
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-left: 4px solid var(--brand-red);
       border-radius: 8px;
-      padding: 11px 16px;
-      font-size: 12px;
+      padding: 9px 15px;
+      font-size: 11.5px;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -994,13 +1001,13 @@
 
     .mazz-footer {
       text-align: center;
-      padding: 20px 16px;
+      padding: 18px 16px;
       font-family: 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
       border-top: 1px solid var(--border-color);
-      margin-top: 20px;
+      margin-top: 16px;
     }
 
     /* Widgets Flotantes Apilados */
@@ -1110,7 +1117,7 @@
       .dashboard-grid {
         grid-template-columns: 1fr 1fr;
       }
-      .derivatives-grid {
+      .derivatives-grid, .macro-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
@@ -1119,7 +1126,7 @@
       .dashboard-grid {
         grid-template-columns: 1fr;
       }
-      .derivatives-grid {
+      .derivatives-grid, .macro-grid {
         grid-template-columns: 1fr;
       }
       .chart-container-box {
@@ -1209,7 +1216,7 @@
         </div>
 
         <div class="ai-analysis-body" id="aiAnalysisText">
-          <p style="margin:0;">Sincronizando estructura, liquidez, flujo y derivados...</p>
+          <p style="margin:0;">Sincronizando estructura, liquidez, flujo, derivados y contexto macro...</p>
         </div>
 
         <div class="ai-levels-grid">
@@ -1331,15 +1338,14 @@
       </div>
     </section>
 
-    <!-- Fila de Derivados & Futuros Perpetuos (Binance Futures) -->
-    <section class="derivatives-panel">
-      <div class="derivatives-header">
+    <!-- Fila 2: Derivados & Futuros Perpetuos (Binance Futures) -->
+    <section class="sub-panel-row">
+      <div class="sub-panel-header">
         <h2 class="panel-title"><i class="fa-solid fa-layer-group"></i> Derivados &amp; Futuros Perpetuos (<span id="derivSymbolLabel">BTCUSDT</span>)</h2>
         <span class="flow-meta">BINANCE FUTURES • ACTUALIZACIÓN 30S</span>
       </div>
 
       <div class="derivatives-grid">
-        <!-- 1. Funding Rate -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">Funding Rate (8H)</span>
@@ -1351,7 +1357,6 @@
           </div>
         </div>
 
-        <!-- 2. Open Interest -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">Open Interest (Interés Abierto)</span>
@@ -1363,7 +1368,6 @@
           </div>
         </div>
 
-        <!-- 3. Ratio Long / Short Global -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">Ratio Long / Short (Cuentas)</span>
@@ -1378,7 +1382,6 @@
           </div>
         </div>
 
-        <!-- 4. Top Traders Long / Short -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">Top Traders (Posiciones)</span>
@@ -1390,6 +1393,76 @@
           </div>
           <div class="ls-bar-wrap">
             <div class="ls-bar-fill" id="topLsBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fila 3: Correlación Macro & Índices EE. UU. (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) -->
+    <section class="sub-panel-row">
+      <div class="sub-panel-header">
+        <h2 class="panel-title"><i class="fa-solid fa-landmark"></i> Correlación Macro &amp; Índices EE. UU. (DXY • Wall Street)</h2>
+        <span class="flow-meta">IMPACTO DIRECTO EN LIQUIDEZ CRIPTO • AUTO 60S</span>
+      </div>
+
+      <div class="macro-grid">
+        <!-- 1. DXY -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">Índice Dólar (DXY)</span>
+            <span class="deriv-pill pill-cyan" id="macro-DXY-bias">CARGANDO</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-val" id="macro-DXY-price">--.--</span>
+            <span class="deriv-sub" id="macro-DXY-chg">--%</span>
+          </div>
+        </div>
+
+        <!-- 2. SPY -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">S&amp;P 500 ETF (SPY)</span>
+            <span class="deriv-pill pill-cyan" id="macro-SPY-pill">EE.UU.</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-val" id="macro-SPY-price">US$ --</span>
+            <span class="deriv-sub" id="macro-SPY-chg">--%</span>
+          </div>
+        </div>
+
+        <!-- 3. QQQ -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">Invesco QQQ (Tech)</span>
+            <span class="deriv-pill pill-cyan" id="macro-QQQ-pill">EE.UU.</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-val" id="macro-QQQ-price">US$ --</span>
+            <span class="deriv-sub" id="macro-QQQ-chg">--%</span>
+          </div>
+        </div>
+
+        <!-- 4. NASDAQ 100 -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">NASDAQ 100 (NDX)</span>
+            <span class="deriv-pill pill-cyan" id="macro-NDX-pill">ÍNDICE</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-val" id="macro-NDX-price">--,--</span>
+            <span class="deriv-sub" id="macro-NDX-chg">--%</span>
+          </div>
+        </div>
+
+        <!-- 5. RUSSELL 2000 -->
+        <div class="deriv-card">
+          <div class="deriv-top">
+            <span class="deriv-label">RUSSELL 2000 (RUT)</span>
+            <span class="deriv-pill pill-cyan" id="macro-RUT-pill">SMALL CAPS</span>
+          </div>
+          <div class="deriv-main-row">
+            <span class="deriv-val" id="macro-RUT-price">--,--</span>
+            <span class="deriv-sub" id="macro-RUT-chg">--%</span>
           </div>
         </div>
       </div>
@@ -1457,7 +1530,7 @@
       const wrapper = document.querySelector('.terminal-wrapper');
       if (nav && wrapper) {
         const navHeight = nav.getBoundingClientRect().height;
-        wrapper.style.paddingTop = (navHeight + 10) + 'px';
+        wrapper.style.paddingTop = (navHeight + 8) + 'px';
       }
     }
     window.addEventListener('load', syncTopMargin);
@@ -1538,7 +1611,7 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA + DERIVADOS
+    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA + DERIVADOS + MACRO
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -1680,7 +1753,6 @@
       wickUpColor: '#10B981'
     });
 
-    // Serie de línea para EMA 50 con cambio dinámico de color (verde/rojo) sin etiqueta lateral
     const ema50Series = chart.addLineSeries({
       lineWidth: 2,
       priceLineVisible: false,
@@ -1705,7 +1777,6 @@
       });
     }
 
-    // Cálculo y pintado dinámico de EMA 50
     function buildEMA50Points(candles, period = 50) {
       if (candles.length < period) return [];
       const k = 2 / (period + 1);
@@ -1823,7 +1894,6 @@
         const globalLs = await globalLsRes.json();
         const topLs = await topLsRes.json();
 
-        // 1. Funding Rate
         if (premium && premium.lastFundingRate !== undefined) {
           const ratePct = parseFloat(premium.lastFundingRate) * 100;
           const rateEl = document.getElementById('fundingRateVal');
@@ -1840,7 +1910,6 @@
           }
         }
 
-        // 2. Open Interest
         if (oi && oi.openInterest !== undefined && premium && premium.markPrice) {
           const oiCoins = parseFloat(oi.openInterest);
           const markPrice = parseFloat(premium.markPrice);
@@ -1856,7 +1925,6 @@
             `${Math.round(oiCoins).toLocaleString('en-US')} ${baseAsset}`;
         }
 
-        // 3. Ratio Long/Short Global
         if (Array.isArray(globalLs) && globalLs.length > 0) {
           const item = globalLs[0];
           const longPct = (parseFloat(item.longAccount) * 100).toFixed(1);
@@ -1869,7 +1937,6 @@
           document.getElementById('globalLsBar').style.width = `${longPct}%`;
         }
 
-        // 4. Top Traders Long/Short
         if (Array.isArray(topLs) && topLs.length > 0) {
           const item = topLs[0];
           const longPct = (parseFloat(item.longAccount) * 100).toFixed(1);
@@ -1894,6 +1961,56 @@
       const secs = Math.floor((diff % 60000) / 1000);
       document.getElementById('fundingCountdown').textContent =
         `Corte: ${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    // =========================================================
+    // PINTADO DE CORRELACIÓN MACRO & ÍNDICES EE. UU.
+    // =========================================================
+    function renderMacroIndices(macroList) {
+      if (!Array.isArray(macroList)) return;
+
+      macroList.forEach(item => {
+        const priceEl = document.getElementById(`macro-${item.key}-price`);
+        const chgEl = document.getElementById(`macro-${item.key}-chg`);
+        if (!priceEl || !chgEl) return;
+
+        if (!item.valid) {
+          priceEl.textContent = `${item.prefix}--`;
+          chgEl.textContent = '--%';
+          return;
+        }
+
+        const isUp = item.changePct >= 0;
+        const sign = isUp ? '+' : '';
+        priceEl.textContent = `${item.prefix}${item.price}`;
+        chgEl.textContent = `${sign}${item.changePct.toFixed(2)}%`;
+        chgEl.style.color = isUp ? 'var(--accent-green)' : 'var(--brand-red)';
+
+        if (item.key === 'DXY') {
+          const biasBadge = document.getElementById('macro-DXY-bias');
+          if (biasBadge) {
+            // DXY al alza presiona a la baja a BTC; DXY a la baja favorece a BTC
+            biasBadge.textContent = isUp ? 'PRESIÓN BTC ▼' : 'FAVORABLE BTC ▲';
+            biasBadge.className = `deriv-pill ${isUp ? 'pill-bear' : 'pill-bull'}`;
+          }
+        } else {
+          const pillEl = document.getElementById(`macro-${item.key}-pill`);
+          if (pillEl) {
+            pillEl.textContent = isUp ? 'ALCISTA' : 'BAJISTA';
+            pillEl.className = `deriv-pill ${isUp ? 'pill-bull' : 'pill-bear'}`;
+          }
+        }
+      });
+    }
+
+    async function refreshMacroOnly(symbol) {
+      try {
+        const res = await fetch(`${WORKER_URL}?symbol=${symbol}`);
+        const data = await res.json();
+        if (data.macro) {
+          renderMacroIndices(data.macro);
+        }
+      } catch (e) {}
     }
 
     // =========================================================
@@ -1974,6 +2091,10 @@
           document.getElementById('aiSupplyZone').textContent = formatUSD(data.levels.resistance);
           document.getElementById('aiDemandZone').textContent = formatUSD(data.levels.support);
           drawZonesOnChart(data.levels.support, data.levels.resistance);
+        }
+
+        if (data.macro) {
+          renderMacroIndices(data.macro);
         }
 
         if (data.news && data.news.length > 0) {
@@ -2323,6 +2444,7 @@
       updateMultiTimeframeRSI(currentSymbol);
       loadDerivativesData(currentSymbol);
       loadFearAndGreed();
+      refreshMacroOnly(currentSymbol);
 
       if (initialAiTimeout) clearTimeout(initialAiTimeout);
       initialAiTimeout = setTimeout(() => {
@@ -2340,7 +2462,10 @@
       updateFundingCountdown();
     }, 1000);
     setInterval(() => loadDerivativesData(currentSymbol), 30000);
-    setInterval(() => updateMultiTimeframeRSI(currentSymbol), 60000);
+    setInterval(() => {
+      updateMultiTimeframeRSI(currentSymbol);
+      refreshMacroOnly(currentSymbol);
+    }, 60000);
     setInterval(updateMarketSessions, 30000);
     setInterval(loadFearAndGreed, 300000);
   </script>
