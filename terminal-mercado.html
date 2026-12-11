@@ -483,18 +483,23 @@
     }
 
     .ai-analysis-body {
-      font-size: 13.5px;
-      line-height: 1.65;
+      font-size: 13px;
+      line-height: 1.58;
       color: var(--text-secondary);
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 12px;
       flex: 1;
+      max-height: 410px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
+
+    .ai-analysis-body::-webkit-scrollbar { width: 4px; }
+    .ai-analysis-body::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
 
     .ai-levels-grid {
       display: grid;
@@ -1206,7 +1211,7 @@
         </div>
 
         <div class="ai-analysis-body" id="aiAnalysisText">
-          <p style="margin:0;">Sincronizando estructura de mercado y niveles clave con el motor de análisis...</p>
+          <p style="margin:0;">Sincronizando estructura de mercado, liquidez, flujo y derivados...</p>
         </div>
 
         <div class="ai-levels-grid">
@@ -1550,6 +1555,7 @@
     let demandLine = null;
     let allCandles = [];
     let nextFundingTimeMs = 0;
+    let initialAiTimeout = null;
 
     // Heatmap Canvas
     const heatmapCanvas = document.getElementById('heatmapCanvas');
@@ -1676,13 +1682,13 @@
       wickUpColor: '#10B981'
     });
 
-// Serie de línea para EMA 50 con cambio dinámico de color (verde/rojo)
-const ema50Series = chart.addLineSeries({
-  lineWidth: 2,
-  priceLineVisible: false,
-  lastValueVisible: false
-});
-    
+    // Serie de línea para EMA 50 con cambio dinámico de color (verde/rojo) sin etiqueta lateral
+    const ema50Series = chart.addLineSeries({
+      lineWidth: 2,
+      priceLineVisible: false,
+      lastValueVisible: false
+    });
+
     new ResizeObserver(entries => {
       for (const entry of entries) {
         const { width, height } = entry.contentRect;
@@ -1892,12 +1898,73 @@ const ema50Series = chart.addLineSeries({
         `Corte: ${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
     }
 
+    // =========================================================
+    // RECOPILACIÓN INTEGRAL DE MÉTRICAS PARA EL MOTOR DE IA
+    // =========================================================
+    function collectMarketSnapshot(symbol) {
+      const latestHeat = heatmapHistory.length > 0 ? heatmapHistory[heatmapHistory.length - 1] : null;
+      const buyText = document.getElementById('buyPressureLabel')?.textContent || '';
+      const buyPctMatch = buyText.match(/(\d+)%/);
+      const buyPct = buyPctMatch ? parseInt(buyPctMatch[1], 10) : 50;
+
+      return {
+        symbol,
+        timeframe: currentTimeframe.toUpperCase(),
+        price: document.getElementById('livePrice')?.textContent || '--',
+        change24h: document.getElementById('priceChange24h')?.textContent || '--',
+        high24h: document.getElementById('statHigh24h')?.textContent || '--',
+        low24h: document.getElementById('statLow24h')?.textContent || '--',
+        vol24h: document.getElementById('statVol24h')?.textContent || '--',
+        ema50: document.getElementById('emaStatusBadge')?.textContent || '--',
+        supplyZone: document.getElementById('aiSupplyZone')?.textContent || '--',
+        demandZone: document.getElementById('aiDemandZone')?.textContent || '--',
+        heatmap: latestHeat ? {
+          maxAskWallUsd: Math.round(latestHeat.maxAskUsd),
+          maxAskPrice: latestHeat.maxAskPrice,
+          maxBidWallUsd: Math.round(latestHeat.maxBidUsd),
+          maxBidPrice: latestHeat.maxBidPrice
+        } : null,
+        liveFlow: {
+          whaleOpsCount: flowCounter,
+          buyPressurePct: buyPct,
+          sellPressurePct: 100 - buyPct
+        },
+        rsiMultiTF: {
+          m5: document.getElementById('rsi-5m')?.textContent || '--',
+          m15: document.getElementById('rsi-15m')?.textContent || '--',
+          h1: document.getElementById('rsi-1h')?.textContent || '--',
+          h4: document.getElementById('rsi-4h')?.textContent || '--'
+        },
+        fearAndGreed: {
+          score: document.getElementById('fgScore')?.textContent || '--',
+          label: document.getElementById('fgLabel')?.textContent || '--'
+        },
+        derivatives: {
+          fundingRate: document.getElementById('fundingRateVal')?.textContent || '--',
+          fundingBias: document.getElementById('fundingBiasBadge')?.textContent || '--',
+          openInterestUsd: document.getElementById('openInterestUsd')?.textContent || '--',
+          openInterestCoin: document.getElementById('openInterestCoin')?.textContent || '--',
+          globalLongShortRatio: document.getElementById('globalLsRatioVal')?.textContent || '--',
+          globalLongPct: document.getElementById('globalLongPct')?.textContent || '--',
+          globalShortPct: document.getElementById('globalShortPct')?.textContent || '--',
+          topTradersRatio: document.getElementById('topLsRatioVal')?.textContent || '--',
+          topTradersLongPct: document.getElementById('topLongPct')?.textContent || '--',
+          topTradersShortPct: document.getElementById('topShortPct')?.textContent || '--'
+        }
+      };
+    }
+
     async function loadAIAndNews(symbol) {
       const textBox = document.getElementById('aiAnalysisText');
       const newsTrack = document.getElementById('newsTickerTrack');
+      const snapshot = collectMarketSnapshot(symbol);
 
       try {
-        const res = await fetch(`${WORKER_URL}?symbol=${symbol}`);
+        const res = await fetch(`${WORKER_URL}?symbol=${symbol}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(snapshot)
+        });
         const data = await res.json();
 
         if (data.analysis) {
@@ -2256,8 +2323,12 @@ const ema50Series = chart.addLineSeries({
       loadHistoricalCandles(currentSymbol, currentTimeframe);
       connectSockets(currentSymbol, currentTimeframe);
       updateMultiTimeframeRSI(currentSymbol);
-      loadAIAndNews(currentSymbol);
       loadDerivativesData(currentSymbol);
+
+      if (initialAiTimeout) clearTimeout(initialAiTimeout);
+      initialAiTimeout = setTimeout(() => {
+        loadAIAndNews(currentSymbol);
+      }, 2500);
     }
 
     initTerminal();
