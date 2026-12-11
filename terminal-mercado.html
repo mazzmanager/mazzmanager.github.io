@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor en tiempo real con gráfico de velas y EMA 50, análisis cuantitativo IA cada 15 min, Heatmap de liquidez (Order Book), Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y alertas sonoras." />
+  <meta name="description" content="Monitor en tiempo real con gráfico de velas y EMA 50, análisis cuantitativo IA cada 10 min por temporalidad, Heatmap de liquidez (Order Book), Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y alertas sonoras." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="index, follow" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <meta property="og:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 15 min, Heatmap de liquidez, Live Flow, Derivados, DXY e Índices EE.UU. (SPY, QQQ, NASDAQ 100, RUSSELL 2000)." />
+  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados, DXY e Índices EE.UU. (SPY, QQQ, NASDAQ 100, RUSSELL 2000)." />
 
   <!-- Twitter / X Card (Compacta sin imagen) -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 15 min, Heatmap, Live Flow, Derivados y Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL)." />
+  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 10 min, Heatmap, Live Flow, Derivados y Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL)." />
 
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
 
@@ -483,7 +483,7 @@
 
     .panel-title i { color: var(--brand-red); }
 
-    /* Columna 1: Análisis IA cada 15 minutos */
+    /* Columna 1: Análisis IA cada 10 minutos */
     .ai-header-badge {
       background: rgba(0, 207, 180, 0.15);
       color: var(--accent-cyan);
@@ -1231,11 +1231,11 @@
 
     <!-- Grilla Principal de 4 Módulos -->
     <section class="dashboard-grid">
-      <!-- Columna 1: Análisis IA cada 15 Minutos -->
+      <!-- Columna 1: Análisis IA cada 10 Minutos -->
       <div class="panel-card">
         <div class="panel-header">
           <h2 class="panel-title"><i class="fa-solid fa-robot"></i> Análisis</h2>
-          <span class="ai-header-badge">CADA 15 MIN</span>
+          <span class="ai-header-badge" id="aiIntervalBadge">5M • CADA 10 MIN</span>
         </div>
 
         <div class="ai-analysis-body" id="aiAnalysisText">
@@ -1244,18 +1244,18 @@
 
         <div class="ai-levels-grid">
           <div class="level-box">
-            <div class="level-label">Supply Zone (15M)</div>
+            <div class="level-label" id="supplyZoneLabel">Supply Zone (5M)</div>
             <div class="level-val" style="color: var(--brand-red);" id="aiSupplyZone">US$ --</div>
           </div>
           <div class="level-box">
-            <div class="level-label">Demand Zone (15M)</div>
+            <div class="level-label" id="demandZoneLabel">Demand Zone (5M)</div>
             <div class="level-val" style="color: var(--accent-green);" id="aiDemandZone">US$ --</div>
           </div>
         </div>
 
         <div class="ai-timer-bar">
           <span style="color: var(--text-muted);"><i class="fa-regular fa-clock"></i> PRÓXIMO ANÁLISIS</span>
-          <span style="color: var(--accent-cyan);" id="aiCountdown">15:00</span>
+          <span style="color: var(--accent-cyan);" id="aiCountdown">10:00</span>
         </div>
       </div>
 
@@ -1542,6 +1542,7 @@
     // CONFIGURACIÓN DE WORKER IA Y PROTECCIÓN
     // =========================================================
     const WORKER_URL = "https://mazz-terminal-ai.jmartin-mazz.workers.dev";
+    const AI_INTERVAL_MINS = 10;
 
     function syncTopMargin() {
       const nav = document.querySelector('.mazz-navbar, header, nav');
@@ -1598,7 +1599,6 @@
       }
     }
 
-    // Desbloqueo automático al primer clic en la ventana
     window.addEventListener('pointerdown', () => {
       if (audioEnabled) ensureAudioContext();
     }, { once: false });
@@ -1641,39 +1641,32 @@
       osc.stop(now + duration + 0.02);
     }
 
-    // 1. Alerta Ballena Live Flow (> US$ 100K ejecutado a mercado)
     function triggerWhaleFlowSound(isSell) {
       if (!audioEnabled) return;
       const now = Date.now();
-      if (now - lastWhaleSoundMs < 3000) return; // Cooldown 3s
+      if (now - lastWhaleSoundMs < 3000) return;
       lastWhaleSoundMs = now;
 
       if (isSell) {
-        // Doble tono grave descendente para venta ballena
         playTone(390, 0, 0.13, 'triangle', 0.09);
         playTone(250, 0.11, 0.18, 'triangle', 0.09);
       } else {
-        // Doble tono agudo ascendente para compra ballena
         playTone(540, 0, 0.12, 'sine', 0.085);
         playTone(810, 0.10, 0.17, 'sine', 0.085);
       }
     }
 
-    // 2. Alerta Muro Ballena en Heatmap (Liquidez pasiva grande)
     function triggerHeatmapWallSound() {
       if (!audioEnabled) return;
       const now = Date.now();
-      if (now - lastWallSoundMs < 15000) return; // Cooldown 15s
+      if (now - lastWallSoundMs < 15000) return;
       lastWallSoundMs = now;
 
-      // Ping tipo sonar limpio
       playTone(932.33, 0, 0.24, 'sine', 0.06);
     }
 
-    // 3. Alerta de Actualización de Análisis IA (cada 15 min)
     function triggerAnalysisUpdateSound() {
       if (!audioEnabled) return;
-      // Tríada institucional ascendente
       playTone(587.33, 0, 0.14, 'sine', 0.075);
       playTone(739.99, 0.11, 0.14, 'sine', 0.075);
       playTone(880.00, 0.22, 0.24, 'sine', 0.08);
@@ -1766,6 +1759,7 @@
     let allCandles = [];
     let nextFundingTimeMs = 0;
     let initialAiTimeout = null;
+    let tfDebounceTimeout = null;
 
     // Heatmap Canvas
     const heatmapCanvas = document.getElementById('heatmapCanvas');
@@ -1972,6 +1966,13 @@
       });
     }
 
+    function syncTimeframeLabels(tf) {
+      const tfUpper = tf.toUpperCase();
+      document.getElementById('aiIntervalBadge').textContent = `${tfUpper} • CADA ${AI_INTERVAL_MINS} MIN`;
+      document.getElementById('supplyZoneLabel').textContent = `Supply Zone (${tfUpper})`;
+      document.getElementById('demandZoneLabel').textContent = `Demand Zone (${tfUpper})`;
+    }
+
     async function loadHistoricalCandles(symbol, tf) {
       try {
         const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=300`);
@@ -2143,7 +2144,7 @@
 
     async function refreshMacroOnly(symbol) {
       try {
-        const res = await fetch(`${WORKER_URL}?symbol=${symbol}`);
+        const res = await fetch(`${WORKER_URL}?symbol=${symbol}&tf=${currentTimeframe.toUpperCase()}`);
         const data = await res.json();
         if (data.macro) {
           renderMacroIndices(data.macro);
@@ -2211,9 +2212,10 @@
       const textBox = document.getElementById('aiAnalysisText');
       const newsTrack = document.getElementById('newsTickerTrack');
       const snapshot = collectMarketSnapshot(symbol);
+      const tfUpper = currentTimeframe.toUpperCase();
 
       try {
-        const res = await fetch(`${WORKER_URL}?symbol=${symbol}`, {
+        const res = await fetch(`${WORKER_URL}?symbol=${symbol}&tf=${tfUpper}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(snapshot)
@@ -2254,23 +2256,23 @@
       }
     }
 
-    let lastTriggeredQuarter = -1;
+    let lastTriggeredBlock = -1;
     function updateAICountdown() {
       const now = new Date();
       const mins = now.getMinutes();
       const secs = now.getSeconds();
-      const currentQuarter = Math.floor(mins / 15);
+      const currentBlock = Math.floor(mins / AI_INTERVAL_MINS);
 
-      const remMins = 14 - (mins % 15);
+      const remMins = (AI_INTERVAL_MINS - 1) - (mins % AI_INTERVAL_MINS);
       const remSecs = 59 - secs;
 
       document.getElementById('aiCountdown').textContent =
         `${String(remMins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
 
-      if (lastTriggeredQuarter !== -1 && lastTriggeredQuarter !== currentQuarter) {
+      if (lastTriggeredBlock !== -1 && lastTriggeredBlock !== currentBlock) {
         loadAIAndNews(currentSymbol, true);
       }
-      lastTriggeredQuarter = currentQuarter;
+      lastTriggeredBlock = currentBlock;
     }
 
     function connectSockets(symbol, tf) {
@@ -2367,7 +2369,6 @@
           return { price: p, usd };
         });
 
-        // Alerta sonora cuando aparece un muro ballena nuevo significativo en el Heatmap
         const wallThreshold = (symbol === 'BTCUSDT' || symbol === 'ETHUSDT') ? 500000 : 150000;
         if (maxAskUsd >= wallThreshold && maxAskPrice !== lastAlertAskPrice) {
           lastAlertAskPrice = maxAskPrice;
@@ -2596,12 +2597,19 @@
         document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentTimeframe = btn.getAttribute('data-tf');
+        syncTimeframeLabels(currentTimeframe);
         loadHistoricalCandles(currentSymbol, currentTimeframe);
         connectSockets(currentSymbol, currentTimeframe);
+
+        if (tfDebounceTimeout) clearTimeout(tfDebounceTimeout);
+        tfDebounceTimeout = setTimeout(() => {
+          loadAIAndNews(currentSymbol, false);
+        }, 1200);
       });
     });
 
     function initTerminal() {
+      syncTimeframeLabels(currentTimeframe);
       loadHistoricalCandles(currentSymbol, currentTimeframe);
       connectSockets(currentSymbol, currentTimeframe);
       updateMultiTimeframeRSI(currentSymbol);
