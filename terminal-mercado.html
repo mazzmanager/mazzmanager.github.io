@@ -47,8 +47,9 @@
       --bg-header: rgba(8, 8, 8, 0.96);
       --bg-surface: #0b0b0c;
       --bg-surface-alt: #101012;
+      --bg-title-bar: #22222a;
       --bg-hover: #18181b;
-      --grid-line: #222226;
+      --grid-line: #2e2e36;
       --text-primary: #f8fafc;
       --text-secondary: #e2e8f0;
       --text-muted: #94a3b8;
@@ -64,7 +65,8 @@
       --bg-header: rgba(248, 250, 252, 0.96);
       --bg-surface: #ffffff;
       --bg-surface-alt: #f8fafc;
-      --bg-hover: #e2e8f0;
+      --bg-title-bar: #e2e8f0;
+      --bg-hover: #cbd5e1;
       --grid-line: #cbd5e1;
       --text-primary: #0f172a;
       --text-secondary: #1e293b;
@@ -78,6 +80,8 @@
       -ms-overflow-style: none !important;
       overflow-x: hidden !important;
       overflow-y: auto !important;
+      width: 100%;
+      max-width: 100%;
       margin: 0 !important;
       padding: 0 !important;
       padding-bottom: 32px !important;
@@ -134,7 +138,8 @@
     }
 
     .nav-container {
-      max-width: 1920px;
+      width: 100%;
+      max-width: 100%;
       height: 100%;
       margin: 0 auto;
       padding: 0 18px;
@@ -276,13 +281,14 @@
     }
 
     /* =========================================================
-       CONTENEDOR FULL-BLEED SIN BORDES REDONDEADOS NI PADDING
+       CONTENEDOR FULL-BLEED AJUSTADO AL 100% DEL VIEWPORT
        ========================================================= */
     .terminal-wrapper {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1920px;
+      max-width: 100%;
+      overflow-x: hidden;
       margin: 0 auto;
       padding-top: 60px;
       background: var(--bg-surface);
@@ -290,6 +296,7 @@
 
     /* 1. Barra Superior Compacta */
     .ticker-bar {
+      width: 100%;
       background: var(--bg-surface-alt);
       border-bottom: 1px solid var(--grid-line);
       padding: 5px 14px;
@@ -427,15 +434,18 @@
     }
 
     /* =========================================================
-       GRILLA MAESTRA SIN FRAMES (ESTILO BLOOMBERG / LIVE ANALYZER)
+       GRILLA MAESTRA SIN FRAMES (CON MIN-WIDTH: 0 ANTI-DESBORDE)
        ========================================================= */
     .main-terminal-grid {
+      width: 100%;
       display: grid;
-      grid-template-columns: 315px 305px 1fr;
+      grid-template-columns: 310px 300px minmax(0, 1fr);
       border-bottom: 1px solid var(--grid-line);
     }
 
     .grid-col {
+      min-width: 0;
+      overflow: hidden;
       border-right: 1px solid var(--grid-line);
       display: flex;
       flex-direction: column;
@@ -444,13 +454,17 @@
 
     .grid-col:last-child { border-right: none; }
 
+    /* Barras de Título con fondo destacado */
     .sec-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 10px;
-      background: var(--bg-surface-alt);
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--bg-title-bar);
       border-bottom: 1px solid var(--grid-line);
+      border-left: 3px solid var(--brand-red);
+      min-width: 0;
     }
 
     .sec-title {
@@ -464,6 +478,7 @@
       align-items: center;
       gap: 6px;
       margin: 0;
+      white-space: nowrap;
     }
 
     .sec-title i { color: var(--brand-red); }
@@ -472,18 +487,20 @@
       font-family: 'Montserrat', sans-serif;
       font-size: 10px;
       font-weight: 800;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     /* COLUMNA 1: ANÁLISIS IA + NIVELES */
     .ai-badge {
-      background: rgba(0, 207, 180, 0.16);
+      background: rgba(0, 207, 180, 0.18);
       color: var(--accent-cyan);
       font-family: 'Montserrat', sans-serif;
       font-size: 10.5px;
       font-weight: 900;
       padding: 2px 7px;
+      white-space: nowrap;
     }
 
     .ai-body {
@@ -658,8 +675,9 @@
       transition: width 0.35s ease;
     }
 
-    /* COLUMNA 3: FRANJA SUPERIOR (RSI + SESIONES + FEAR & GREED) + GRÁFICO PROTAGONISTA */
+    /* COLUMNA 3: FRANJA SUPERIOR + GRÁFICO PROTAGONISTA */
     .right-top-telemetry {
+      width: 100%;
       display: grid;
       grid-template-columns: 1.15fr 1.15fr 0.85fr;
       border-bottom: 1px solid var(--grid-line);
@@ -667,6 +685,7 @@
     }
 
     .tele-block {
+      min-width: 0;
       border-right: 1px solid var(--grid-line);
       display: flex;
       flex-direction: column;
@@ -682,7 +701,7 @@
 
     .rsi-cell {
       border-right: 1px solid var(--grid-line);
-      padding: 6px 6px;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -763,11 +782,16 @@
     .chart-main-wrap {
       position: relative;
       width: 100%;
+      max-width: 100%;
       height: 365px;
+      overflow: hidden;
       background: #060608;
     }
 
-    #tvChart { width: 100%; height: 100%; }
+    #tvChart {
+      width: 100%;
+      height: 100%;
+    }
 
     .ema-tag {
       font-family: 'Montserrat', sans-serif;
@@ -776,6 +800,7 @@
       padding: 2px 7px;
       background: rgba(16, 185, 129, 0.18);
       color: #10B981;
+      white-space: nowrap;
     }
 
     .ema-tag.bearish {
@@ -784,6 +809,7 @@
     }
 
     .chart-bottom-stats {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border-top: 1px solid var(--grid-line);
@@ -796,6 +822,8 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
     }
 
     .stat-strip-cell:last-child { border-right: none; }
@@ -804,12 +832,14 @@
       font-family: 'Squada One', sans-serif;
       font-size: 21px;
       color: var(--text-primary);
+      white-space: nowrap;
     }
 
     /* =========================================================
        BANDAS INFERIORES UNIFICADAS: DERIVADOS + MACRO EE.UU.
        ========================================================= */
     .bottom-band {
+      width: 100%;
       border-bottom: 1px solid var(--grid-line);
       background: var(--bg-surface);
     }
@@ -830,6 +860,7 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
+      min-width: 0;
     }
 
     .strip-cell:last-child { border-right: none; }
@@ -855,6 +886,7 @@
       font-weight: 900;
       padding: 1.5px 6px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .pill-bull { background: rgba(16, 185, 129, 0.18); color: #10B981; }
@@ -1795,7 +1827,7 @@
 
       hCtx.fillStyle = '#09090d';
       hCtx.fillRect(plotW, 0, scaleWidth, h);
-      hCtx.strokeStyle = '#222226';
+      hCtx.strokeStyle = '#2e2e36';
       hCtx.lineWidth = 1;
       hCtx.beginPath();
       hCtx.moveTo(plotW, 0);
@@ -1831,9 +1863,11 @@
       }
     }
 
-    // Gráfico TradingView
+    // Gráfico TradingView con ajuste exacto al contenedor
     const chartContainer = document.getElementById('tvChart');
     const chart = LightweightCharts.createChart(chartContainer, {
+      width: Math.max(300, chartContainer.clientWidth),
+      height: Math.max(250, chartContainer.clientHeight),
       layout: {
         background: { type: 'solid', color: '#060608' },
         textColor: '#e2e8f0',
@@ -1844,8 +1878,8 @@
         horzLines: { color: '#141418' }
       },
       crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-      rightPriceScale: { borderColor: '#222226' },
-      timeScale: { borderColor: '#222226', timeVisible: true, secondsVisible: false }
+      rightPriceScale: { borderColor: '#2e2e36' },
+      timeScale: { borderColor: '#2e2e36', timeVisible: true, secondsVisible: false }
     });
 
     const candleSeries = chart.addCandlestickSeries({
@@ -1863,16 +1897,21 @@
       lastValueVisible: false
     });
 
-    new ResizeObserver(entries => {
-      for (const entry of entries) {
-        const { width, height } = entry.contentRect;
-        if (width > 0 && height > 0) {
-          chart.applyOptions({ width: Math.floor(width), height: Math.floor(height) });
-        }
+    function fitChartAndHeatmap() {
+      const w = chartContainer.clientWidth;
+      const h = chartContainer.clientHeight;
+      if (w > 0 && h > 0) {
+        chart.resize(w, h);
       }
       resizeHeatmapCanvas();
       renderHeatmap();
+    }
+
+    new ResizeObserver(() => {
+      fitChartAndHeatmap();
     }).observe(chartContainer);
+    window.addEventListener('load', fitChartAndHeatmap);
+    window.addEventListener('resize', fitChartAndHeatmap);
 
     function formatUSD(num) {
       return 'US$ ' + Number(num).toLocaleString('en-US', {
@@ -1980,6 +2019,7 @@
         document.getElementById('aiSupplyZone').textContent = formatUSD(resLvl);
         document.getElementById('aiDemandZone').textContent = formatUSD(sup);
         drawZonesOnChart(sup, resLvl);
+        fitChartAndHeatmap();
       } catch (err) {
         console.error('Error cargando velas:', err);
       }
@@ -2376,6 +2416,7 @@
       buyVolume = 0;
       sellVolume = 0;
       flowCounter = 0;
+      let lastFlowGroup = null;
       const flowList = document.getElementById('liveFlowList');
       flowList.innerHTML = '';
 
@@ -2400,6 +2441,32 @@
         }
 
         if (usdVal >= 25000) {
+          const timeStr = new Date(tr.T).toLocaleTimeString('es-AR', { hour12: false });
+          const priceFormatted = price.toLocaleString('en-US');
+
+          if (
+            lastFlowGroup &&
+            lastFlowGroup.isSell === isSell &&
+            lastFlowGroup.price === priceFormatted &&
+            lastFlowGroup.timeStr === timeStr &&
+            flowList.firstChild === lastFlowGroup.el
+          ) {
+            lastFlowGroup.totalUsd += usdVal;
+            lastFlowGroup.trades += 1;
+            const totalFormatted = lastFlowGroup.totalUsd >= 1e6
+              ? `US$ ${(lastFlowGroup.totalUsd / 1e6).toFixed(2)}M`
+              : `US$ ${(lastFlowGroup.totalUsd / 1e3).toFixed(1)}K`;
+
+            const isWhale = lastFlowGroup.totalUsd >= 100000;
+            lastFlowGroup.el.className = `flow-row ${isSell ? 'flow-sell' : 'flow-buy'} ${isWhale ? 'flow-whale' : ''}`;
+            lastFlowGroup.el.innerHTML = `
+              <span>${isSell ? '▼' : '▲'} ${totalFormatted} <small style="opacity:0.75;">(x${lastFlowGroup.trades})</small></span>
+              <span class="flow-time">@ ${priceFormatted} • ${timeStr}</span>
+            `;
+            if (isWhale) triggerWhaleFlowSound(isSell);
+            return;
+          }
+
           flowCounter++;
           document.getElementById('flowCount').textContent = `${flowCounter} ops`;
 
@@ -2411,17 +2478,25 @@
             triggerWhaleFlowSound(isSell);
           }
 
-          const timeStr = new Date(tr.T).toLocaleTimeString('es-AR', { hour12: false });
           const valFormatted = usdVal >= 1e6
             ? `US$ ${(usdVal / 1e6).toFixed(2)}M`
             : `US$ ${(usdVal / 1e3).toFixed(1)}K`;
 
           item.innerHTML = `
             <span>${isSell ? '▼' : '▲'} ${valFormatted}</span>
-            <span class="flow-time">@ ${price.toLocaleString('en-US')} • ${timeStr}</span>
+            <span class="flow-time">@ ${priceFormatted} • ${timeStr}</span>
           `;
 
           flowList.prepend(item);
+          lastFlowGroup = {
+            el: item,
+            isSell,
+            price: priceFormatted,
+            timeStr,
+            totalUsd: usdVal,
+            trades: 1
+          };
+
           if (flowList.children.length > 40) {
             flowList.removeChild(flowList.lastChild);
           }
@@ -2507,6 +2582,7 @@
           valEl.style.color = style.color;
 
           tagEl.textContent = style.label;
+          tagEl.className = 'rsi-pill';
           tagEl.style.backgroundColor = style.bg;
           tagEl.style.color = style.color;
         } catch (e) {}
