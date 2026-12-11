@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor en tiempo real con gráfico de velas y EMA 50, análisis cuantitativo IA cada 15 min, Heatmap de liquidez (Order Book), Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y noticias." />
+  <meta name="description" content="Monitor en tiempo real con gráfico de velas y EMA 50, análisis cuantitativo IA cada 15 min, Heatmap de liquidez (Order Book), Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y alertas sonoras." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="index, follow" />
 
@@ -383,14 +383,15 @@
     .right-controls {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .theme-switcher-btn {
       background: var(--bg-subcard);
       border: 1px solid var(--border-color);
       color: var(--text-primary);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-family: 'Montserrat', sans-serif;
       font-size: 11px;
@@ -400,10 +401,21 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
     }
 
     .theme-switcher-btn:hover { border-color: var(--accent-cyan); }
+
+    .theme-switcher-btn.audio-active {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .theme-switcher-btn.audio-muted {
+      border-color: var(--border-color);
+      color: var(--text-muted);
+    }
 
     .status-badge {
       display: flex;
@@ -497,6 +509,12 @@
       flex-direction: column;
       justify-content: flex-start;
       gap: 12px;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .ai-analysis-body.flash-update {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 14px rgba(0, 207, 180, 0.25);
     }
 
     .ai-levels-grid {
@@ -1194,6 +1212,11 @@
       </div>
 
       <div class="right-controls">
+        <button class="theme-switcher-btn audio-active" id="audioToggleBtn" aria-label="Activar o silenciar alertas sonoras" title="Alertas sonoras de ballenas y análisis">
+          <i class="fa-solid fa-volume-high" id="audioIcon"></i>
+          <span id="audioLabel">Audio</span>
+        </button>
+
         <button class="theme-switcher-btn" id="themeToggleBtn" aria-label="Cambiar tema">
           <i class="fa-solid fa-sun" id="themeIcon"></i>
           <span id="themeLabel">Claro</span>
@@ -1406,7 +1429,6 @@
       </div>
 
       <div class="macro-grid">
-        <!-- 1. DXY -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">Índice Dólar (DXY)</span>
@@ -1418,7 +1440,6 @@
           </div>
         </div>
 
-        <!-- 2. SPY -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">S&amp;P 500 ETF (SPY)</span>
@@ -1430,7 +1451,6 @@
           </div>
         </div>
 
-        <!-- 3. QQQ -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">Invesco QQQ (Tech)</span>
@@ -1442,7 +1462,6 @@
           </div>
         </div>
 
-        <!-- 4. NASDAQ 100 -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">NASDAQ 100 (NDX)</span>
@@ -1454,7 +1473,6 @@
           </div>
         </div>
 
-        <!-- 5. RUSSELL 2000 -->
         <div class="deriv-card">
           <div class="deriv-top">
             <span class="deriv-label">RUSSELL 2000 (RUT)</span>
@@ -1550,6 +1568,127 @@
         (e.ctrlKey && (e.keyCode === 83 || e.keyCode === 85 || e.keyCode === 67 || e.keyCode === 65 || e.keyCode === 80))
       ) {
         e.preventDefault();
+      }
+    });
+
+    // =========================================================
+    // MOTOR DE ALERTAS SONORAS (WEB AUDIO API NATIVO)
+    // =========================================================
+    let audioCtx = null;
+    let audioEnabled = localStorage.getItem('mazz_terminal_audio') !== 'off';
+    let lastWhaleSoundMs = 0;
+    let lastWallSoundMs = 0;
+    let lastAlertAskPrice = 0;
+    let lastAlertBidPrice = 0;
+    let lastRenderedAnalysis = '';
+
+    const audioToggleBtn = document.getElementById('audioToggleBtn');
+    const audioIcon = document.getElementById('audioIcon');
+    const audioLabel = document.getElementById('audioLabel');
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    // Desbloqueo automático al primer clic en la ventana
+    window.addEventListener('pointerdown', () => {
+      if (audioEnabled) ensureAudioContext();
+    }, { once: false });
+
+    function updateAudioButtonUI() {
+      if (audioEnabled) {
+        audioToggleBtn.classList.add('audio-active');
+        audioToggleBtn.classList.remove('audio-muted');
+        audioIcon.className = 'fa-solid fa-volume-high';
+        audioLabel.textContent = 'Audio';
+      } else {
+        audioToggleBtn.classList.remove('audio-active');
+        audioToggleBtn.classList.add('audio-muted');
+        audioIcon.className = 'fa-solid fa-volume-xmark';
+        audioLabel.textContent = 'Silencio';
+      }
+    }
+    updateAudioButtonUI();
+
+    function playTone(freq, startOffset, duration, type = 'sine', peakGain = 0.08) {
+      if (!audioEnabled) return;
+      ensureAudioContext();
+      if (!audioCtx || audioCtx.state !== 'running') return;
+
+      const now = audioCtx.currentTime + startOffset;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    // 1. Alerta Ballena Live Flow (> US$ 100K ejecutado a mercado)
+    function triggerWhaleFlowSound(isSell) {
+      if (!audioEnabled) return;
+      const now = Date.now();
+      if (now - lastWhaleSoundMs < 3000) return; // Cooldown 3s
+      lastWhaleSoundMs = now;
+
+      if (isSell) {
+        // Doble tono grave descendente para venta ballena
+        playTone(390, 0, 0.13, 'triangle', 0.09);
+        playTone(250, 0.11, 0.18, 'triangle', 0.09);
+      } else {
+        // Doble tono agudo ascendente para compra ballena
+        playTone(540, 0, 0.12, 'sine', 0.085);
+        playTone(810, 0.10, 0.17, 'sine', 0.085);
+      }
+    }
+
+    // 2. Alerta Muro Ballena en Heatmap (Liquidez pasiva grande)
+    function triggerHeatmapWallSound() {
+      if (!audioEnabled) return;
+      const now = Date.now();
+      if (now - lastWallSoundMs < 15000) return; // Cooldown 15s
+      lastWallSoundMs = now;
+
+      // Ping tipo sonar limpio
+      playTone(932.33, 0, 0.24, 'sine', 0.06);
+    }
+
+    // 3. Alerta de Actualización de Análisis IA (cada 15 min)
+    function triggerAnalysisUpdateSound() {
+      if (!audioEnabled) return;
+      // Tríada institucional ascendente
+      playTone(587.33, 0, 0.14, 'sine', 0.075);
+      playTone(739.99, 0.11, 0.14, 'sine', 0.075);
+      playTone(880.00, 0.22, 0.24, 'sine', 0.08);
+    }
+
+    audioToggleBtn.addEventListener('click', () => {
+      audioEnabled = !audioEnabled;
+      localStorage.setItem('mazz_terminal_audio', audioEnabled ? 'on' : 'off');
+      updateAudioButtonUI();
+      if (audioEnabled) {
+        ensureAudioContext();
+        setTimeout(() => {
+          playTone(660, 0, 0.11, 'sine', 0.07);
+          playTone(880, 0.09, 0.15, 'sine', 0.07);
+        }, 40);
       }
     });
 
@@ -1989,7 +2128,6 @@
         if (item.key === 'DXY') {
           const biasBadge = document.getElementById('macro-DXY-bias');
           if (biasBadge) {
-            // DXY al alza presiona a la baja a BTC; DXY a la baja favorece a BTC
             biasBadge.textContent = isUp ? 'PRESIÓN BTC ▼' : 'FAVORABLE BTC ▲';
             biasBadge.className = `deriv-pill ${isUp ? 'pill-bear' : 'pill-bull'}`;
           }
@@ -2069,7 +2207,7 @@
       };
     }
 
-    async function loadAIAndNews(symbol) {
+    async function loadAIAndNews(symbol, isScheduledUpdate = false) {
       const textBox = document.getElementById('aiAnalysisText');
       const newsTrack = document.getElementById('newsTickerTrack');
       const snapshot = collectMarketSnapshot(symbol);
@@ -2085,6 +2223,15 @@
         if (data.analysis) {
           const paragraphs = data.analysis.split('\n').filter(p => p.trim() !== '');
           textBox.innerHTML = paragraphs.map(p => `<p style="margin:0;">${p}</p>`).join('');
+
+          if (data.analysis !== lastRenderedAnalysis) {
+            lastRenderedAnalysis = data.analysis;
+            textBox.classList.add('flash-update');
+            setTimeout(() => textBox.classList.remove('flash-update'), 1800);
+            if (isScheduledUpdate) {
+              triggerAnalysisUpdateSound();
+            }
+          }
         }
 
         if (data.levels) {
@@ -2121,7 +2268,7 @@
         `${String(remMins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
 
       if (lastTriggeredQuarter !== -1 && lastTriggeredQuarter !== currentQuarter) {
-        loadAIAndNews(currentSymbol);
+        loadAIAndNews(currentSymbol, true);
       }
       lastTriggeredQuarter = currentQuarter;
     }
@@ -2133,6 +2280,8 @@
       if (depthSocket) depthSocket.close();
 
       heatmapHistory = [];
+      lastAlertAskPrice = 0;
+      lastAlertBidPrice = 0;
       const symLower = symbol.toLowerCase();
       document.getElementById('chartSubtitle').textContent = `${symbol} • ${tf.toUpperCase()}`;
       document.getElementById('wsStatusText').textContent = 'CONECTANDO...';
@@ -2218,6 +2367,16 @@
           return { price: p, usd };
         });
 
+        // Alerta sonora cuando aparece un muro ballena nuevo significativo en el Heatmap
+        const wallThreshold = (symbol === 'BTCUSDT' || symbol === 'ETHUSDT') ? 500000 : 150000;
+        if (maxAskUsd >= wallThreshold && maxAskPrice !== lastAlertAskPrice) {
+          lastAlertAskPrice = maxAskPrice;
+          triggerHeatmapWallSound();
+        } else if (maxBidUsd >= wallThreshold && maxBidPrice !== lastAlertBidPrice) {
+          lastAlertBidPrice = maxBidPrice;
+          triggerHeatmapWallSound();
+        }
+
         if (maxVol === 0) maxVol = 1;
         const topAskPrice = asksRaw.length ? asksRaw[asksRaw.length - 1].price : 0;
         const bottomBidPrice = bidsRaw.length ? bidsRaw[bidsRaw.length - 1].price : 0;
@@ -2275,6 +2434,10 @@
           const item = document.createElement('div');
           const isWhale = usdVal >= 100000;
           item.className = `flow-item ${isSell ? 'flow-sell' : 'flow-buy'} ${isWhale ? 'flow-whale' : ''}`;
+
+          if (isWhale) {
+            triggerWhaleFlowSound(isSell);
+          }
 
           const timeStr = new Date(tr.T).toLocaleTimeString('es-AR', { hour12: false });
           const valFormatted = usdVal >= 1e6
@@ -2448,7 +2611,7 @@
 
       if (initialAiTimeout) clearTimeout(initialAiTimeout);
       initialAiTimeout = setTimeout(() => {
-        loadAIAndNews(currentSymbol);
+        loadAIAndNews(currentSymbol, false);
       }, 4000);
     }
 
