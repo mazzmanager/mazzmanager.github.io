@@ -2153,7 +2153,7 @@
     }
 
     // =========================================================
-    // PROYECCIÓN TÉCNICA 2:1 FIJA HASTA CUMPLIMIENTO O INVALIDACIÓN
+    // PROYECCIÓN TÉCNICA 2:1 FIJA Y SINCRONIZADA CON WORKER
     // =========================================================
     let lockedRRSetup = null;
     let lockedRRContext = '';
@@ -2253,6 +2253,39 @@
 
       rrStopLine = candleSeries.createPriceLine({
         price: lockedRRSetup.invalidation1R,
+        color: '#f59e0b',
+        lineWidth: 1,
+        lineStyle: LightweightCharts.LineStyle.Dotted,
+        axisLabelVisible: true,
+        title: 'INV 1R'
+      });
+    }
+
+    function applySyncedRiskReward2to1(serverSetup) {
+      if (!serverSetup || typeof serverSetup.target2R !== 'number' || typeof serverSetup.invalidation1R !== 'number') {
+        return;
+      }
+
+      lockedRRContext = `${currentSymbol}_${currentTimeframe}`;
+      lockedRRSetup = serverSetup;
+      currentSetup2to1 = serverSetup;
+
+      if (rrTargetLine) candleSeries.removePriceLine(rrTargetLine);
+      if (rrStopLine) candleSeries.removePriceLine(rrStopLine);
+
+      const statusTag = serverSetup.statusTag || (serverSetup.compressed ? 'COMPRESIÓN' : serverSetup.side);
+
+      rrTargetLine = candleSeries.createPriceLine({
+        price: serverSetup.target2R,
+        color: serverSetup.compressed ? '#94a3b8' : '#00cfb4',
+        lineWidth: 1,
+        lineStyle: LightweightCharts.LineStyle.Dotted,
+        axisLabelVisible: true,
+        title: `OBJ 2R (${statusTag} | ENT ${serverSetup.entry})`
+      });
+
+      rrStopLine = candleSeries.createPriceLine({
+        price: serverSetup.invalidation1R,
         color: '#f59e0b',
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dotted,
@@ -2609,6 +2642,10 @@
           drawZonesOnChart(newSup, newRes);
         }
 
+        if (data.setup2to1) {
+          applySyncedRiskReward2to1(data.setup2to1);
+        }
+
         if (data.macro) {
           renderMacroIndices(data.macro);
         }
@@ -2677,7 +2714,7 @@
             allCandles[lastIdx] = bar;
           } else if (bar.time > allCandles[lastIdx].time) {
             allCandles.push(bar);
-            if (allCandles.length > 350) allCandles.shift();
+            if (allCandles.length > 1050) allCandles.shift();
           }
 
           const emaPoints = buildEMA50Points(allCandles, 50);
