@@ -2080,14 +2080,16 @@
     });
 
     function fitChartAndHeatmap() {
-      const w = chartContainer.clientWidth;
-      const h = chartContainer.clientHeight;
-      if (w > 0 && h > 0) {
-        chart.resize(w, h);
-      }
-      resizeHeatmapCanvas();
-      renderHeatmap();
-      renderLiqProfile();
+      requestAnimationFrame(() => {
+        const w = chartContainer.clientWidth;
+        const h = chartContainer.clientHeight;
+        if (w > 0 && h > 0) {
+          chart.applyOptions({ width: w, height: h });
+        }
+        resizeHeatmapCanvas();
+        renderHeatmap();
+        renderLiqProfile();
+      });
     }
 
     new ResizeObserver(() => {
@@ -2257,7 +2259,7 @@
 
     async function loadHistoricalCandles(symbol, tf) {
       try {
-        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=300`);
+        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=1000`);
         const data = await res.json();
         allCandles = data.map(d => ({
           time: d[0] / 1000,
