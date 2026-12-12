@@ -1906,7 +1906,7 @@
       }
     }
 
-    // Gráfico TradingView con ajuste exacto al contenedor
+    // Gráfico TradingView con margen derecho despejado para etiquetas y mapa de liquidaciones
     const chartContainer = document.getElementById('tvChart');
     const chart = LightweightCharts.createChart(chartContainer, {
       width: Math.max(300, chartContainer.clientWidth),
@@ -1946,7 +1946,7 @@
     });
 
     // =========================================================
-    // MAPA DE LIQUIDACIONES DINÁMICO (PERFIL LATERAL + CURVAS)
+    // MAPA DE LIQUIDACIONES DINÁMICO (BARRAS LIMPIAS SIN CURVAS)
     // =========================================================
     const liqCanvas = document.getElementById('liqProfileCanvas');
     const liqCtx = liqCanvas.getContext('2d');
@@ -1967,7 +1967,6 @@
         vol: 0
       }));
 
-      // Proyección de zonas de liquidación (100x, 50x, 25x) ponderadas por recencia y Open Interest
       const oiMultiplier = latestOpenInterestUsdNum > 0
         ? Math.min(2.0, Math.max(0.7, Math.log10(latestOpenInterestUsdNum) / 9))
         : 1.0;
@@ -2002,7 +2001,7 @@
       }));
     }
 
-    function function renderLiqProfile() {
+    function renderLiqProfile() {
       if (!liqCanvas || !chartContainer) return;
       const rect = chartContainer.getBoundingClientRect();
       const targetW = Math.floor(rect.width);
