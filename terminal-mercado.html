@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas y EMA 50, Mapa de Liquidaciones dinámico, análisis cuantitativo IA cada 10 min por temporalidad, Heatmap de liquidez, Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y alertas sonoras." />
+  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas y EMA 50, Mapa de Liquidaciones dinámico, proyección técnica 2:1, análisis cuantitativo IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <meta property="og:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, Análisis IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
+  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, Análisis IA cada 10 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
+  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 10 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
 
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
 
@@ -35,7 +35,7 @@
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Montserrat:wght@600;700;800;900&family=Squada+One&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Squada+One&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- TradingView Lightweight Charts v4.2.0 -->
@@ -45,19 +45,19 @@
     :root {
       --bg-body: #050505;
       --bg-header: rgba(8, 8, 8, 0.96);
-      --bg-surface: #0b0b0c;
-      --bg-surface-alt: #101012;
-      --bg-title-bar: #22222a;
+      --bg-surface: #0a0a0c;
+      --bg-surface-alt: #0f0f12;
+      --bg-title-bar: #1a1a20;
       --bg-hover: #18181b;
-      --grid-line: #2e2e36;
+      --grid-line: #27272f;
       --text-primary: #f8fafc;
-      --text-secondary: #e2e8f0;
+      --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --brand-red: #DC2626;
       --accent-cyan: #00cfb4;
       --accent-gold: #facc15;
       --accent-green: #10B981;
-      --watermark-opacity: 0.04;
+      --watermark-opacity: 0.035;
     }
 
     [data-theme="light"] {
@@ -72,7 +72,7 @@
       --text-secondary: #1e293b;
       --text-muted: #475569;
       --accent-cyan: #0d9488;
-      --watermark-opacity: 0.035;
+      --watermark-opacity: 0.03;
     }
 
     html, body {
@@ -84,12 +84,16 @@
       max-width: 100%;
       margin: 0 !important;
       padding: 0 !important;
-      padding-bottom: 32px !important;
+      padding-bottom: 30px !important;
       background-color: var(--bg-body);
       color: var(--text-primary);
       font-family: 'Lexend', sans-serif;
+      font-weight: 400;
       font-size: 14px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
     html::-webkit-scrollbar,
@@ -130,7 +134,7 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 60px;
+      height: 58px;
       z-index: 9500;
       background: var(--bg-header);
       backdrop-filter: blur(10px);
@@ -160,9 +164,9 @@
     }
 
     .nav-brand span {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 600;
       color: #e74c3c;
       margin-left: 2px;
       vertical-align: super;
@@ -182,11 +186,11 @@
     .nav-link {
       background: transparent;
       border: none;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--text-secondary);
       text-decoration: none;
       padding: 7px 10px;
@@ -198,7 +202,7 @@
 
     .nav-link:hover, .nav-link.active {
       color: var(--text-primary);
-      background: rgba(220, 38, 38, 0.16);
+      background: rgba(220, 38, 38, 0.14);
     }
 
     .nav-link.active { border-bottom: 2px solid var(--brand-red); }
@@ -237,9 +241,9 @@
     }
 
     .nav-dropdown-header {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 500;
       text-transform: uppercase;
       color: var(--brand-red);
       padding: 6px 14px 2px;
@@ -256,9 +260,9 @@
       align-items: center;
       gap: 8px;
       padding: 7px 14px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--text-secondary);
       text-decoration: none;
     }
@@ -290,7 +294,7 @@
       max-width: 100%;
       overflow-x: hidden;
       margin: 0 auto;
-      padding-top: 60px;
+      padding-top: 58px;
       background: var(--bg-surface);
     }
 
@@ -318,9 +322,9 @@
       color: var(--text-primary);
       border: 1px solid var(--grid-line);
       padding: 4px 10px;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
-      font-size: 15px;
+      font-family: 'Lexend', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
       cursor: pointer;
       outline: none;
     }
@@ -333,23 +337,27 @@
       gap: 10px;
     }
 
+    /* SOLO NÚMEROS EN NEGRITA */
     .live-price {
-      font-family: 'Squada One', sans-serif;
-      font-size: 32px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      font-size: 26px;
       line-height: 1;
-      letter-spacing: 0.8px;
+      letter-spacing: -0.4px;
       color: var(--text-primary);
     }
 
     .price-change {
       font-family: 'Montserrat', sans-serif;
       font-size: 13px;
-      font-weight: 900;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       padding: 2px 7px;
     }
 
-    .positive { color: #10B981; background: rgba(16, 185, 129, 0.16); }
-    .negative { color: #ef4444; background: rgba(239, 68, 68, 0.18); }
+    .positive { color: #10B981; background: rgba(16, 185, 129, 0.14); }
+    .negative { color: #ef4444; background: rgba(239, 68, 68, 0.16); }
 
     .tf-buttons {
       display: flex;
@@ -361,10 +369,10 @@
       border: none;
       border-right: 1px solid var(--grid-line);
       color: var(--text-secondary);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 12px;
-      font-weight: 800;
-      padding: 5px 12px;
+      font-weight: 500;
+      padding: 4px 12px;
       cursor: pointer;
     }
 
@@ -386,9 +394,9 @@
       border: 1px solid var(--grid-line);
       color: var(--text-primary);
       padding: 4px 11px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 400;
       text-transform: uppercase;
       cursor: pointer;
       display: flex;
@@ -401,7 +409,7 @@
     .theme-switcher-btn.audio-active {
       border-color: var(--accent-green);
       color: var(--accent-green);
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.12);
     }
 
     .theme-switcher-btn.audio-muted {
@@ -412,16 +420,16 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 400;
       text-transform: uppercase;
       color: var(--accent-cyan);
     }
 
     .pulse-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--accent-cyan);
       box-shadow: 0 0 8px var(--accent-cyan);
@@ -434,12 +442,12 @@
     }
 
     /* =========================================================
-       GRILLA MAESTRA SIN FRAMES (CON MIN-WIDTH: 0 ANTI-DESBORDE)
+       GRILLA MAESTRA SIN FRAMES
        ========================================================= */
     .main-terminal-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 310px 300px minmax(0, 1fr);
+      grid-template-columns: 310px 295px minmax(0, 1fr);
       border-bottom: 1px solid var(--grid-line);
     }
 
@@ -454,13 +462,13 @@
 
     .grid-col:last-child { border-right: none; }
 
-    /* Barras de Título con fondo destacado */
+    /* Títulos limpios SIN NEGRITA */
     .sec-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 10px;
+      padding: 5px 10px;
       background: var(--bg-title-bar);
       border-bottom: 1px solid var(--grid-line);
       border-left: 3px solid var(--brand-red);
@@ -468,9 +476,9 @@
     }
 
     .sec-title {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 11.5px;
-      font-weight: 900;
+      font-weight: 400;
       text-transform: uppercase;
       letter-spacing: 0.6px;
       color: var(--text-primary);
@@ -481,39 +489,40 @@
       white-space: nowrap;
     }
 
-    .sec-title i { color: var(--brand-red); }
+    .sec-title i { color: var(--brand-red); font-size: 11px; }
 
     .sec-meta {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 10px;
-      font-weight: 800;
-      color: var(--text-secondary);
+      font-weight: 400;
+      color: var(--text-muted);
       text-transform: uppercase;
       white-space: nowrap;
     }
 
     /* COLUMNA 1: ANÁLISIS IA + NIVELES */
     .ai-badge {
-      background: rgba(0, 207, 180, 0.18);
+      background: rgba(0, 207, 180, 0.14);
       color: var(--accent-cyan);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10.5px;
-      font-weight: 900;
+      font-family: 'Lexend', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
       padding: 2px 7px;
       white-space: nowrap;
     }
 
     .ai-body {
       padding: 12px 12px;
-      font-size: 14.5px;
-      line-height: 1.52;
+      font-family: 'Lexend', sans-serif;
+      font-size: 14px;
+      line-height: 1.54;
       font-weight: 400;
       color: var(--text-primary);
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 13px;
+      gap: 12px;
       transition: background-color 0.3s ease;
     }
 
@@ -536,20 +545,22 @@
     .level-cell:first-child { border-right: 1px solid var(--grid-line); }
 
     .cell-lbl {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 9.5px;
-      font-weight: 800;
+      font-family: 'Lexend', sans-serif;
+      font-size: 10px;
+      font-weight: 400;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
       color: var(--text-muted);
     }
 
+    /* SOLO NÚMERO EN NEGRITA */
     .cell-num {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       font-size: 18px;
       letter-spacing: -0.3px;
-      line-height: 1.15;
+      line-height: 1.2;
       margin-top: 2px;
     }
 
@@ -559,16 +570,23 @@
       justify-content: space-between;
       padding: 6px 11px;
       background: var(--bg-body);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11.5px;
-      font-weight: 900;
+      font-family: 'Lexend', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
     }
 
-    /* COLUMNA 2: HEATMAP + LIVE FLOW DENSO */
+    .ai-countdown-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-cyan);
+    }
+
+    /* COLUMNA 2: HEATMAP + LIVE FLOW */
     .heatmap-box {
       position: relative;
       width: 100%;
-      height: 175px;
+      height: 185px;
       background: #040406;
       border-bottom: 1px solid var(--grid-line);
     }
@@ -586,9 +604,9 @@
       padding: 3px 10px;
       background: var(--bg-body);
       border-bottom: 1px solid var(--grid-line);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 9px;
-      font-weight: 800;
+      font-weight: 400;
       color: var(--text-muted);
     }
 
@@ -602,7 +620,7 @@
     .flow-table {
       display: flex;
       flex-direction: column;
-      height: 235px;
+      height: 255px;
       overflow-y: auto;
       background: var(--bg-body);
     }
@@ -616,25 +634,31 @@
       justify-content: space-between;
       padding: 4.5px 10px;
       border-bottom: 1px solid rgba(255,255,255,0.05);
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 400;
+    }
+
+    .flow-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .flow-buy {
-      background: rgba(16, 185, 129, 0.14);
+      background: rgba(16, 185, 129, 0.12);
       color: #34d399;
       border-left: 3px solid #10B981;
     }
 
     .flow-sell {
-      background: rgba(220, 38, 38, 0.16);
+      background: rgba(220, 38, 38, 0.14);
       color: #f87171;
       border-left: 3px solid #DC2626;
     }
 
     .flow-whale {
-      background: rgba(250, 204, 21, 0.22);
+      background: rgba(250, 204, 21, 0.18);
       color: #fef08a;
       border-left: 4px solid #facc15;
     }
@@ -644,8 +668,9 @@
     [data-theme="light"] .flow-whale { color: #854d0e; background: rgba(250, 204, 21, 0.35); }
 
     .flow-time {
+      font-family: 'Lexend', sans-serif;
       font-size: 10.5px;
-      font-weight: 700;
+      font-weight: 400;
       opacity: 0.85;
     }
 
@@ -658,15 +683,15 @@
     .pressure-txt {
       display: flex;
       justify-content: space-between;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 900;
+      font-family: 'Lexend', sans-serif;
+      font-size: 10.5px;
+      font-weight: 400;
       margin-bottom: 4px;
     }
 
     .pressure-track {
       width: 100%;
-      height: 7px;
+      height: 6px;
       background: var(--brand-red);
       overflow: hidden;
     }
@@ -678,7 +703,7 @@
       transition: width 0.35s ease;
     }
 
-    /* COLUMNA 3: FRANJA SUPERIOR + GRÁFICO PROTAGONISTA */
+    /* COLUMNA 3: TELEMETRÍA SUPERIOR + GRÁFICO PROTAGONISTA */
     .right-top-telemetry {
       width: 100%;
       display: grid;
@@ -704,24 +729,25 @@
 
     .rsi-cell {
       border-right: 1px solid var(--grid-line);
-      padding: 6px 4px;
+      padding: 5px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       text-align: center;
     }
 
     .rsi-cell:last-child { border-right: none; }
 
     .rsi-tf-lbl {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 10px;
-      font-weight: 900;
+      font-weight: 400;
       color: var(--text-muted);
     }
 
+    /* SOLO NÚMERO EN NEGRITA */
     .rsi-big {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
@@ -732,9 +758,9 @@
     }
 
     .rsi-pill {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 8.5px;
-      font-weight: 900;
+      font-weight: 400;
       padding: 1.5px 5px;
       text-transform: uppercase;
     }
@@ -752,9 +778,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 400;
     }
 
     .sess-cell:nth-child(2n) { border-right: none; }
@@ -763,14 +789,14 @@
     .sess-tag {
       padding: 1.5px 5px;
       font-size: 9px;
-      font-weight: 900;
+      font-weight: 400;
     }
 
-    .status-open { background: rgba(16, 185, 129, 0.2); color: #10B981; }
-    .status-closed { background: rgba(220, 38, 38, 0.2); color: #ef4444; }
+    .status-open { background: rgba(16, 185, 129, 0.16); color: #10B981; }
+    .status-closed { background: rgba(220, 38, 38, 0.16); color: #ef4444; }
 
     .fg-compact {
-      padding: 6px 10px;
+      padding: 5px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -778,11 +804,12 @@
       flex: 1;
     }
 
+    /* SOLO NÚMERO EN NEGRITA */
     .fg-big-num {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 900;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
-      font-size: 30px;
+      font-size: 28px;
       letter-spacing: -0.5px;
       line-height: 1;
       color: var(--accent-gold);
@@ -792,7 +819,7 @@
       position: relative;
       width: 100%;
       max-width: 100%;
-      height: 365px;
+      height: 395px;
       overflow: hidden;
       background: #060608;
     }
@@ -812,17 +839,17 @@
     }
 
     .ema-tag {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 10.5px;
-      font-weight: 900;
+      font-weight: 400;
       padding: 2px 7px;
-      background: rgba(16, 185, 129, 0.18);
+      background: rgba(16, 185, 129, 0.15);
       color: #10B981;
       white-space: nowrap;
     }
 
     .ema-tag.bearish {
-      background: rgba(220, 38, 38, 0.2);
+      background: rgba(220, 38, 38, 0.18);
       color: #ef4444;
     }
 
@@ -835,7 +862,7 @@
     }
 
     .stat-strip-cell {
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-right: 1px solid var(--grid-line);
       display: flex;
       align-items: baseline;
@@ -846,18 +873,19 @@
 
     .stat-strip-cell:last-child { border-right: none; }
 
+    /* SOLO NÚMERO EN NEGRITA */
     .stat-strip-val {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      font-size: 16.5px;
+      font-size: 16px;
       letter-spacing: -0.3px;
       color: var(--text-primary);
       white-space: nowrap;
     }
 
     /* =========================================================
-       BANDAS INFERIORES UNIFICADAS: DERIVADOS + MACRO EE.UU.
+       BANDAS INFERIORES LIMPIAS SIN BARRAS DE TÍTULO
        ========================================================= */
     .bottom-band {
       width: 100%;
@@ -876,7 +904,7 @@
     }
 
     .strip-cell {
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-right: 1px solid var(--grid-line);
       display: flex;
       flex-direction: column;
@@ -894,26 +922,27 @@
     }
 
     .strip-lbl {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 800;
+      font-family: 'Lexend', sans-serif;
+      font-size: 10.5px;
+      font-weight: 400;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
       color: var(--text-muted);
     }
 
     .strip-pill {
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 9px;
-      font-weight: 900;
+      font-weight: 400;
       padding: 1.5px 6px;
       text-transform: uppercase;
       white-space: nowrap;
     }
 
-    .pill-bull { background: rgba(16, 185, 129, 0.18); color: #10B981; }
-    .pill-bear { background: rgba(220, 38, 38, 0.2); color: #ef4444; }
-    .pill-cyan { background: rgba(0, 207, 180, 0.16); color: var(--accent-cyan); }
-    .pill-muted { background: rgba(148, 163, 184, 0.22); color: var(--text-secondary); }
+    .pill-bull { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+    .pill-bear { background: rgba(220, 38, 38, 0.16); color: #ef4444; }
+    .pill-cyan { background: rgba(0, 207, 180, 0.14); color: var(--accent-cyan); }
+    .pill-muted { background: rgba(148, 163, 184, 0.18); color: var(--text-secondary); }
 
     .strip-main {
       display: flex;
@@ -922,9 +951,10 @@
       gap: 8px;
     }
 
+    /* SOLO NÚMERO EN NEGRITA */
     .strip-num {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       font-size: 19px;
       letter-spacing: -0.4px;
@@ -934,8 +964,9 @@
 
     .strip-sub {
       font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
       color: var(--text-secondary);
     }
 
@@ -958,7 +989,9 @@
       padding: 6px 14px;
       background: var(--bg-body);
       border-bottom: 1px solid var(--grid-line);
+      font-family: 'Lexend', sans-serif;
       font-size: 11.5px;
+      font-weight: 400;
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -967,10 +1000,10 @@
 
     .mazz-footer {
       text-align: center;
-      padding: 14px 16px;
-      font-family: 'Montserrat', sans-serif;
+      padding: 12px 16px;
+      font-family: 'Lexend', sans-serif;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
       color: var(--text-muted);
     }
 
@@ -980,7 +1013,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 32px;
+      height: 30px;
       background: #050505;
       border-top: 1px solid var(--brand-red);
       z-index: 9400;
@@ -992,9 +1025,9 @@
     .news-badge {
       background: var(--brand-red);
       color: #ffffff;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 11px;
-      font-weight: 900;
+      font-family: 'Lexend', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
       text-transform: uppercase;
       padding: 0 14px;
       height: 100%;
@@ -1015,9 +1048,9 @@
       display: inline-block;
       padding-left: 100%;
       animation: marqueeScroll 45s linear infinite;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
       color: #f8fafc;
     }
 
@@ -1034,7 +1067,6 @@
     .news-sep {
       color: var(--brand-red);
       margin-right: 8px;
-      font-weight: 900;
     }
 
     @keyframes marqueeScroll {
@@ -1045,7 +1077,7 @@
     /* Widgets Flotantes */
     .fixed-floating-stack {
       position: fixed;
-      bottom: 44px;
+      bottom: 42px;
       right: 18px;
       z-index: 9999;
       display: flex;
@@ -1062,13 +1094,13 @@
     }
 
     .fixed-share-btn {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: var(--bg-surface);
-      border: 2px solid var(--accent-cyan);
+      border: 1.5px solid var(--accent-cyan);
       color: var(--accent-cyan);
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1078,13 +1110,13 @@
 
     .fixed-donation-btn {
       background: var(--bg-surface);
-      border: 2px solid var(--brand-red);
+      border: 1.5px solid var(--brand-red);
       color: var(--text-primary);
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 400;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1123,9 +1155,9 @@
       border: none;
       color: var(--text-secondary);
       text-decoration: none;
-      font-family: 'Montserrat', sans-serif;
+      font-family: 'Lexend', sans-serif;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 400;
       padding: 7px 10px;
       display: flex;
       align-items: center;
@@ -1177,7 +1209,7 @@
       .nav-toggle { display: block; }
       .nav-links {
         position: fixed;
-        top: 60px;
+        top: 58px;
         left: 0;
         right: 0;
         background: var(--bg-surface);
@@ -1278,7 +1310,7 @@
 
         <div class="ai-countdown-strip">
           <span style="color: var(--text-muted);"><i class="fa-regular fa-clock"></i> PRÓXIMO ANÁLISIS</span>
-          <span style="color: var(--accent-cyan);" id="aiCountdown">10:00</span>
+          <span class="ai-countdown-num" id="aiCountdown">10:00</span>
         </div>
       </div>
 
@@ -1353,7 +1385,7 @@
             </div>
             <div class="fg-compact">
               <div>
-                <div style="font-family:'Montserrat',sans-serif; font-weight:900; font-size:13px;" id="fgLabel">Cargando...</div>
+                <div style="font-family:'Lexend',sans-serif; font-weight:500; font-size:13px;" id="fgLabel">Cargando...</div>
                 <div style="font-size:10px; color:var(--text-muted); line-height:1.25; margin-top:2px;" id="fgNextUpdate">Ciclo 24hs</div>
               </div>
               <div class="fg-big-num" id="fgScore">--</div>
@@ -1363,7 +1395,7 @@
 
         <!-- Barra del Gráfico -->
         <div class="sec-bar">
-          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio &amp; Mapa de Liquidaciones</h2>
+          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio • Liquidaciones • Proyección 2:1</h2>
           <div style="display:flex; align-items:center; gap:8px;">
             <span class="ema-tag" id="emaStatusBadge">EMA 50: --</span>
             <span class="sec-meta" id="chartSubtitle">BTCUSDT • 5M</span>
@@ -1394,13 +1426,8 @@
       </div>
     </section>
 
-    <!-- BANDA 2: DERIVADOS & FUTUROS PERPETUOS -->
+    <!-- BANDA 2: DERIVADOS (SIN BARRA DE TÍTULO PARA GANAR ESPACIO) -->
     <section class="bottom-band">
-      <div class="sec-bar">
-        <h2 class="sec-title"><i class="fa-solid fa-layer-group"></i> Derivados &amp; Futuros Perpetuos (<span id="derivSymbolLabel">BTCUSDT</span>)</h2>
-        <span class="sec-meta">BINANCE FUTURES • AUTO 30S</span>
-      </div>
-
       <div class="deriv-strip-grid">
         <div class="strip-cell">
           <div class="strip-top">
@@ -1415,8 +1442,8 @@
 
         <div class="strip-cell">
           <div class="strip-top">
-            <span class="strip-lbl">Open Interest (Interés Abierto)</span>
-            <span class="strip-pill pill-cyan">PERPETUO</span>
+            <span class="strip-lbl">Open Interest (Perpetuo)</span>
+            <span class="strip-pill pill-cyan">FUTUROS</span>
           </div>
           <div class="strip-main">
             <span class="strip-num" id="openInterestUsd">US$ --</span>
@@ -1450,13 +1477,8 @@
       </div>
     </section>
 
-    <!-- BANDA 3: CORRELACIÓN MACRO & ÍNDICES EE. UU. -->
+    <!-- BANDA 3: CORRELACIÓN MACRO (SIN BARRA DE TÍTULO PARA GANAR ESPACIO) -->
     <section class="bottom-band">
-      <div class="sec-bar">
-        <h2 class="sec-title"><i class="fa-solid fa-landmark"></i> Correlación Macro &amp; Índices EE. UU. (DXY • Wall Street)</h2>
-        <span class="sec-meta" id="macroStatusMeta">IMPACTO DIRECTO EN LIQUIDEZ CRIPTO • AUTO 60S</span>
-      </div>
-
       <div class="macro-strip-grid">
         <div class="strip-cell">
           <div class="strip-top">
@@ -1517,8 +1539,8 @@
 
     <!-- Aviso Educativo -->
     <div class="disclaimer-strip">
-      <i class="fa-solid fa-circle-info" style="color: var(--brand-red); font-size: 14px;"></i>
-      <span><strong>Solo con fines educativos:</strong> Esta terminal muestra datos públicos en tiempo real y análisis automatizados con propósito informativo. No constituye recomendación ni asesoramiento financiero.</span>
+      <i class="fa-solid fa-circle-info" style="color: var(--brand-red); font-size: 13px;"></i>
+      <span>Solo con fines educativos: Esta terminal muestra datos públicos en tiempo real, proyecciones técnicas ilustrativas y análisis automatizados con propósito informativo. No constituye recomendación ni asesoramiento financiero.</span>
     </div>
 
     <footer class="mazz-footer">
@@ -1605,11 +1627,11 @@
     // CALENDARIO REAL DE MERCADOS TRADICIONALES (FOREX / WALL ST)
     // =========================================================
     function isTraditionalMarketOpen(now = new Date()) {
-      const day = now.getUTCDay(); // 0 = Domingo, 5 = Viernes, 6 = Sábado
+      const day = now.getUTCDay();
       const hour = now.getUTCHours();
-      if (day === 6) return false; // Sábado cerrado todo el día
-      if (day === 0 && hour < 22) return false; // Domingo cerrado hasta apertura Sídney (22:00 UTC)
-      if (day === 5 && hour >= 22) return false; // Viernes cerrado desde cierre NY (22:00 UTC)
+      if (day === 6) return false;
+      if (day === 0 && hour < 22) return false;
+      if (day === 5 && hour >= 22) return false;
       return true;
     }
 
@@ -1784,7 +1806,7 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO + HEATMAP + MAPA LIQUIDACIONES + IA
+    // MOTOR DE MERCADO + HEATMAP + LIQUIDACIONES + PROYECCIÓN 2:1
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -1795,19 +1817,23 @@
     let buyVolume = 0;
     let sellVolume = 0;
     let flowCounter = 0;
+
     let supplyLine = null;
     let demandLine = null;
+    let rrTargetLine = null;
+    let rrStopLine = null;
+    let currentSetup2to1 = null;
+
     let allCandles = [];
     let nextFundingTimeMs = 0;
     let initialAiTimeout = null;
     let tfDebounceTimeout = null;
 
-    // Seguimiento de rupturas de zonas Supply / Demand
     let lastTrackedSupply = null;
     let lastTrackedDemand = null;
     let latestOpenInterestUsdNum = 0;
 
-    // Heatmap Canvas
+    // Heatmap Canvas con escalado HiDPI para nitidez Full HD
     const heatmapCanvas = document.getElementById('heatmapCanvas');
     const hCtx = heatmapCanvas.getContext('2d');
     let heatmapHistory = [];
@@ -1815,8 +1841,10 @@
 
     function resizeHeatmapCanvas() {
       const rect = heatmapCanvas.parentElement.getBoundingClientRect();
-      heatmapCanvas.width = Math.floor(rect.width);
-      heatmapCanvas.height = Math.floor(rect.height);
+      const dpr = window.devicePixelRatio || 1;
+      heatmapCanvas.width = Math.floor(rect.width * dpr);
+      heatmapCanvas.height = Math.floor(rect.height * dpr);
+      hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     resizeHeatmapCanvas();
 
@@ -1829,14 +1857,15 @@
     }
 
     function renderHeatmap() {
-      const w = heatmapCanvas.width;
-      const h = heatmapCanvas.height;
+      const rect = heatmapCanvas.parentElement.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
       hCtx.fillStyle = '#040406';
       hCtx.fillRect(0, 0, w, h);
 
       if (heatmapHistory.length === 0) return;
 
-      const scaleWidth = 62;
+      const scaleWidth = 64;
       const plotW = w - scaleWidth;
       const colWidth = plotW / MAX_HEATMAP_COLS;
       const rows = 40;
@@ -1870,7 +1899,7 @@
 
       hCtx.fillStyle = '#09090d';
       hCtx.fillRect(plotW, 0, scaleWidth, h);
-      hCtx.strokeStyle = '#2e2e36';
+      hCtx.strokeStyle = '#27272f';
       hCtx.lineWidth = 1;
       hCtx.beginPath();
       hCtx.moveTo(plotW, 0);
@@ -1880,7 +1909,7 @@
       const latest = heatmapHistory[heatmapHistory.length - 1];
       if (latest) {
         const decimals = latest.midPrice < 10 ? 4 : 2;
-        hCtx.font = 'bold 10px Montserrat, sans-serif';
+        hCtx.font = '700 10px Montserrat, sans-serif';
         hCtx.textAlign = 'left';
 
         hCtx.fillStyle = '#ef4444';
@@ -1899,6 +1928,7 @@
         hCtx.fillText(latest.bottomBidPrice.toFixed(decimals), plotW + 5, h - 6);
 
         hCtx.textAlign = 'right';
+        hCtx.font = '400 10px Lexend, sans-serif';
         hCtx.fillStyle = '#fef08a';
         hCtx.fillText(`MURO ASK: US$ ${(latest.maxAskUsd / 1000).toFixed(0)}K @ ${latest.maxAskPrice}`, plotW - 6, 14);
         hCtx.fillStyle = '#10B981';
@@ -1913,17 +1943,18 @@
       height: Math.max(250, chartContainer.clientHeight),
       layout: {
         background: { type: 'solid', color: '#060608' },
-        textColor: '#e2e8f0',
-        fontFamily: 'Montserrat, sans-serif'
+        textColor: '#cbd5e1',
+        fontFamily: 'Montserrat, sans-serif',
+        fontSize: 11
       },
       grid: {
-        vertLines: { color: '#141418' },
-        horzLines: { color: '#141418' }
+        vertLines: { color: '#131317' },
+        horzLines: { color: '#131317' }
       },
       crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-      rightPriceScale: { borderColor: '#2e2e36' },
+      rightPriceScale: { borderColor: '#27272f' },
       timeScale: {
-        borderColor: '#2e2e36',
+        borderColor: '#27272f',
         timeVisible: true,
         secondsVisible: false,
         rightOffset: 26
@@ -1946,7 +1977,7 @@
     });
 
     // =========================================================
-    // MAPA DE LIQUIDACIONES DINÁMICO (BARRAS LIMPIAS SIN CURVAS)
+    // MAPA DE LIQUIDACIONES DINÁMICO (BARRAS LIMPIAS HiDPI)
     // =========================================================
     const liqCanvas = document.getElementById('liqProfileCanvas');
     const liqCtx = liqCanvas.getContext('2d');
@@ -1972,9 +2003,9 @@
         : 1.0;
 
       const leverages = [
-        { mult: 0.0095, weight: 1.0 },  // ~100x
-        { mult: 0.0195, weight: 0.85 }, // ~50x
-        { mult: 0.0390, weight: 0.65 }  // ~25x
+        { mult: 0.0095, weight: 1.0 },
+        { mult: 0.0195, weight: 0.85 },
+        { mult: 0.0390, weight: 0.65 }
       ];
 
       recent.forEach((c, idx) => {
@@ -2004,30 +2035,31 @@
     function renderLiqProfile() {
       if (!liqCanvas || !chartContainer) return;
       const rect = chartContainer.getBoundingClientRect();
-      const targetW = Math.floor(rect.width);
-      const targetH = Math.floor(rect.height);
+      const dpr = window.devicePixelRatio || 1;
+      const targetW = Math.floor(rect.width * dpr);
+      const targetH = Math.floor(rect.height * dpr);
 
       if (liqCanvas.width !== targetW || liqCanvas.height !== targetH) {
         liqCanvas.width = targetW;
         liqCanvas.height = targetH;
       }
 
-      const w = liqCanvas.width;
-      const h = liqCanvas.height;
+      liqCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const w = rect.width;
+      const h = rect.height;
       liqCtx.clearRect(0, 0, w, h);
 
       if (!liqClusters.length || !allCandles.length) return;
 
       const priceScaleW = chart.priceScale('right').width() || 72;
       const rightEdge = w - priceScaleW;
-      const maxBarW = Math.min(135, rightEdge * 0.19);
+      const maxBarW = Math.min(130, rightEdge * 0.18);
       const currentPrice = allCandles[allCandles.length - 1].close;
 
       const y0 = candleSeries.priceToCoordinate(liqClusters[0].price);
       const y1 = candleSeries.priceToCoordinate(liqClusters[1].price);
       const barH = (y0 !== null && y1 !== null) ? Math.max(4, Math.abs(y0 - y1) * 0.84) : 7;
 
-      // Solo barras horizontales limpias pegadas al eje derecho
       liqClusters.forEach(lvl => {
         const y = candleSeries.priceToCoordinate(lvl.price);
         if (y === null || y < 4 || y > h - 26) return;
@@ -2095,6 +2127,20 @@
       return points;
     }
 
+    function calculateATR(candles, period = 14) {
+      if (!candles || candles.length < period + 1) return 0;
+      let trSum = 0;
+      const start = candles.length - period;
+      for (let i = start; i < candles.length; i++) {
+        const high = candles[i].high;
+        const low = candles[i].low;
+        const prevClose = candles[i - 1].close;
+        const tr = Math.max(high - low, Math.abs(high - prevClose), Math.abs(low - prevClose));
+        trSum += tr;
+      }
+      return trSum / period;
+    }
+
     function updateEma50Badge(lastClose, lastEma) {
       const badge = document.getElementById('emaStatusBadge');
       if (!badge || lastEma == null) return;
@@ -2102,6 +2148,70 @@
       const decimals = lastEma < 10 ? 4 : 2;
       badge.textContent = `EMA 50: ${lastEma.toFixed(decimals)} (${isBullish ? 'ALCISTA' : 'BAJISTA'})`;
       badge.className = isBullish ? 'ema-tag' : 'ema-tag bearish';
+    }
+
+    // =========================================================
+    // OPCIÓN 2: PROYECCIÓN TÉCNICA 2:1 DIRECTA EN EL GRÁFICO
+    // =========================================================
+    function computeAndDrawRiskReward2to1(support, resistance) {
+      if (!allCandles || allCandles.length < 20) return;
+
+      const currentPrice = allCandles[allCandles.length - 1].close;
+      const emaPoints = buildEMA50Points(allCandles, 50);
+      const lastEma = emaPoints.length ? emaPoints[emaPoints.length - 1].value : currentPrice;
+      const atr = calculateATR(allCandles, 14) || (currentPrice * 0.0025);
+
+      const sup = parseFloat(support);
+      const res = parseFloat(resistance);
+      const isLongBias = currentPrice >= lastEma;
+
+      let stopPrice, targetPrice, side;
+
+      if (isLongBias) {
+        side = 'LONG';
+        const rawStop = sup - atr * 0.35;
+        const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
+        const risk = Math.max(currentPrice - rawStop, minRisk);
+        stopPrice = currentPrice - risk;
+        targetPrice = currentPrice + risk * 2;
+      } else {
+        side = 'SHORT';
+        const rawStop = res + atr * 0.35;
+        const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
+        const risk = Math.max(rawStop - currentPrice, minRisk);
+        stopPrice = currentPrice + risk;
+        targetPrice = currentPrice - risk * 2;
+      }
+
+      const decimals = currentPrice < 10 ? 4 : 2;
+      currentSetup2to1 = {
+        side,
+        entry: Number(currentPrice.toFixed(decimals)),
+        invalidation1R: Number(stopPrice.toFixed(decimals)),
+        target2R: Number(targetPrice.toFixed(decimals)),
+        ratio: '2:1'
+      };
+
+      if (rrTargetLine) candleSeries.removePriceLine(rrTargetLine);
+      if (rrStopLine) candleSeries.removePriceLine(rrStopLine);
+
+      rrTargetLine = candleSeries.createPriceLine({
+        price: currentSetup2to1.target2R,
+        color: '#00cfb4',
+        lineWidth: 1,
+        lineStyle: LightweightCharts.LineStyle.Dotted,
+        axisLabelVisible: true,
+        title: `OBJ 2R (${side})`
+      });
+
+      rrStopLine = candleSeries.createPriceLine({
+        price: currentSetup2to1.invalidation1R,
+        color: '#f59e0b',
+        lineWidth: 1,
+        lineStyle: LightweightCharts.LineStyle.Dotted,
+        axisLabelVisible: true,
+        title: 'INV 1R'
+      });
     }
 
     function drawZonesOnChart(support, resistance) {
@@ -2114,7 +2224,7 @@
         lineWidth: 2,
         lineStyle: LightweightCharts.LineStyle.Dashed,
         axisLabelVisible: true,
-        title: 'SUPPLY ZONE'
+        title: 'SUPPLY'
       });
 
       demandLine = candleSeries.createPriceLine({
@@ -2123,9 +2233,10 @@
         lineWidth: 2,
         lineStyle: LightweightCharts.LineStyle.Dashed,
         axisLabelVisible: true,
-        title: 'DEMAND ZONE'
+        title: 'DEMAND'
       });
 
+      computeAndDrawRiskReward2to1(support, resistance);
       renderLiqProfile();
     }
 
@@ -2184,7 +2295,6 @@
     // CARGA DE MÉTRICAS DE DERIVADOS (BINANCE FUTURES)
     // =========================================================
     async function loadDerivativesData(symbol) {
-      document.getElementById('derivSymbolLabel').textContent = symbol;
       const baseAsset = symbol.replace('USDT', '');
 
       try {
@@ -2279,12 +2389,6 @@
     function renderMacroIndices(macroList) {
       if (!Array.isArray(macroList)) return;
       const marketOpen = isTraditionalMarketOpen();
-      const macroMetaEl = document.getElementById('macroStatusMeta');
-      if (macroMetaEl) {
-        macroMetaEl.textContent = marketOpen
-          ? 'IMPACTO DIRECTO EN LIQUIDEZ CRIPTO • AUTO 60S'
-          : 'MERCADOS EE.UU. CERRADOS (FIN DE SEMANA • REF. CIERRE VIERNES)';
-      }
 
       macroList.forEach(item => {
         const priceEl = document.getElementById(`macro-${item.key}-price`);
@@ -2379,12 +2483,10 @@
         ema50: document.getElementById('emaStatusBadge')?.textContent || '--',
         supplyZone: document.getElementById('aiSupplyZone')?.textContent || '--',
         demandZone: document.getElementById('aiDemandZone')?.textContent || '--',
+        riskReward2to1: currentSetup2to1,
         zoneStatus,
         breakoutInstruction,
         traditionalMarketsOpen: marketOpen,
-        marketSessionNote: marketOpen
-          ? 'Sesiones tradicionales operando según horario UTC.'
-          : 'FIN DE SEMANA: DXY, SPY, QQQ, NDX y RUT están CERRADOS. No los analices como sesiones activas en vivo; mencionalos solo como referencia estática del cierre del viernes.',
         heatmap: latestHeat ? {
           maxAskWallUsd: Math.round(latestHeat.maxAskUsd),
           maxAskPrice: latestHeat.maxAskPrice,
@@ -2670,7 +2772,7 @@
             const isWhale = lastFlowGroup.totalUsd >= 100000;
             lastFlowGroup.el.className = `flow-row ${isSell ? 'flow-sell' : 'flow-buy'} ${isWhale ? 'flow-whale' : ''}`;
             lastFlowGroup.el.innerHTML = `
-              <span>${isSell ? '▼' : '▲'} ${totalFormatted} <small style="opacity:0.75;">(x${lastFlowGroup.trades})</small></span>
+              <span>${isSell ? '▼' : '▲'} <span class="flow-num">${totalFormatted}</span> <small style="opacity:0.75;">(x${lastFlowGroup.trades})</small></span>
               <span class="flow-time">@ ${priceFormatted} • ${timeStr}</span>
             `;
             if (isWhale) triggerWhaleFlowSound(isSell);
@@ -2693,7 +2795,7 @@
             : `US$ ${(usdVal / 1e3).toFixed(1)}K`;
 
           item.innerHTML = `
-            <span>${isSell ? '▼' : '▲'} ${valFormatted}</span>
+            <span>${isSell ? '▼' : '▲'} <span class="flow-num">${valFormatted}</span></span>
             <span class="flow-time">@ ${priceFormatted} • ${timeStr}</span>
           `;
 
@@ -2740,13 +2842,13 @@
       if (rsi >= 46 && rsi <= 54) {
         return {
           label: 'NEUTRAL',
-          bg: 'rgba(148, 163, 184, 0.22)',
+          bg: 'rgba(148, 163, 184, 0.2)',
           color: 'var(--text-secondary)'
         };
       }
       if (rsi < 46) {
         const ratio = Math.max(0, Math.min(1, (45 - rsi) / 25));
-        const alpha = (0.18 + ratio * 0.24).toFixed(2);
+        const alpha = (0.16 + ratio * 0.22).toFixed(2);
         return {
           label: rsi <= 30 ? 'SOBREVENTA' : 'DÉBIL',
           bg: `rgba(16, 185, 129, ${alpha})`,
@@ -2756,20 +2858,20 @@
       if (rsi < 62) {
         return {
           label: 'ALCISTA',
-          bg: 'rgba(234, 179, 8, 0.24)',
+          bg: 'rgba(234, 179, 8, 0.2)',
           color: '#eab308'
         };
       }
       if (rsi < 70) {
         return {
           label: 'TENSIÓN',
-          bg: 'rgba(249, 115, 22, 0.26)',
+          bg: 'rgba(249, 115, 22, 0.22)',
           color: '#f97316'
         };
       }
       return {
         label: 'SOBRECOMPRA',
-        bg: 'rgba(220, 38, 38, 0.28)',
+        bg: 'rgba(220, 38, 38, 0.24)',
         color: '#ef4444'
       };
     }
