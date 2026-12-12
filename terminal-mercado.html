@@ -2152,9 +2152,12 @@
       badge.className = isBullish ? 'ema-tag' : 'ema-tag bearish';
     }
 
-   // =========================================================
-    // PROYECCIÓN TÉCNICA 2:1 CON FILTRO DE COMPRESIÓN Y OBSTÁCULO
     // =========================================================
+    // PROYECCIÓN TÉCNICA 2:1 FIJA HASTA CUMPLIMIENTO O INVALIDACIÓN
+    // =========================================================
+    let lockedRRSetup = null;
+    let lockedRRContext = '';
+
     function computeAndDrawRiskReward2to1(support, resistance) {
       if (!allCandles || allCandles.length < 20) return;
 
@@ -2165,57 +2168,91 @@
 
       const sup = parseFloat(support);
       const res = parseFloat(resistance);
-      const rangeWidth = Math.max(0, res - sup);
-      const isCompressed = rangeWidth < atr * 1.5;
       const isLongBias = currentPrice >= lastEma;
+      const currentSide = isLongBias ? 'LONG' : 'SHORT';
 
-      let stopPrice, targetPrice, side, obstacleNote;
+      const contextKey = `${currentSymbol}_${currentTimeframe}`;
 
-      if (isLongBias) {
-        side = 'LONG';
-        const rawStop = sup - atr * 0.35;
-        const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
-        const risk = Math.max(currentPrice - rawStop, minRisk);
-        stopPrice = currentPrice - risk;
-        targetPrice = currentPrice + risk * 2;
-        obstacleNote = targetPrice > res ? ' • ROMPE SUPPLY' : '';
-      } else {
-        side = 'SHORT';
-        const rawStop = res + atr * 0.35;
-        const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
-        const risk = Math.max(rawStop - currentPrice, minRisk);
-        stopPrice = currentPrice + risk;
-        targetPrice = currentPrice - risk * 2;
-        obstacleNote = targetPrice < sup ? ' • ROMPE DEMAND' : '';
+      if (lockedRRContext !== contextKey) {
+        lockedRRSetup = null;
+        lockedRRContext = contextKey;
       }
 
-      const decimals = currentPrice < 10 ? 4 : 2;
-      const statusTag = isCompressed ? 'COMPRESIÓN' : `${side}${obstacleNote}`;
+      let shouldRecalculate = !lockedRRSetup;
 
-      currentSetup2to1 = {
-        side,
-        entry: Number(currentPrice.toFixed(decimals)),
-        invalidation1R: Number(stopPrice.toFixed(decimals)),
-        target2R: Number(targetPrice.toFixed(decimals)),
-        ratio: '2:1',
-        compressed: isCompressed,
-        clearsOpposingZone: obstacleNote === ''
-      };
+      if (lockedRRSetup) {
+        const hitTarget = lockedRRSetup.side === 'LONG'
+          ? currentPrice >= lockedRRSetup.target2R
+          : currentPrice <= lockedRRSetup.target2R;
+
+        const hitStop = lockedRRSetup.side === 'LONG'
+          ? currentPrice <= lockedRRSetup.invalidation1R
+          : currentPrice >= lockedRRSetup.invalidation1R;
+
+        const flippedTrend = lockedRRSetup.side !== currentSide;
+
+        if (hitTarget || hitStop || flippedTrend) {
+          shouldRecalculate = true;
+        }
+      }
+
+      if (shouldRecalculate) {
+        const rangeWidth = Math.max(0, res - sup);
+        const isCompressed = rangeWidth < atr * 1.5;
+
+        let stopPrice, targetPrice, obstacleNote;
+
+        if (isLongBias) {
+          const structuralFloor = Math.max(sup, lastEma);
+          const rawStop = structuralFloor - atr * 0.35;
+          const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
+          const risk = Math.max(currentPrice - rawStop, minRisk);
+
+          stopPrice = currentPrice - risk;
+          targetPrice = currentPrice + risk * 2;
+          obstacleNote = targetPrice > res ? ' • ROMPE SUPPLY' : '';
+        } else {
+          const structuralCeil = Math.min(res, lastEma);
+          const rawStop = structuralCeil + atr * 0.35;
+          const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
+          const risk = Math.max(rawStop - currentPrice, minRisk);
+
+          stopPrice = currentPrice + risk;
+          targetPrice = currentPrice - risk * 2;
+          obstacleNote = targetPrice < sup ? ' • ROMPE DEMAND' : '';
+        }
+
+        const decimals = currentPrice < 10 ? 4 : 2;
+        const statusTag = isCompressed ? 'COMPRESIÓN' : `${currentSide}${obstacleNote}`;
+
+        lockedRRSetup = {
+          side: currentSide,
+          entry: Number(currentPrice.toFixed(decimals)),
+          invalidation1R: Number(stopPrice.toFixed(decimals)),
+          target2R: Number(targetPrice.toFixed(decimals)),
+          ratio: '2:1',
+          compressed: isCompressed,
+          clearsOpposingZone: obstacleNote === '',
+          statusTag
+        };
+      }
+
+      currentSetup2to1 = lockedRRSetup;
 
       if (rrTargetLine) candleSeries.removePriceLine(rrTargetLine);
       if (rrStopLine) candleSeries.removePriceLine(rrStopLine);
 
       rrTargetLine = candleSeries.createPriceLine({
-        price: currentSetup2to1.target2R,
-        color: isCompressed ? '#94a3b8' : '#00cfb4',
+        price: lockedRRSetup.target2R,
+        color: lockedRRSetup.compressed ? '#94a3b8' : '#00cfb4',
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dotted,
         axisLabelVisible: true,
-        title: `OBJ 2R (${statusTag} | ENT ${currentSetup2to1.entry})`
+        title: `OBJ 2R (${lockedRRSetup.statusTag} | ENT ${lockedRRSetup.entry})`
       });
 
       rrStopLine = candleSeries.createPriceLine({
-        price: currentSetup2to1.invalidation1R,
+        price: lockedRRSetup.invalidation1R,
         color: '#f59e0b',
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dotted,
@@ -2278,9 +2315,9 @@
           updateEma50Badge(lastCandle.close, lastPoint.value);
         }
 
-        if (allCandles.length > 50) {
+        if (allCandles.length > 160) {
           chart.timeScale().setVisibleLogicalRange({
-            from: 75,
+            from: allCandles.length - 160,
             to: allCandles.length + 25
           });
         } else {
