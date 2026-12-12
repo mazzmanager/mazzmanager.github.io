@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas y EMA 50, análisis cuantitativo IA cada 10 min por temporalidad, Heatmap de liquidez, Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y alertas sonoras." />
+  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas y EMA 50, Mapa de Liquidaciones dinámico, análisis cuantitativo IA cada 10 min por temporalidad, Heatmap de liquidez, Live Flow (> US$ 25K), Derivados, Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL 2000) y alertas sonoras." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <meta property="og:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados, DXY e Índices EE.UU. (SPY, QQQ, NASDAQ 100, RUSSELL 2000)." />
+  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, Análisis IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Análisis IA cada 10 min, Heatmap, Live Flow, Derivados y Correlación Macro (DXY, SPY, QQQ, NASDAQ 100, RUSSELL)." />
+  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, Análisis IA cada 10 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
 
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
 
@@ -802,6 +802,15 @@
       height: 100%;
     }
 
+    #liqProfileCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
     .ema-tag {
       font-family: 'Montserrat', sans-serif;
       font-size: 10.5px;
@@ -904,6 +913,7 @@
     .pill-bull { background: rgba(16, 185, 129, 0.18); color: #10B981; }
     .pill-bear { background: rgba(220, 38, 38, 0.2); color: #ef4444; }
     .pill-cyan { background: rgba(0, 207, 180, 0.16); color: var(--accent-cyan); }
+    .pill-muted { background: rgba(148, 163, 184, 0.22); color: var(--text-secondary); }
 
     .strip-main {
       display: flex;
@@ -1247,7 +1257,7 @@
       <!-- COLUMNA 1: ANÁLISIS IA -->
       <div class="grid-col">
         <div class="sec-bar">
-          <h2 class="sec-title"><i class="fa-solid fa-robot"></i> Análisis en TF ► </h2>
+          <h2 class="sec-title"><i class="fa-solid fa-robot"></i> Análisis en TF &#9658;</h2>
           <span class="ai-badge" id="aiIntervalBadge">5M • CADA 10 MIN</span>
         </div>
 
@@ -1330,7 +1340,7 @@
           <div class="tele-block">
             <div class="sec-bar">
               <h2 class="sec-title"><i class="fa-solid fa-globe"></i> Sesiones (UTC)</h2>
-              <span class="sec-meta">MERCADOS</span>
+              <span class="sec-meta" id="sessionsMarketStatus">MERCADOS</span>
             </div>
             <div class="sessions-compact" id="sessionsList"></div>
           </div>
@@ -1353,16 +1363,17 @@
 
         <!-- Barra del Gráfico -->
         <div class="sec-bar">
-          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio en Tiempo Real</h2>
+          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio &amp; Mapa de Liquidaciones</h2>
           <div style="display:flex; align-items:center; gap:8px;">
             <span class="ema-tag" id="emaStatusBadge">EMA 50: --</span>
             <span class="sec-meta" id="chartSubtitle">BTCUSDT • 5M</span>
           </div>
         </div>
 
-        <!-- Gráfico Principal -->
+        <!-- Gráfico Principal + Canvas Superpuesto de Liquidaciones -->
         <div class="chart-main-wrap">
           <div id="tvChart"></div>
+          <canvas id="liqProfileCanvas"></canvas>
         </div>
 
         <!-- Estadísticas 24H al pie del gráfico -->
@@ -1443,7 +1454,7 @@
     <section class="bottom-band">
       <div class="sec-bar">
         <h2 class="sec-title"><i class="fa-solid fa-landmark"></i> Correlación Macro &amp; Índices EE. UU. (DXY • Wall Street)</h2>
-        <span class="sec-meta">IMPACTO DIRECTO EN LIQUIDEZ CRIPTO • AUTO 60S</span>
+        <span class="sec-meta" id="macroStatusMeta">IMPACTO DIRECTO EN LIQUIDEZ CRIPTO • AUTO 60S</span>
       </div>
 
       <div class="macro-strip-grid">
@@ -1589,6 +1600,18 @@
         e.preventDefault();
       }
     });
+
+    // =========================================================
+    // CALENDARIO REAL DE MERCADOS TRADICIONALES (FOREX / WALL ST)
+    // =========================================================
+    function isTraditionalMarketOpen(now = new Date()) {
+      const day = now.getUTCDay(); // 0 = Domingo, 5 = Viernes, 6 = Sábado
+      const hour = now.getUTCHours();
+      if (day === 6) return false; // Sábado cerrado todo el día
+      if (day === 0 && hour < 22) return false; // Domingo cerrado hasta apertura Sídney (22:00 UTC)
+      if (day === 5 && hour >= 22) return false; // Viernes cerrado desde cierre NY (22:00 UTC)
+      return true;
+    }
 
     // =========================================================
     // MOTOR DE ALERTAS SONORAS (WEB AUDIO API NATIVO)
@@ -1761,7 +1784,7 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO + HEATMAP + ANÁLISIS IA + DERIVADOS + MACRO
+    // MOTOR DE MERCADO + HEATMAP + MAPA LIQUIDACIONES + IA
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -1778,6 +1801,11 @@
     let nextFundingTimeMs = 0;
     let initialAiTimeout = null;
     let tfDebounceTimeout = null;
+
+    // Seguimiento de rupturas de zonas Supply / Demand
+    let lastTrackedSupply = null;
+    let lastTrackedDemand = null;
+    let latestOpenInterestUsdNum = 0;
 
     // Heatmap Canvas
     const heatmapCanvas = document.getElementById('heatmapCanvas');
@@ -1912,6 +1940,154 @@
       lastValueVisible: false
     });
 
+    // =========================================================
+    // MAPA DE LIQUIDACIONES DINÁMICO (PERFIL LATERAL + CURVAS)
+    // =========================================================
+    const liqCanvas = document.getElementById('liqProfileCanvas');
+    const liqCtx = liqCanvas.getContext('2d');
+    let liqClusters = [];
+
+    function buildLiquidationClusters() {
+      if (!allCandles || allCandles.length < 20) return;
+      const currentPrice = allCandles[allCandles.length - 1].close;
+      const recent = allCandles.slice(-120);
+      const minP = Math.min(...recent.map(c => c.low)) * 0.985;
+      const maxP = Math.max(...recent.map(c => c.high)) * 1.015;
+      const buckets = 38;
+      const step = (maxP - minP) / buckets;
+      if (step <= 0) return;
+
+      const grid = Array.from({ length: buckets }, (_, i) => ({
+        price: minP + (i + 0.5) * step,
+        vol: 0
+      }));
+
+      // Proyección de zonas de liquidación (100x, 50x, 25x) ponderadas por recencia y Open Interest
+      const oiMultiplier = latestOpenInterestUsdNum > 0
+        ? Math.min(2.0, Math.max(0.7, Math.log10(latestOpenInterestUsdNum) / 9))
+        : 1.0;
+
+      const leverages = [
+        { mult: 0.0095, weight: 1.0 },  // ~100x
+        { mult: 0.0195, weight: 0.85 }, // ~50x
+        { mult: 0.0390, weight: 0.65 }  // ~25x
+      ];
+
+      recent.forEach((c, idx) => {
+        const recencyWeight = 0.35 + (idx / recent.length) * 0.65;
+        const range = Math.max(c.high - c.low, currentPrice * 0.0005);
+
+        leverages.forEach(lev => {
+          const shortLiq = c.high * (1 + lev.mult);
+          const longLiq = c.low * (1 - lev.mult);
+
+          [shortLiq, longLiq].forEach(targetP => {
+            const bIdx = Math.floor((targetP - minP) / step);
+            if (bIdx >= 0 && bIdx < buckets) {
+              grid[bIdx].vol += range * lev.weight * recencyWeight * oiMultiplier;
+            }
+          });
+        });
+      });
+
+      const maxVol = Math.max(...grid.map(b => b.vol), 1);
+      liqClusters = grid.map(b => ({
+        price: b.price,
+        norm: b.vol / maxVol
+      }));
+    }
+
+    function renderLiqProfile() {
+      if (!liqCanvas || !chartContainer) return;
+      const rect = chartContainer.getBoundingClientRect();
+      const targetW = Math.floor(rect.width);
+      const targetH = Math.floor(rect.height);
+
+      if (liqCanvas.width !== targetW || liqCanvas.height !== targetH) {
+        liqCanvas.width = targetW;
+        liqCanvas.height = targetH;
+      }
+
+      const w = liqCanvas.width;
+      const h = liqCanvas.height;
+      liqCtx.clearRect(0, 0, w, h);
+
+      if (!liqClusters.length || !allCandles.length) return;
+
+      const priceScaleW = chart.priceScale('right').width() || 72;
+      const rightEdge = w - priceScaleW;
+      const maxBarW = Math.min(145, rightEdge * 0.21);
+      const currentPrice = allCandles[allCandles.length - 1].close;
+
+      const y0 = candleSeries.priceToCoordinate(liqClusters[0].price);
+      const y1 = candleSeries.priceToCoordinate(liqClusters[1].price);
+      const barH = (y0 !== null && y1 !== null) ? Math.max(4, Math.abs(y0 - y1) * 0.84) : 7;
+
+      const shortPoints = [];
+      const longPoints = [];
+      let cumShort = 0;
+      let cumLong = 0;
+
+      // 1. Barras horizontales pegadas al eje derecho
+      liqClusters.forEach(lvl => {
+        const y = candleSeries.priceToCoordinate(lvl.price);
+        if (y === null || y < 4 || y > h - 26) return;
+
+        const barW = lvl.norm * maxBarW;
+        const isShortZone = lvl.price >= currentPrice;
+
+        liqCtx.fillStyle = isShortZone
+          ? `rgba(217, 119, 6, ${0.20 + lvl.norm * 0.34})`
+          : `rgba(180, 83, 9, ${0.20 + lvl.norm * 0.34})`;
+
+        liqCtx.fillRect(rightEdge - barW, y - barH / 2, barW, barH);
+      });
+
+      // 2. Curva acumulada roja superior (Liquidaciones Short)
+      const above = liqClusters.filter(l => l.price >= currentPrice);
+      const totalAbove = above.reduce((acc, l) => acc + l.norm, 0) || 1;
+      above.forEach(lvl => {
+        cumShort += lvl.norm;
+        const y = candleSeries.priceToCoordinate(lvl.price);
+        if (y !== null && y >= 4 && y <= h - 26) {
+          const x = rightEdge - (cumShort / totalAbove) * (maxBarW * 0.96);
+          shortPoints.push({ x, y });
+        }
+      });
+
+      // 3. Curva acumulada verde inferior (Liquidaciones Long)
+      const below = liqClusters.filter(l => l.price < currentPrice).reverse();
+      const totalBelow = below.reduce((acc, l) => acc + l.norm, 0) || 1;
+      below.forEach(lvl => {
+        cumLong += lvl.norm;
+        const y = candleSeries.priceToCoordinate(lvl.price);
+        if (y !== null && y >= 4 && y <= h - 26) {
+          const x = rightEdge - (cumLong / totalBelow) * (maxBarW * 0.96);
+          longPoints.push({ x, y });
+        }
+      });
+
+      if (shortPoints.length > 1) {
+        liqCtx.strokeStyle = '#ef4444';
+        liqCtx.lineWidth = 1.6;
+        liqCtx.beginPath();
+        shortPoints.forEach((pt, i) => (i === 0 ? liqCtx.moveTo(pt.x, pt.y) : liqCtx.lineTo(pt.x, pt.y)));
+        liqCtx.stroke();
+      }
+
+      if (longPoints.length > 1) {
+        liqCtx.strokeStyle = '#10B981';
+        liqCtx.lineWidth = 1.6;
+        liqCtx.beginPath();
+        longPoints.forEach((pt, i) => (i === 0 ? liqCtx.moveTo(pt.x, pt.y) : liqCtx.lineTo(pt.x, pt.y)));
+        liqCtx.stroke();
+      }
+    }
+
+    chart.timeScale().subscribeVisibleLogicalRangeChange(() => {
+      renderLiqProfile();
+    });
+
     function fitChartAndHeatmap() {
       const w = chartContainer.clientWidth;
       const h = chartContainer.clientHeight;
@@ -1920,6 +2096,7 @@
       }
       resizeHeatmapCanvas();
       renderHeatmap();
+      renderLiqProfile();
     }
 
     new ResizeObserver(() => {
@@ -1989,6 +2166,8 @@
         axisLabelVisible: true,
         title: 'DEMAND ZONE'
       });
+
+      renderLiqProfile();
     }
 
     function syncTimeframeLabels(tf) {
@@ -2034,6 +2213,8 @@
         document.getElementById('aiSupplyZone').textContent = formatUSD(resLvl);
         document.getElementById('aiDemandZone').textContent = formatUSD(sup);
         drawZonesOnChart(sup, resLvl);
+
+        buildLiquidationClusters();
         fitChartAndHeatmap();
       } catch (err) {
         console.error('Error cargando velas:', err);
@@ -2080,6 +2261,7 @@
           const oiCoins = parseFloat(oi.openInterest);
           const markPrice = parseFloat(premium.markPrice);
           const oiUsd = oiCoins * markPrice;
+          latestOpenInterestUsdNum = oiUsd;
 
           let oiUsdFormatted = '';
           if (oiUsd >= 1e9) oiUsdFormatted = `US$ ${(oiUsd / 1e9).toFixed(2)}B`;
@@ -2089,6 +2271,9 @@
           document.getElementById('openInterestUsd').textContent = oiUsdFormatted;
           document.getElementById('openInterestCoin').textContent =
             `${Math.round(oiCoins).toLocaleString('en-US')} ${baseAsset}`;
+
+          buildLiquidationClusters();
+          renderLiqProfile();
         }
 
         if (Array.isArray(globalLs) && globalLs.length > 0) {
@@ -2134,6 +2319,13 @@
     // =========================================================
     function renderMacroIndices(macroList) {
       if (!Array.isArray(macroList)) return;
+      const marketOpen = isTraditionalMarketOpen();
+      const macroMetaEl = document.getElementById('macroStatusMeta');
+      if (macroMetaEl) {
+        macroMetaEl.textContent = marketOpen
+          ? 'IMPACTO DIRECTO EN LIQUIDEZ CRIPTO • AUTO 60S'
+          : 'MERCADOS EE.UU. CERRADOS (FIN DE SEMANA • REF. CIERRE VIERNES)';
+      }
 
       macroList.forEach(item => {
         const priceEl = document.getElementById(`macro-${item.key}-price`);
@@ -2151,6 +2343,17 @@
         priceEl.textContent = `${item.prefix}${item.price}`;
         chgEl.textContent = `${sign}${item.changePct.toFixed(2)}%`;
         chgEl.style.color = isUp ? '#10B981' : '#ef4444';
+
+        if (!marketOpen) {
+          const pillEl = item.key === 'DXY'
+            ? document.getElementById('macro-DXY-bias')
+            : document.getElementById(`macro-${item.key}-pill`);
+          if (pillEl) {
+            pillEl.textContent = 'CERRADO';
+            pillEl.className = 'strip-pill pill-muted';
+          }
+          return;
+        }
 
         if (item.key === 'DXY') {
           const biasBadge = document.getElementById('macro-DXY-bias');
@@ -2187,6 +2390,25 @@
       const buyPctMatch = buyText.match(/(\d+)%/);
       const buyPct = buyPctMatch ? parseInt(buyPctMatch[1], 10) : 50;
 
+      const marketOpen = isTraditionalMarketOpen();
+      const rawPrice = allCandles.length ? allCandles[allCandles.length - 1].close : 0;
+      const curSupply = parseFloat((document.getElementById('aiSupplyZone')?.textContent || '').replace(/[^0-9.]/g, '')) || 0;
+      const curDemand = parseFloat((document.getElementById('aiDemandZone')?.textContent || '').replace(/[^0-9.]/g, '')) || 0;
+
+      let zoneStatus = 'IN_RANGE';
+      let breakoutInstruction = 'El precio opera dentro del rango entre Demand Zone y Supply Zone.';
+
+      if (lastTrackedSupply && rawPrice > lastTrackedSupply) {
+        zoneStatus = `BULLISH_BREAKOUT_ABOVE_${lastTrackedSupply}`;
+        breakoutInstruction = `RUPTURA ALCISTA CONFIRMADA: El precio ya superó la Supply Zone previa de US$ ${lastTrackedSupply}. NO digas "para activar alza debe superar" el nivel actual; indicá que ya activó impulso alcista al superar ${lastTrackedSupply} y que el nuevo techo proyectado es ${curSupply}.`;
+      } else if (lastTrackedDemand && rawPrice < lastTrackedDemand) {
+        zoneStatus = `BEARISH_BREAKDOWN_BELOW_${lastTrackedDemand}`;
+        breakoutInstruction = `RUPTURA BAJISTA CONFIRMADA: El precio ya perforó la Demand Zone previa de US$ ${lastTrackedDemand}. NO digas "ruptura bajo" como condicional futuro; indicá que ya activó caída al perder ${lastTrackedDemand} y que el nuevo soporte proyectado es ${curDemand}.`;
+      }
+
+      if (curSupply > 0) lastTrackedSupply = curSupply;
+      if (curDemand > 0) lastTrackedDemand = curDemand;
+
       return {
         symbol,
         timeframe: currentTimeframe.toUpperCase(),
@@ -2198,6 +2420,12 @@
         ema50: document.getElementById('emaStatusBadge')?.textContent || '--',
         supplyZone: document.getElementById('aiSupplyZone')?.textContent || '--',
         demandZone: document.getElementById('aiDemandZone')?.textContent || '--',
+        zoneStatus,
+        breakoutInstruction,
+        traditionalMarketsOpen: marketOpen,
+        marketSessionNote: marketOpen
+          ? 'Sesiones tradicionales operando según horario UTC.'
+          : 'FIN DE SEMANA: DXY, SPY, QQQ, NDX y RUT están CERRADOS. No los analices como sesiones activas en vivo; mencionalos solo como referencia estática del cierre del viernes.',
         heatmap: latestHeat ? {
           maxAskWallUsd: Math.round(latestHeat.maxAskUsd),
           maxAskPrice: latestHeat.maxAskPrice,
@@ -2263,9 +2491,14 @@
         }
 
         if (data.levels) {
-          document.getElementById('aiSupplyZone').textContent = formatUSD(data.levels.resistance);
-          document.getElementById('aiDemandZone').textContent = formatUSD(data.levels.support);
-          drawZonesOnChart(data.levels.support, data.levels.resistance);
+          const newRes = parseFloat(data.levels.resistance);
+          const newSup = parseFloat(data.levels.support);
+          if (newRes > 0) lastTrackedSupply = newRes;
+          if (newSup > 0) lastTrackedDemand = newSup;
+
+          document.getElementById('aiSupplyZone').textContent = formatUSD(newRes);
+          document.getElementById('aiDemandZone').textContent = formatUSD(newSup);
+          drawZonesOnChart(newSup, newRes);
         }
 
         if (data.macro) {
@@ -2345,6 +2578,9 @@
             ema50Series.update(latestEmaPoint);
             updateEma50Badge(bar.close, latestEmaPoint.value);
           }
+
+          buildLiquidationClusters();
+          renderLiqProfile();
         }
       };
 
@@ -2607,6 +2843,13 @@
     function updateMarketSessions() {
       const now = new Date();
       const utcHour = now.getUTCHours();
+      const marketOpen = isTraditionalMarketOpen(now);
+
+      const statusMeta = document.getElementById('sessionsMarketStatus');
+      if (statusMeta) {
+        statusMeta.textContent = marketOpen ? 'MERCADOS' : 'FIN DE SEMANA';
+      }
+
       const sessions = [
         { name: 'SÍDNEY', open: 22, close: 7 },
         { name: 'TOKIO', open: 0, close: 9 },
@@ -2616,9 +2859,10 @@
 
       const container = document.getElementById('sessionsList');
       container.innerHTML = sessions.map(s => {
-        const isOpen = s.open < s.close
+        const inHours = s.open < s.close
           ? (utcHour >= s.open && utcHour < s.close)
           : (utcHour >= s.open || utcHour < s.close);
+        const isOpen = marketOpen && inHours;
         return `
           <div class="sess-cell">
             <span>${s.name}</span>
@@ -2649,6 +2893,8 @@
 
     document.getElementById('symbolSelect').addEventListener('change', (e) => {
       currentSymbol = e.target.value;
+      lastTrackedSupply = null;
+      lastTrackedDemand = null;
       initTerminal();
     });
 
@@ -2657,6 +2903,8 @@
         document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentTimeframe = btn.getAttribute('data-tf');
+        lastTrackedSupply = null;
+        lastTrackedDemand = null;
         syncTimeframeLabels(currentTimeframe);
         loadHistoricalCandles(currentSymbol, currentTimeframe);
         connectSockets(currentSymbol, currentTimeframe);
