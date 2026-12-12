@@ -2150,8 +2150,8 @@
       badge.className = isBullish ? 'ema-tag' : 'ema-tag bearish';
     }
 
-    // =========================================================
-    // OPCIÓN 2: PROYECCIÓN TÉCNICA 2:1 DIRECTA EN EL GRÁFICO
+   // =========================================================
+    // PROYECCIÓN TÉCNICA 2:1 CON FILTRO DE COMPRESIÓN Y OBSTÁCULO
     // =========================================================
     function computeAndDrawRiskReward2to1(support, resistance) {
       if (!allCandles || allCandles.length < 20) return;
@@ -2163,9 +2163,11 @@
 
       const sup = parseFloat(support);
       const res = parseFloat(resistance);
+      const rangeWidth = Math.max(0, res - sup);
+      const isCompressed = rangeWidth < atr * 1.5;
       const isLongBias = currentPrice >= lastEma;
 
-      let stopPrice, targetPrice, side;
+      let stopPrice, targetPrice, side, obstacleNote;
 
       if (isLongBias) {
         side = 'LONG';
@@ -2174,6 +2176,7 @@
         const risk = Math.max(currentPrice - rawStop, minRisk);
         stopPrice = currentPrice - risk;
         targetPrice = currentPrice + risk * 2;
+        obstacleNote = targetPrice > res ? ' • ROMPE SUPPLY' : '';
       } else {
         side = 'SHORT';
         const rawStop = res + atr * 0.35;
@@ -2181,15 +2184,20 @@
         const risk = Math.max(rawStop - currentPrice, minRisk);
         stopPrice = currentPrice + risk;
         targetPrice = currentPrice - risk * 2;
+        obstacleNote = targetPrice < sup ? ' • ROMPE DEMAND' : '';
       }
 
       const decimals = currentPrice < 10 ? 4 : 2;
+      const statusTag = isCompressed ? 'COMPRESIÓN' : `${side}${obstacleNote}`;
+
       currentSetup2to1 = {
         side,
         entry: Number(currentPrice.toFixed(decimals)),
         invalidation1R: Number(stopPrice.toFixed(decimals)),
         target2R: Number(targetPrice.toFixed(decimals)),
-        ratio: '2:1'
+        ratio: '2:1',
+        compressed: isCompressed,
+        clearsOpposingZone: obstacleNote === ''
       };
 
       if (rrTargetLine) candleSeries.removePriceLine(rrTargetLine);
@@ -2197,11 +2205,11 @@
 
       rrTargetLine = candleSeries.createPriceLine({
         price: currentSetup2to1.target2R,
-        color: '#00cfb4',
+        color: isCompressed ? '#94a3b8' : '#00cfb4',
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dotted,
         axisLabelVisible: true,
-        title: `OBJ 2R (${side})`
+        title: `OBJ 2R (${statusTag} | ENT ${currentSetup2to1.entry})`
       });
 
       rrStopLine = candleSeries.createPriceLine({
