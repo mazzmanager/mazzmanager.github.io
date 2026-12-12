@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas y EMA 50, Mapa de Liquidaciones dinámico, proyección técnica 2:1, análisis cuantitativo IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
+  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas y EMA 50, Mapa de Liquidaciones dinámico, proyección técnica 2:1, análisis cuantitativo IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <meta property="og:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 10 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
+  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 10 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
+  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
 
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
 
@@ -337,7 +337,6 @@
       gap: 10px;
     }
 
-    /* SOLO NÚMEROS EN NEGRITA */
     .live-price {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
@@ -462,7 +461,6 @@
 
     .grid-col:last-child { border-right: none; }
 
-    /* Títulos limpios SIN NEGRITA */
     .sec-bar {
       display: flex;
       align-items: center;
@@ -553,7 +551,6 @@
       color: var(--text-muted);
     }
 
-    /* SOLO NÚMERO EN NEGRITA */
     .cell-num {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
@@ -747,7 +744,6 @@
       color: var(--text-muted);
     }
 
-    /* SOLO NÚMERO EN NEGRITA */
     .rsi-big {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
@@ -804,7 +800,6 @@
       flex: 1;
     }
 
-    /* SOLO NÚMERO EN NEGRITA */
     .fg-big-num {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
@@ -873,7 +868,6 @@
 
     .stat-strip-cell:last-child { border-right: none; }
 
-    /* SOLO NÚMERO EN NEGRITA */
     .stat-strip-val {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
@@ -951,7 +945,6 @@
       gap: 8px;
     }
 
-    /* SOLO NÚMERO EN NEGRITA */
     .strip-num {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
@@ -1259,20 +1252,20 @@
       </div>
 
       <div class="tf-buttons" id="tfButtons">
-        <button class="tf-btn" data-tf="1m">1M</button>
-        <button class="tf-btn active" data-tf="5m">5M</button>
-        <button class="tf-btn" data-tf="15m">15M</button>
-        <button class="tf-btn" data-tf="1h">1H</button>
-        <button class="tf-btn" data-tf="4h">4H</button>
+        <button type="button" class="tf-btn" data-tf="1m">1M</button>
+        <button type="button" class="tf-btn active" data-tf="5m">5M</button>
+        <button type="button" class="tf-btn" data-tf="15m">15M</button>
+        <button type="button" class="tf-btn" data-tf="1h">1H</button>
+        <button type="button" class="tf-btn" data-tf="4h">4H</button>
       </div>
 
       <div class="right-controls">
-        <button class="theme-switcher-btn audio-active" id="audioToggleBtn" aria-label="Alertas sonoras">
+        <button type="button" class="theme-switcher-btn audio-active" id="audioToggleBtn" aria-label="Alertas sonoras">
           <i class="fa-solid fa-volume-high" id="audioIcon"></i>
           <span id="audioLabel">Audio</span>
         </button>
 
-        <button class="theme-switcher-btn" id="themeToggleBtn" aria-label="Cambiar tema">
+        <button type="button" class="theme-switcher-btn" id="themeToggleBtn" aria-label="Cambiar tema">
           <i class="fa-solid fa-sun" id="themeIcon"></i>
           <span id="themeLabel">Claro</span>
         </button>
@@ -1290,7 +1283,7 @@
       <div class="grid-col">
         <div class="sec-bar">
           <h2 class="sec-title"><i class="fa-solid fa-robot"></i> Análisis en TF &#9658;</h2>
-          <span class="ai-badge" id="aiIntervalBadge">5M • CADA 10 MIN</span>
+          <span class="ai-badge" id="aiIntervalBadge">5M • CADA 5 MIN</span>
         </div>
 
         <div class="ai-body" id="aiAnalysisText">
@@ -1310,7 +1303,7 @@
 
         <div class="ai-countdown-strip">
           <span style="color: var(--text-muted);"><i class="fa-regular fa-clock"></i> PRÓXIMO ANÁLISIS</span>
-          <span class="ai-countdown-num" id="aiCountdown">10:00</span>
+          <span class="ai-countdown-num" id="aiCountdown">05:00</span>
         </div>
       </div>
 
@@ -1426,7 +1419,7 @@
       </div>
     </section>
 
-    <!-- BANDA 2: DERIVADOS (SIN BARRA DE TÍTULO PARA GANAR ESPACIO) -->
+    <!-- BANDA 2: DERIVADOS -->
     <section class="bottom-band">
       <div class="deriv-strip-grid">
         <div class="strip-cell">
@@ -1477,7 +1470,7 @@
       </div>
     </section>
 
-    <!-- BANDA 3: CORRELACIÓN MACRO (SIN BARRA DE TÍTULO PARA GANAR ESPACIO) -->
+    <!-- BANDA 3: CORRELACIÓN MACRO -->
     <section class="bottom-band">
       <div class="macro-strip-grid">
         <div class="strip-cell">
@@ -1569,7 +1562,7 @@
         <a href="mailto:?subject=Terminal%20Mazz%20Manager&body=https://mazzmanager.com.ar/terminal-mercado.html"><i class="fa-solid fa-envelope"></i> Email</a>
         <button type="button" id="copyLinkBtn"><i class="fa-solid fa-link" style="color:var(--accent-cyan);"></i> <span id="copyLinkText">Copiar enlace</span></button>
       </div>
-      <button class="fixed-share-btn" id="shareToggleBtn" aria-label="Compartir">
+      <button type="button" class="fixed-share-btn" id="shareToggleBtn" aria-label="Compartir">
         <i class="fa-solid fa-share-nodes"></i>
       </button>
     </div>
@@ -1581,7 +1574,7 @@
         <a href="https://beacons.ai/mazzmanager/usdt" target="_blank" rel="noopener"><i class="fa-solid fa-coins" style="color:#26A17B;"></i> USDT (BEP20)</a>
         <a href="https://livepix.gg/mazzmanager" target="_blank" rel="noopener"><i class="fa-solid fa-bolt" style="color:#32BCAD;"></i> Pix (R$ Brasil)</a>
       </div>
-      <button class="fixed-donation-btn" id="donationToggleBtn">
+      <button type="button" class="fixed-donation-btn" id="donationToggleBtn">
         <i class="fa-solid fa-heart"></i>
         <span>Apoya este proyecto</span>
       </button>
@@ -1594,6 +1587,26 @@
     // =========================================================
     const WORKER_URL = "https://mazz-terminal-ai.jmartin-mazz.workers.dev";
     const AI_INTERVAL_MINS = 5;
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function sanitizeUrl(url) {
+      try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+          return parsed.href;
+        }
+      } catch (e) {}
+      return '#';
+    }
 
     function syncTopMargin() {
       const nav = document.querySelector('.mazz-navbar, header, nav');
@@ -1614,10 +1627,11 @@
       document.addEventListener(evt, e => e.preventDefault());
     });
     document.addEventListener('keydown', e => {
+      const key = (e.key || '').toLowerCase();
       if (
-        e.keyCode === 123 ||
-        (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) ||
-        (e.ctrlKey && (e.keyCode === 83 || e.keyCode === 85 || e.keyCode === 67 || e.keyCode === 65 || e.keyCode === 80))
+        e.key === 'F12' || e.keyCode === 123 ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+        ((e.ctrlKey || e.metaKey) && ['s', 'u', 'c', 'a', 'p'].includes(key))
       ) {
         e.preventDefault();
       }
@@ -1664,7 +1678,7 @@
 
     window.addEventListener('pointerdown', () => {
       if (audioEnabled) ensureAudioContext();
-    }, { once: false });
+    });
 
     function updateAudioButtonUI() {
       if (audioEnabled) {
@@ -1798,8 +1812,18 @@
       }
     });
 
-    document.getElementById('copyLinkBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText('https://mazzmanager.com.ar/terminal-mercado.html');
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      const url = 'https://mazzmanager.com.ar/terminal-mercado.html';
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch (err) {
+        const tmp = document.createElement('textarea');
+        tmp.value = url;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
       const txt = document.getElementById('copyLinkText');
       txt.textContent = '¡Enlace copiado!';
       setTimeout(() => { txt.textContent = 'Copiar enlace'; }, 2000);
@@ -2330,7 +2354,10 @@
     async function loadHistoricalCandles(symbol, tf) {
       try {
         const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=1000`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) return;
+
         allCandles = data.map(d => ({
           time: d[0] / 1000,
           open: parseFloat(d[1]),
@@ -2385,10 +2412,10 @@
           fetch(`https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=${symbol}&period=5m&limit=1`)
         ]);
 
-        const premium = await premiumRes.json();
-        const oi = await oiRes.json();
-        const globalLs = await globalLsRes.json();
-        const topLs = await topLsRes.json();
+        const premium = premiumRes.ok ? await premiumRes.json() : null;
+        const oi = oiRes.ok ? await oiRes.json() : null;
+        const globalLs = globalLsRes.ok ? await globalLsRes.json() : null;
+        const topLs = topLsRes.ok ? await topLsRes.json() : null;
 
         if (premium && premium.lastFundingRate !== undefined) {
           const ratePct = parseFloat(premium.lastFundingRate) * 100;
@@ -2517,6 +2544,7 @@
     async function refreshMacroOnly(symbol) {
       try {
         const res = await fetch(`${WORKER_URL}?symbol=${symbol}&tf=${currentTimeframe.toUpperCase()}`);
+        if (!res.ok) return;
         const data = await res.json();
         if (data.macro) {
           renderMacroIndices(data.macro);
@@ -2615,11 +2643,12 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(snapshot)
         });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
 
         if (data.analysis) {
           const paragraphs = data.analysis.split('\n').filter(p => p.trim() !== '');
-          textBox.innerHTML = paragraphs.map(p => `<p style="margin:0;">${p}</p>`).join('');
+          textBox.innerHTML = paragraphs.map(p => `<p style="margin:0;">${escapeHtml(p)}</p>`).join('');
 
           if (data.analysis !== lastRenderedAnalysis) {
             lastRenderedAnalysis = data.analysis;
@@ -2634,12 +2663,14 @@
         if (data.levels) {
           const newRes = parseFloat(data.levels.resistance);
           const newSup = parseFloat(data.levels.support);
-          if (newRes > 0) lastTrackedSupply = newRes;
-          if (newSup > 0) lastTrackedDemand = newSup;
+          if (!Number.isNaN(newRes) && !Number.isNaN(newSup) && newRes > 0 && newSup > 0) {
+            lastTrackedSupply = newRes;
+            lastTrackedDemand = newSup;
 
-          document.getElementById('aiSupplyZone').textContent = formatUSD(newRes);
-          document.getElementById('aiDemandZone').textContent = formatUSD(newSup);
-          drawZonesOnChart(newSup, newRes);
+            document.getElementById('aiSupplyZone').textContent = formatUSD(newRes);
+            document.getElementById('aiDemandZone').textContent = formatUSD(newSup);
+            drawZonesOnChart(newSup, newRes);
+          }
         }
 
         if (data.setup2to1) {
@@ -2652,7 +2683,7 @@
 
         if (data.news && data.news.length > 0) {
           newsTrack.innerHTML = data.news.map(n =>
-            `<a href="${n.link}" target="_blank" rel="noopener"><span class="news-sep">///</span> ${n.title}</a>`
+            `<a href="${sanitizeUrl(n.link)}" target="_blank" rel="noopener noreferrer"><span class="news-sep">///</span> ${escapeHtml(n.title)}</a>`
           ).join('');
         }
       } catch (err) {
@@ -2695,6 +2726,14 @@
       klineSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${symLower}@kline_${tf}`);
       klineSocket.onopen = () => {
         document.getElementById('wsStatusText').textContent = 'EN VIVO • BINANCE WS';
+      };
+      klineSocket.onerror = () => {
+        document.getElementById('wsStatusText').textContent = 'RECONECTANDO...';
+      };
+      klineSocket.onclose = (ev) => {
+        if (!ev.wasClean && symbol === currentSymbol && tf === currentTimeframe) {
+          document.getElementById('wsStatusText').textContent = 'DESCONECTADO';
+        }
       };
       klineSocket.onmessage = (event) => {
         const msg = JSON.parse(event.data);
@@ -2814,7 +2853,8 @@
       flowCounter = 0;
       let lastFlowGroup = null;
       const flowList = document.getElementById('liveFlowList');
-      flowList.innerHTML = '';
+      flowList.innerHTML = '<div class="sec-meta" style="text-align:center; padding-top: 28px;">Esperando órdenes de alto volumen...</div>';
+      document.getElementById('flowCount').textContent = '0 ops';
 
       tradeSocket = new WebSocket(`wss://stream.binance.com:9443/ws/${symLower}@aggTrade`);
       tradeSocket.onmessage = (event) => {
@@ -2837,6 +2877,10 @@
         }
 
         if (usdVal >= 25000) {
+          if (flowCounter === 0) {
+            flowList.innerHTML = '';
+          }
+
           const timeStr = new Date(tr.T).toLocaleTimeString('es-AR', { hour12: false });
           const priceFormatted = price.toLocaleString('en-US');
 
@@ -2962,9 +3006,10 @@
 
     async function updateMultiTimeframeRSI(symbol) {
       const timeframes = ['5m', '15m', '1h', '4h'];
-      for (const tf of timeframes) {
+      await Promise.all(timeframes.map(async (tf) => {
         try {
           const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=${symbol}&interval=${tf}&limit=100`);
+          if (!res.ok) return;
           const data = await res.json();
           const closes = data.map(d => parseFloat(d[4]));
           const rsi = calculateRSI(closes, 14);
@@ -2982,7 +3027,7 @@
           tagEl.style.backgroundColor = style.bg;
           tagEl.style.color = style.color;
         } catch (e) {}
-      }
+      }));
     }
 
     function updateMarketSessions() {
@@ -3020,6 +3065,7 @@
     async function loadFearAndGreed() {
       try {
         const res = await fetch('https://api.alternative.me/fng/?limit=1');
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
         const item = json.data[0];
         document.getElementById('fgScore').textContent = item.value;
@@ -3040,6 +3086,7 @@
       currentSymbol = e.target.value;
       lastTrackedSupply = null;
       lastTrackedDemand = null;
+      lastRenderedAnalysis = '';
       initTerminal();
     });
 
