@@ -1922,7 +1922,12 @@
       },
       crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
       rightPriceScale: { borderColor: '#2e2e36' },
-      timeScale: { borderColor: '#2e2e36', timeVisible: true, secondsVisible: false }
+      timeScale: {
+        borderColor: '#2e2e36',
+        timeVisible: true,
+        secondsVisible: false,
+        rightOffset: 26
+      }
     });
 
     const candleSeries = chart.addCandlestickSeries({
@@ -1997,7 +2002,7 @@
       }));
     }
 
-    function renderLiqProfile() {
+    function function renderLiqProfile() {
       if (!liqCanvas || !chartContainer) return;
       const rect = chartContainer.getBoundingClientRect();
       const targetW = Math.floor(rect.width);
@@ -2016,19 +2021,14 @@
 
       const priceScaleW = chart.priceScale('right').width() || 72;
       const rightEdge = w - priceScaleW;
-      const maxBarW = Math.min(145, rightEdge * 0.21);
+      const maxBarW = Math.min(135, rightEdge * 0.19);
       const currentPrice = allCandles[allCandles.length - 1].close;
 
       const y0 = candleSeries.priceToCoordinate(liqClusters[0].price);
       const y1 = candleSeries.priceToCoordinate(liqClusters[1].price);
       const barH = (y0 !== null && y1 !== null) ? Math.max(4, Math.abs(y0 - y1) * 0.84) : 7;
 
-      const shortPoints = [];
-      const longPoints = [];
-      let cumShort = 0;
-      let cumLong = 0;
-
-      // 1. Barras horizontales pegadas al eje derecho
+      // Solo barras horizontales limpias pegadas al eje derecho
       liqClusters.forEach(lvl => {
         const y = candleSeries.priceToCoordinate(lvl.price);
         if (y === null || y < 4 || y > h - 26) return;
@@ -2037,51 +2037,11 @@
         const isShortZone = lvl.price >= currentPrice;
 
         liqCtx.fillStyle = isShortZone
-          ? `rgba(217, 119, 6, ${0.20 + lvl.norm * 0.34})`
-          : `rgba(180, 83, 9, ${0.20 + lvl.norm * 0.34})`;
+          ? `rgba(217, 119, 6, ${0.22 + lvl.norm * 0.34})`
+          : `rgba(180, 83, 9, ${0.22 + lvl.norm * 0.34})`;
 
         liqCtx.fillRect(rightEdge - barW, y - barH / 2, barW, barH);
       });
-
-      // 2. Curva acumulada roja superior (Liquidaciones Short)
-      const above = liqClusters.filter(l => l.price >= currentPrice);
-      const totalAbove = above.reduce((acc, l) => acc + l.norm, 0) || 1;
-      above.forEach(lvl => {
-        cumShort += lvl.norm;
-        const y = candleSeries.priceToCoordinate(lvl.price);
-        if (y !== null && y >= 4 && y <= h - 26) {
-          const x = rightEdge - (cumShort / totalAbove) * (maxBarW * 0.96);
-          shortPoints.push({ x, y });
-        }
-      });
-
-      // 3. Curva acumulada verde inferior (Liquidaciones Long)
-      const below = liqClusters.filter(l => l.price < currentPrice).reverse();
-      const totalBelow = below.reduce((acc, l) => acc + l.norm, 0) || 1;
-      below.forEach(lvl => {
-        cumLong += lvl.norm;
-        const y = candleSeries.priceToCoordinate(lvl.price);
-        if (y !== null && y >= 4 && y <= h - 26) {
-          const x = rightEdge - (cumLong / totalBelow) * (maxBarW * 0.96);
-          longPoints.push({ x, y });
-        }
-      });
-
-      if (shortPoints.length > 1) {
-        liqCtx.strokeStyle = '#ef4444';
-        liqCtx.lineWidth = 1.6;
-        liqCtx.beginPath();
-        shortPoints.forEach((pt, i) => (i === 0 ? liqCtx.moveTo(pt.x, pt.y) : liqCtx.lineTo(pt.x, pt.y)));
-        liqCtx.stroke();
-      }
-
-      if (longPoints.length > 1) {
-        liqCtx.strokeStyle = '#10B981';
-        liqCtx.lineWidth = 1.6;
-        liqCtx.beginPath();
-        longPoints.forEach((pt, i) => (i === 0 ? liqCtx.moveTo(pt.x, pt.y) : liqCtx.lineTo(pt.x, pt.y)));
-        liqCtx.stroke();
-      }
     }
 
     chart.timeScale().subscribeVisibleLogicalRangeChange(() => {
@@ -2200,8 +2160,8 @@
 
         if (allCandles.length > 50) {
           chart.timeScale().setVisibleLogicalRange({
-            from: 50,
-            to: allCandles.length - 1
+            from: 75,
+            to: allCandles.length + 25
           });
         } else {
           chart.timeScale().fitContent();
