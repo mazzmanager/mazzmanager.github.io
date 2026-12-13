@@ -347,6 +347,67 @@
             .nav-item.open .nav-dropdown { display: block; }
         }
 
+        /* CINTA SUPERIOR DE COTIZACIONES (DÓLAR Y DIVISAS) */
+        .quotes-ticker-bar {
+            position: relative;
+            z-index: 20;
+            background: var(--bg-header);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            white-space: nowrap;
+            height: 36px;
+            display: flex;
+            align-items: center;
+        }
+
+        .quotes-ticker-track {
+            display: inline-flex;
+            align-items: center;
+            gap: 28px;
+            padding-left: 16px;
+            will-change: transform;
+            animation: quotesTickerScroll 42s linear infinite;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .quotes-ticker-bar:hover .quotes-ticker-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes quotesTickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .quote-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-muted);
+        }
+
+        .quote-chip .sym {
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 0.4px;
+        }
+
+        .quote-chip .val {
+            font-weight: 800;
+            color: var(--green);
+        }
+
+        .quote-time-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+        }
+
         /* MARCA DE AGUA ESTILO MOSAICO */
         .bg-watermark {
             position: fixed;
@@ -953,6 +1014,20 @@
     <!-- BARRA DE NAVEGACIÓN UNIFICADA (CARGADA DESDE mazz-nav.js) -->
     <div id="mazz-nav-root"></div>
     <script src="mazz-nav.js"></script>
+
+    <!-- CINTA DE COTIZACIONES (DÓLAR Y DIVISAS) -->
+    <div class="quotes-ticker-bar" aria-label="Cinta de cotizaciones">
+        <div class="quotes-ticker-track" id="quotesTickerTrack">
+            <span class="quote-chip"><span class="sym">CCL</span><span class="val" id="tapeCcl">—</span></span>
+            <span class="quote-chip"><span class="sym">MEP</span><span class="val" id="tapeMep">—</span></span>
+            <span class="quote-chip"><span class="sym">BLUE</span><span class="val" id="tapeBlue">—</span></span>
+            <span class="quote-chip"><span class="sym">OFICIAL</span><span class="val" id="tapeOficial">—</span></span>
+            <span class="quote-chip"><span class="sym">REAL (BRL/USD)</span><span class="val" id="tapeBrl">—</span></span>
+            <span class="quote-chip"><span class="sym">EURO (EUR/USD)</span><span class="val" id="tapeEur">—</span></span>
+            <span class="quote-chip"><span class="sym">YEN (JPY/USD)</span><span class="val" id="tapeJpy">—</span></span>
+            <span class="quote-time-tag" id="tapeUpdated">Actualizando...</span>
+        </div>
+    </div>
 
     <!-- MARCA DE AGUA -->
     <div class="bg-watermark"></div>
@@ -1695,6 +1770,69 @@
     </div>
 
     <script>
+        const WORKER_QUOTES_URL = "https://mazz-cotizaciones-api.jmartin-mazz.workers.dev/";
+
+        (function cloneQuotesTickerTrack() {
+            const track = document.getElementById("quotesTickerTrack");
+            if (!track) return;
+            const clone = track.cloneNode(true);
+            clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+            track.parentElement.appendChild(clone);
+        })();
+
+        function fmtArs(num) {
+            if (typeof num !== "number" || Number.isNaN(num)) return "—";
+            return `$ ${num.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function fmtFx(num, decimals = 4) {
+            if (typeof num !== "number" || Number.isNaN(num)) return "—";
+            return num.toFixed(decimals);
+        }
+
+        async function cargarCotizacionesDesdeWorker() {
+            try {
+                const res = await fetch(WORKER_QUOTES_URL);
+                if (!res.ok) return;
+                const data = await res.json();
+
+                const cclVenta = data?.dolares?.ccl?.venta;
+                const mepVenta = data?.dolares?.mep?.venta;
+                const blueVenta = data?.dolares?.blue?.venta;
+                const oficialVenta = data?.dolares?.oficial?.venta;
+                const fx = data?.divisasVsUSD || {};
+
+                const cclVal = fmtArs(cclVenta);
+                const mepVal = fmtArs(mepVenta);
+                const blueVal = fmtArs(blueVenta);
+                const oficialVal = fmtArs(oficialVenta);
+                const brlVal = fmtFx(fx.BRL, 4);
+                const eurVal = fmtFx(fx.EUR, 4);
+                const jpyVal = fmtFx(fx.JPY, 2);
+
+                const tracks = document.querySelectorAll(".quotes-ticker-track");
+                tracks.forEach(track => {
+                    const chips = track.querySelectorAll(".quote-chip .val");
+                    if (chips[0]) chips[0].textContent = cclVal;
+                    if (chips[1]) chips[1].textContent = mepVal;
+                    if (chips[2]) chips[2].textContent = blueVal;
+                    if (chips[3]) chips[3].textContent = oficialVal;
+                    if (chips[4]) chips[4].textContent = brlVal;
+                    if (chips[5]) chips[5].textContent = eurVal;
+                    if (chips[6]) chips[6].textContent = jpyVal;
+
+                    const timeTag = track.querySelector(".quote-time-tag");
+                    if (timeTag && data?.updatedAtAR) {
+                        timeTag.textContent = data.updatedAtAR;
+                    }
+                });
+            } catch (e) {
+                document.querySelectorAll(".quote-time-tag").forEach(el => {
+                    el.textContent = "Sin conexión";
+                });
+            }
+        }
+
         function toggleFixedMenu(e) {
             if (e) e.stopPropagation();
             document.getElementById('fixedDonateMenu').classList.toggle('active');
@@ -1806,7 +1944,7 @@
             track.innerHTML = renderItems(headlines) + renderItems(headlines);
         }
 
-        // Cargar preferencia guardada, año dinámico y cinta en vivo
+        // Cargar preferencia guardada, año dinámico y cintas en vivo
         window.addEventListener('DOMContentLoaded', () => {
             const savedTheme = localStorage.getItem('theme');
             if (savedTheme === 'light') {
@@ -1815,6 +1953,7 @@
                 document.getElementById('themeText').textContent = 'Modo Oscuro';
             }
             document.getElementById('dynamicYear').textContent = new Date().getFullYear();
+            cargarCotizacionesDesdeWorker();
             loadLiveNewsTicker();
             setInterval(loadLiveNewsTicker, 300000);
         });
