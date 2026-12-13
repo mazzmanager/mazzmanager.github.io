@@ -9,6 +9,7 @@
     'informe-de-mercado.html',
     'aprende-a-leer-earnings.html',
     'opera-bien-cedears.html',
+    'cedears-y-ratios.html',
     'calculadora-renta-fija.html',
     'test-inversor.html'
   ].includes(currentPage);
@@ -80,6 +81,11 @@
 
             <div class="nav-dropdown-divider"></div>
             <li class="nav-dropdown-header">Herramientas & Tutoriales</li>
+            <li>
+              <a href="cedears-y-ratios.html">
+                <i class="fas fa-table"></i> CEDEARs y Ratios BYMA
+              </a>
+            </li>
             <li>
               <a href="calculadora-renta-fija.html">
                 <i class="fas fa-calculator"></i> Calculadora Renta Fija Pro
