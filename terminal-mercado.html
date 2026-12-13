@@ -2153,18 +2153,61 @@
       return points;
     }
 
+    // =========================================================
+    // CÁLCULO DE ATR(14) WILDER Y VWAP INTRADÍA (SESIÓN UTC)
+    // =========================================================
     function calculateATR(candles, period = 14) {
       if (!candles || candles.length < period + 1) return 0;
-      let trSum = 0;
-      const start = candles.length - period;
-      for (let i = start; i < candles.length; i++) {
+      const trs = [];
+      for (let i = 1; i < candles.length; i++) {
         const high = candles[i].high;
         const low = candles[i].low;
         const prevClose = candles[i - 1].close;
         const tr = Math.max(high - low, Math.abs(high - prevClose), Math.abs(low - prevClose));
-        trSum += tr;
+        trs.push(tr);
       }
-      return trSum / period;
+
+      let atr = trs.slice(0, period).reduce((a, b) => a + b, 0) / period;
+      for (let i = period; i < trs.length; i++) {
+        atr = (atr * (period - 1) + trs[i]) / period;
+      }
+      return atr;
+    }
+
+    function calculateSessionVWAP(candles) {
+      if (!candles || candles.length === 0) return null;
+      const nowUtc = new Date();
+      const startOfDaySec = Math.floor(
+        Date.UTC(
+          nowUtc.getUTCFullYear(),
+          nowUtc.getUTCMonth(),
+          nowUtc.getUTCDate(),
+          0, 0, 0
+        ) / 1000
+      );
+
+      let cumPV = 0;
+      let cumVol = 0;
+
+      for (const c of candles) {
+        if (c.time >= startOfDaySec) {
+          const typicalPrice = (c.high + c.low + c.close) / 3;
+          const vol = c.volume || 0;
+          cumPV += typicalPrice * vol;
+          cumVol += vol;
+        }
+      }
+
+      if (cumVol === 0) {
+        for (const c of candles.slice(-30)) {
+          const typicalPrice = (c.high + c.low + c.close) / 3;
+          const vol = c.volume || 0;
+          cumPV += typicalPrice * vol;
+          cumVol += vol;
+        }
+      }
+
+      return cumVol > 0 ? cumPV / cumVol : null;
     }
 
     function updateEma50Badge(lastClose, lastEma) {
@@ -2363,7 +2406,8 @@
           open: parseFloat(d[1]),
           high: parseFloat(d[2]),
           low: parseFloat(d[3]),
-          close: parseFloat(d[4])
+          close: parseFloat(d[4]),
+          volume: parseFloat(d[5])
         }));
         candleSeries.setData(allCandles);
 
@@ -2566,6 +2610,12 @@
       const curSupply = parseFloat((document.getElementById('aiSupplyZone')?.textContent || '').replace(/[^0-9.]/g, '')) || 0;
       const curDemand = parseFloat((document.getElementById('aiDemandZone')?.textContent || '').replace(/[^0-9.]/g, '')) || 0;
 
+      const decimals = rawPrice > 0 && rawPrice < 10 ? 4 : 2;
+      const rawAtr = calculateATR(allCandles, 14);
+      const rawVwap = calculateSessionVWAP(allCandles);
+      const atr14 = rawAtr > 0 ? Number(rawAtr.toFixed(decimals)) : null;
+      const sessionVwap = rawVwap !== null && rawVwap > 0 ? Number(rawVwap.toFixed(decimals)) : null;
+
       let zoneStatus = 'IN_RANGE';
       let breakoutInstruction = 'El precio opera dentro del rango entre Demand Zone y Supply Zone.';
 
@@ -2591,6 +2641,8 @@
         ema50: document.getElementById('emaStatusBadge')?.textContent || '--',
         supplyZone: document.getElementById('aiSupplyZone')?.textContent || '--',
         demandZone: document.getElementById('aiDemandZone')?.textContent || '--',
+        atr14,
+        sessionVwap,
         riskReward2to1: currentSetup2to1,
         zoneStatus,
         breakoutInstruction,
@@ -2743,7 +2795,8 @@
           open: parseFloat(k.o),
           high: parseFloat(k.h),
           low: parseFloat(k.l),
-          close: parseFloat(k.c)
+          close: parseFloat(k.c),
+          volume: parseFloat(k.v)
         };
         candleSeries.update(bar);
 
