@@ -109,7 +109,7 @@
             line-height: 1.55;
             -webkit-font-smoothing: antialiased;
             transition: background-color 0.3s ease, color 0.3s ease;
-            padding-top: 66px;
+            padding-top: 102px;
             padding-bottom: 46px;
         }
 
@@ -347,10 +347,13 @@
             .nav-item.open .nav-dropdown { display: block; }
         }
 
-        /* CINTA SUPERIOR DE COTIZACIONES (DÓLAR Y DIVISAS) */
+        /* CINTA SUPERIOR DE COTIZACIONES FIJA (DÓLAR Y DIVISAS) */
         .quotes-ticker-bar {
-            position: relative;
-            z-index: 20;
+            position: fixed;
+            top: 66px;
+            left: 0;
+            right: 0;
+            z-index: 9450;
             background: var(--bg-header);
             border-bottom: 1px solid var(--border);
             overflow: hidden;
@@ -1015,7 +1018,7 @@
     <div id="mazz-nav-root"></div>
     <script src="mazz-nav.js"></script>
 
-    <!-- CINTA DE COTIZACIONES (DÓLAR Y DIVISAS) -->
+    <!-- CINTA DE COTIZACIONES FIJA (DÓLAR Y DIVISAS) -->
     <div class="quotes-ticker-bar" aria-label="Cinta de cotizaciones">
         <div class="quotes-ticker-track" id="quotesTickerTrack">
             <span class="quote-chip"><span class="sym">CCL</span><span class="val" id="tapeCcl">—</span></span>
