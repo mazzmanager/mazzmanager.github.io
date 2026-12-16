@@ -2692,7 +2692,7 @@
     }
 
     // =========================================================
-    // PROYECCIÓN TÉCNICA 2:1 DINÁMICA Y SINCRONIZADA CON EMA 50
+    // PROYECCIÓN TÉCNICA 2:1 CON FILTRO ANTI-RUIDO EN LATERAL
     // =========================================================
     let lockedRRSetup = null;
     let lockedRRContext = '';
@@ -2707,7 +2707,15 @@
 
       const sup = parseFloat(support);
       const res = parseFloat(resistance);
-      const isLongBias = currentPrice >= lastEma;
+
+      // Banda muerta de 0.25 ATR alrededor de la EMA 50 para evitar latigazos en rango lateral
+      const neutralBand = atr * 0.25;
+      const isLongBias = lockedRRSetup
+        ? (lockedRRSetup.side === 'LONG'
+            ? currentPrice >= (lastEma - neutralBand)
+            : currentPrice > (lastEma + neutralBand))
+        : currentPrice >= lastEma;
+
       const currentSide = isLongBias ? 'LONG' : 'SHORT';
 
       const contextKey = `${currentSymbol}_${currentTimeframe}`;
@@ -2814,7 +2822,6 @@
       const lastEma = emaPoints.length ? emaPoints[emaPoints.length - 1].value : currentPrice;
       const expectedSide = currentPrice >= lastEma ? 'LONG' : 'SHORT';
 
-      // Validar que el setup recibido del servidor siga vigente y alineado con el sesgo real
       if (currentPrice > 0) {
         const hitStop = serverSetup.side === 'LONG'
           ? currentPrice <= serverSetup.invalidation1R
@@ -3323,11 +3330,11 @@
             updateEma50Badge(bar.close, latestEmaPoint.value);
           }
 
-          // Re-evaluar el setup 2:1 en vivo: si toca INV 1R, OBJ 2R o cambia EMA 50, actualiza al instante
+          // Re-evaluar el setup 2:1 en vivo; omitir refresco forzado de IA si está en rango lateral (COMPRESIÓN)
           if (currentDemandNumeric > 0 && currentSupplyNumeric > 0) {
             const setupFlipped = computeAndDrawRiskReward2to1(currentDemandNumeric, currentSupplyNumeric);
             const nowMs = Date.now();
-            if (setupFlipped && (nowMs - lastReactiveAiRefreshMs > 25000)) {
+            if (setupFlipped && !lockedRRSetup?.compressed && (nowMs - lastReactiveAiRefreshMs > 60000)) {
               lastReactiveAiRefreshMs = nowMs;
               loadAIAndNews(symbol, false, true);
             }
