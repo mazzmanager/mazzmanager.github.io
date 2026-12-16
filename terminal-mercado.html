@@ -1068,10 +1068,21 @@
       height: 100%;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       white-space: nowrap;
       flex-shrink: 0;
       z-index: 2;
+    }
+
+    .quote-time-fixed {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      padding: 1.5px 6px;
+      background: var(--bg-body);
+      border: 1px solid var(--grid-line);
     }
 
     .quotes-marquee-wrap {
@@ -1085,10 +1096,11 @@
     .quotes-ticker-track {
       display: inline-flex;
       align-items: center;
-      gap: 26px;
-      padding-left: 16px;
+      gap: 28px;
+      padding-left: 18px;
+      padding-right: 28px;
       will-change: transform;
-      animation: quotesTickerScroll 52s linear infinite;
+      animation: quotesTickerScroll 48s linear infinite;
       font-family: 'Montserrat', sans-serif;
       font-size: 11.5px;
       font-weight: 600;
@@ -1122,16 +1134,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .quote-time-tag {
-      font-family: 'Lexend', sans-serif;
-      font-size: 10px;
-      color: var(--text-muted);
-      padding: 1.5px 7px;
-      background: var(--bg-body);
-      border: 1px solid var(--grid-line);
-    }
-
-    /* Cinta Inferior de Noticias en Tiempo Real (Velocidad más lenta: 95s) */
+    /* Cinta Inferior de Noticias en Tiempo Real (Velocidad lenta: 95s) */
     .news-ticker-bar {
       position: fixed;
       bottom: 0;
@@ -1679,7 +1682,10 @@
 
   <!-- Cinta de Cotizaciones / Monedas (Arriba de Noticias) -->
   <div class="quotes-ticker-bar" aria-label="Cinta de cotizaciones">
-    <div class="quotes-badge"><i class="fa-solid fa-coins"></i> DIVISAS</div>
+    <div class="quotes-badge">
+      <i class="fa-solid fa-coins"></i> DIVISAS
+      <span class="quote-time-fixed" id="tapeUpdated">--:--</span>
+    </div>
     <div class="quotes-marquee-wrap" id="quotesMarqueeWrap">
       <div class="quotes-ticker-track" id="quotesTickerTrack">
         <span class="quote-chip"><span class="sym">CCL</span><span class="val" id="tapeCcl">—</span></span>
@@ -1689,7 +1695,6 @@
         <span class="quote-chip"><span class="sym">REAL (BRL/USD)</span><span class="val" id="tapeBrl">—</span></span>
         <span class="quote-chip"><span class="sym">EURO (EUR/USD)</span><span class="val" id="tapeEur">—</span></span>
         <span class="quote-chip"><span class="sym">YEN (JPY/USD)</span><span class="val" id="tapeJpy">—</span></span>
-        <span class="quote-time-tag" id="tapeUpdated">Actualizando...</span>
       </div>
     </div>
   </div>
@@ -1842,16 +1847,15 @@
           if (chips[4]) chips[4].textContent = brlVal;
           if (chips[5]) chips[5].textContent = eurVal;
           if (chips[6]) chips[6].textContent = jpyVal;
+        });
 
-          const timeTag = track.querySelector(".quote-time-tag");
-          if (timeTag && data?.updatedAtAR) {
-            timeTag.textContent = data.updatedAtAR;
-          }
-        });
+        const fixedTimeEl = document.getElementById("tapeUpdated");
+        if (fixedTimeEl && data?.updatedAtAR) {
+          fixedTimeEl.textContent = data.updatedAtAR;
+        }
       } catch (e) {
-        document.querySelectorAll(".quote-time-tag").forEach(el => {
-          el.textContent = "Sin conexión";
-        });
+        const fixedTimeEl = document.getElementById("tapeUpdated");
+        if (fixedTimeEl) fixedTimeEl.textContent = "OFFLINE";
       }
     }
 
@@ -2095,6 +2099,9 @@
     let rrStopLine = null;
     let currentSetup2to1 = null;
 
+    let currentSupplyNumeric = 0;
+    let currentDemandNumeric = 0;
+
     let allCandles = [];
     let structureBreaks = [];
     let latestStructureEvent = null;
@@ -2103,6 +2110,7 @@
     let nextFundingTimeMs = 0;
     let initialAiTimeout = null;
     let tfDebounceTimeout = null;
+    let lastReactiveAiRefreshMs = 0;
 
     let lastTrackedSupply = null;
     let lastTrackedDemand = null;
@@ -2295,7 +2303,7 @@
 
       let activeSwingHigh = null;
       let activeSwingLow = null;
-      let trend = null; // 'BULL' | 'BEAR'
+      let trend = null;
 
       for (let i = startIdx; i <= endIdx; i++) {
         const pIdx = i - swingLen;
@@ -2311,8 +2319,6 @@
             if (candles[j].low <= pLow) isSwingLow = false;
           }
 
-          // Actualiza siempre al último pivote interno (Lower High / Higher Low)
-          // para capturar giros rápidos de scalping sin quedar atado al extremo macro
           if (isSwingHigh) {
             activeSwingHigh = {
               price: pHigh,
@@ -2331,7 +2337,6 @@
 
         const c = candles[i];
 
-        // Ruptura alcista sobre el último Swing High (interno o externo)
         if (activeSwingHigh && !activeSwingHigh.broken && c.close > activeSwingHigh.price) {
           activeSwingHigh.broken = true;
           const type = trend === 'BEAR' ? 'CHoCH' : 'BOS';
@@ -2345,7 +2350,6 @@
           });
         }
 
-        // Ruptura bajista bajo el último Swing Low (interno o externo)
         if (activeSwingLow && !activeSwingLow.broken && c.close < activeSwingLow.price) {
           activeSwingLow.broken = true;
           const type = trend === 'BULL' ? 'CHoCH' : 'BOS';
@@ -2688,13 +2692,13 @@
     }
 
     // =========================================================
-    // PROYECCIÓN TÉCNICA 2:1 FIJA Y SINCRONIZADA CON WORKER
+    // PROYECCIÓN TÉCNICA 2:1 DINÁMICA Y SINCRONIZADA CON EMA 50
     // =========================================================
     let lockedRRSetup = null;
     let lockedRRContext = '';
 
     function computeAndDrawRiskReward2to1(support, resistance) {
-      if (!allCandles || allCandles.length < 20) return;
+      if (!allCandles || allCandles.length < 20) return false;
 
       const currentPrice = allCandles[allCandles.length - 1].close;
       const emaPoints = buildEMA50Points(allCandles, 50);
@@ -2734,13 +2738,13 @@
       if (shouldRecalculate) {
         const rangeWidth = Math.max(0, res - sup);
         const isCompressed = rangeWidth < atr * 1.5;
+        const minRisk = Math.max(atr * 0.9, currentPrice * 0.0022);
 
         let stopPrice, targetPrice, obstacleNote;
 
         if (isLongBias) {
           const structuralFloor = Math.max(sup, lastEma);
           const rawStop = structuralFloor - atr * 0.35;
-          const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
           const risk = Math.max(currentPrice - rawStop, minRisk);
 
           stopPrice = currentPrice - risk;
@@ -2749,7 +2753,6 @@
         } else {
           const structuralCeil = Math.min(res, lastEma);
           const rawStop = structuralCeil + atr * 0.35;
-          const minRisk = Math.max(atr * 0.8, currentPrice * 0.0015);
           const risk = Math.max(rawStop - currentPrice, minRisk);
 
           stopPrice = currentPrice + risk;
@@ -2777,6 +2780,9 @@
       if (rrTargetLine) candleSeries.removePriceLine(rrTargetLine);
       if (rrStopLine) candleSeries.removePriceLine(rrStopLine);
 
+      const distToStopPct = Math.abs(lockedRRSetup.invalidation1R - currentPrice) / currentPrice;
+      const showStopAxisLabel = distToStopPct >= 0.0012;
+
       rrTargetLine = candleSeries.createPriceLine({
         price: lockedRRSetup.target2R,
         color: lockedRRSetup.compressed ? '#94a3b8' : '#00cfb4',
@@ -2791,14 +2797,35 @@
         color: '#f59e0b',
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dotted,
-        axisLabelVisible: true,
+        axisLabelVisible: showStopAxisLabel,
         title: 'INV 1R'
       });
+
+      return shouldRecalculate;
     }
 
     function applySyncedRiskReward2to1(serverSetup) {
       if (!serverSetup || typeof serverSetup.target2R !== 'number' || typeof serverSetup.invalidation1R !== 'number') {
         return;
+      }
+
+      const currentPrice = allCandles.length ? allCandles[allCandles.length - 1].close : 0;
+      const emaPoints = buildEMA50Points(allCandles, 50);
+      const lastEma = emaPoints.length ? emaPoints[emaPoints.length - 1].value : currentPrice;
+      const expectedSide = currentPrice >= lastEma ? 'LONG' : 'SHORT';
+
+      // Validar que el setup recibido del servidor siga vigente y alineado con el sesgo real
+      if (currentPrice > 0) {
+        const hitStop = serverSetup.side === 'LONG'
+          ? currentPrice <= serverSetup.invalidation1R
+          : currentPrice >= serverSetup.invalidation1R;
+        const hitTarget = serverSetup.side === 'LONG'
+          ? currentPrice >= serverSetup.target2R
+          : currentPrice <= serverSetup.target2R;
+        if (hitStop || hitTarget || serverSetup.side !== expectedSide) {
+          computeAndDrawRiskReward2to1(currentSupplyNumeric, currentDemandNumeric);
+          return;
+        }
       }
 
       lockedRRContext = `${currentSymbol}_${currentTimeframe}`;
@@ -2809,6 +2836,9 @@
       if (rrStopLine) candleSeries.removePriceLine(rrStopLine);
 
       const statusTag = serverSetup.statusTag || (serverSetup.compressed ? 'COMPRESIÓN' : serverSetup.side);
+      const distToStopPct = currentPrice > 0
+        ? Math.abs(serverSetup.invalidation1R - currentPrice) / currentPrice
+        : 1;
 
       rrTargetLine = candleSeries.createPriceLine({
         price: serverSetup.target2R,
@@ -2824,17 +2854,20 @@
         color: '#f59e0b',
         lineWidth: 1,
         lineStyle: LightweightCharts.LineStyle.Dotted,
-        axisLabelVisible: true,
+        axisLabelVisible: distToStopPct >= 0.0012,
         title: 'INV 1R'
       });
     }
 
     function drawZonesOnChart(support, resistance) {
+      currentDemandNumeric = parseFloat(support);
+      currentSupplyNumeric = parseFloat(resistance);
+
       if (supplyLine) candleSeries.removePriceLine(supplyLine);
       if (demandLine) candleSeries.removePriceLine(demandLine);
 
       supplyLine = candleSeries.createPriceLine({
-        price: parseFloat(resistance),
+        price: currentSupplyNumeric,
         color: '#DC2626',
         lineWidth: 2,
         lineStyle: LightweightCharts.LineStyle.Dashed,
@@ -2843,7 +2876,7 @@
       });
 
       demandLine = candleSeries.createPriceLine({
-        price: parseFloat(support),
+        price: currentDemandNumeric,
         color: '#10B981',
         lineWidth: 2,
         lineStyle: LightweightCharts.LineStyle.Dashed,
@@ -2851,7 +2884,7 @@
         title: 'DEMAND'
       });
 
-      computeAndDrawRiskReward2to1(support, resistance);
+      computeAndDrawRiskReward2to1(currentDemandNumeric, currentSupplyNumeric);
       renderLiqProfile();
     }
 
@@ -3156,14 +3189,15 @@
       };
     }
 
-    async function loadAIAndNews(symbol, isScheduledUpdate = false) {
+    async function loadAIAndNews(symbol, isScheduledUpdate = false, forceRefresh = false) {
       const textBox = document.getElementById('aiAnalysisText');
       const newsTrack = document.getElementById('newsTickerTrack');
       const snapshot = collectMarketSnapshot(symbol);
       const tfUpper = currentTimeframe.toUpperCase();
+      const forceParam = forceRefresh ? '&force=1' : '';
 
       try {
-        const res = await fetch(`${WORKER_URL}?symbol=${symbol}&tf=${tfUpper}`, {
+        const res = await fetch(`${WORKER_URL}?symbol=${symbol}&tf=${tfUpper}${forceParam}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(snapshot)
@@ -3230,7 +3264,7 @@
         `${String(remMins).padStart(2, '0')}:${String(remSecs).padStart(2, '0')}`;
 
       if (lastTriggeredBlock !== -1 && lastTriggeredBlock !== currentBlock) {
-        loadAIAndNews(currentSymbol, true);
+        loadAIAndNews(currentSymbol, true, false);
       }
       lastTriggeredBlock = currentBlock;
     }
@@ -3287,6 +3321,16 @@
             const latestEmaPoint = emaPoints[emaPoints.length - 1];
             ema50Series.update(latestEmaPoint);
             updateEma50Badge(bar.close, latestEmaPoint.value);
+          }
+
+          // Re-evaluar el setup 2:1 en vivo: si toca INV 1R, OBJ 2R o cambia EMA 50, actualiza al instante
+          if (currentDemandNumeric > 0 && currentSupplyNumeric > 0) {
+            const setupFlipped = computeAndDrawRiskReward2to1(currentDemandNumeric, currentSupplyNumeric);
+            const nowMs = Date.now();
+            if (setupFlipped && (nowMs - lastReactiveAiRefreshMs > 25000)) {
+              lastReactiveAiRefreshMs = nowMs;
+              loadAIAndNews(symbol, false, true);
+            }
           }
 
           detectMarketStructure(allCandles, getAdaptiveSwingLen(tf), true);
@@ -3630,7 +3674,7 @@
 
         if (tfDebounceTimeout) clearTimeout(tfDebounceTimeout);
         tfDebounceTimeout = setTimeout(() => {
-          loadAIAndNews(currentSymbol, false);
+          loadAIAndNews(currentSymbol, false, false);
         }, 1200);
       });
     });
@@ -3647,7 +3691,7 @@
 
       if (initialAiTimeout) clearTimeout(initialAiTimeout);
       initialAiTimeout = setTimeout(() => {
-        loadAIAndNews(currentSymbol, false);
+        loadAIAndNews(currentSymbol, false, false);
       }, 4000);
     }
 
