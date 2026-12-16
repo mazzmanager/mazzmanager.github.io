@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas y EMA 50, Mapa de Liquidaciones dinámico, proyección técnica 2:1, análisis cuantitativo IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
+  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas, EMA 50, BOS y CHoCH de giros internos, Mapa de Liquidaciones dinámico, proyección técnica 2:1, análisis cuantitativo IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <meta property="og:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
+  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, BOS/CHoCH, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
+  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, BOS/CHoCH, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
 
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
 
@@ -84,7 +84,7 @@
       max-width: 100%;
       margin: 0 !important;
       padding: 0 !important;
-      padding-bottom: 30px !important;
+      padding-bottom: 62px !important;
       background-color: var(--bg-body);
       color: var(--text-primary);
       font-family: 'Lexend', sans-serif;
@@ -112,7 +112,7 @@
       -webkit-touch-callout: none !important;
     }
 
-    input, textarea, select, button, .theme-switcher-btn {
+    input, textarea, select, button, .theme-switcher-btn, .struct-toggle-btn {
       user-select: text !important;
       -webkit-user-select: text !important;
       pointer-events: auto !important;
@@ -848,6 +848,43 @@
       color: #ef4444;
     }
 
+    .struct-tag {
+      font-family: 'Lexend', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 2px 7px;
+      background: rgba(0, 207, 180, 0.14);
+      color: var(--accent-cyan);
+      white-space: nowrap;
+    }
+
+    .struct-tag.bearish {
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--accent-gold);
+    }
+
+    .struct-toggle-btn {
+      background: rgba(0, 207, 180, 0.14);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-family: 'Lexend', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 7px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .struct-toggle-btn.off {
+      background: var(--bg-body);
+      border-color: var(--grid-line);
+      color: var(--text-muted);
+    }
+
     .chart-bottom-stats {
       width: 100%;
       display: grid;
@@ -1000,7 +1037,101 @@
       color: var(--text-muted);
     }
 
-    /* Cinta Inferior de Noticias en Tiempo Real */
+    /* =========================================================
+       CINTA DE MONEDAS / COTIZACIONES (ARRIBA DE NOTICIAS)
+       ========================================================= */
+    .quotes-ticker-bar {
+      position: fixed;
+      bottom: 30px;
+      left: 0;
+      right: 0;
+      height: 32px;
+      background: var(--bg-surface-alt);
+      border-top: 1px solid var(--grid-line);
+      z-index: 9410;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .quotes-badge {
+      background: var(--bg-title-bar);
+      color: var(--accent-cyan);
+      border-right: 1px solid var(--grid-line);
+      font-family: 'Lexend', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0 12px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .quotes-marquee-wrap {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .quotes-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      padding-left: 16px;
+      will-change: transform;
+      animation: quotesTickerScroll 52s linear infinite;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .quotes-ticker-bar:hover .quotes-ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes quotesTickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .quote-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+
+    .quote-chip .sym {
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: 0.4px;
+    }
+
+    .quote-chip .val {
+      font-weight: 800;
+      color: var(--accent-green);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quote-time-tag {
+      font-family: 'Lexend', sans-serif;
+      font-size: 10px;
+      color: var(--text-muted);
+      padding: 1.5px 7px;
+      background: var(--bg-body);
+      border: 1px solid var(--grid-line);
+    }
+
+    /* Cinta Inferior de Noticias en Tiempo Real (Velocidad más lenta: 95s) */
     .news-ticker-bar {
       position: fixed;
       bottom: 0;
@@ -1040,7 +1171,7 @@
     .news-marquee-track {
       display: inline-block;
       padding-left: 100%;
-      animation: marqueeScroll 45s linear infinite;
+      animation: marqueeScroll 95s linear infinite;
       font-family: 'Lexend', sans-serif;
       font-size: 12px;
       font-weight: 400;
@@ -1067,10 +1198,10 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Widgets Flotantes */
+    /* Widgets Flotantes (elevados sobre ambas cintas inferiores) */
     .fixed-floating-stack {
       position: fixed;
-      bottom: 42px;
+      bottom: 74px;
       right: 18px;
       z-index: 9999;
       display: flex;
@@ -1388,14 +1519,19 @@
 
         <!-- Barra del Gráfico -->
         <div class="sec-bar">
-          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio • Liquidaciones • Proyección 2:1</h2>
-          <div style="display:flex; align-items:center; gap:8px;">
+          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio • BOS / CHoCH • Liquidaciones • 2:1</h2>
+          <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+            <button type="button" class="struct-toggle-btn" id="toggleStructureBtn" aria-label="Mostrar u ocultar BOS y CHoCH">
+              <i class="fa-solid fa-eye" id="toggleStructureIcon"></i>
+              <span>BOS/CHoCH</span>
+            </button>
+            <span class="struct-tag" id="structureBadge">ESTRUCTURA: --</span>
             <span class="ema-tag" id="emaStatusBadge">EMA 50: --</span>
             <span class="sec-meta" id="chartSubtitle">BTCUSDT • 5M</span>
           </div>
         </div>
 
-        <!-- Gráfico Principal + Canvas Superpuesto de Liquidaciones -->
+        <!-- Gráfico Principal + Canvas Superpuesto de Liquidaciones y BOS/CHoCH -->
         <div class="chart-main-wrap">
           <div id="tvChart"></div>
           <canvas id="liqProfileCanvas"></canvas>
@@ -1541,6 +1677,23 @@
     </footer>
   </main>
 
+  <!-- Cinta de Cotizaciones / Monedas (Arriba de Noticias) -->
+  <div class="quotes-ticker-bar" aria-label="Cinta de cotizaciones">
+    <div class="quotes-badge"><i class="fa-solid fa-coins"></i> DIVISAS</div>
+    <div class="quotes-marquee-wrap" id="quotesMarqueeWrap">
+      <div class="quotes-ticker-track" id="quotesTickerTrack">
+        <span class="quote-chip"><span class="sym">CCL</span><span class="val" id="tapeCcl">—</span></span>
+        <span class="quote-chip"><span class="sym">MEP</span><span class="val" id="tapeMep">—</span></span>
+        <span class="quote-chip"><span class="sym">BLUE</span><span class="val" id="tapeBlue">—</span></span>
+        <span class="quote-chip"><span class="sym">OFICIAL</span><span class="val" id="tapeOficial">—</span></span>
+        <span class="quote-chip"><span class="sym">REAL (BRL/USD)</span><span class="val" id="tapeBrl">—</span></span>
+        <span class="quote-chip"><span class="sym">EURO (EUR/USD)</span><span class="val" id="tapeEur">—</span></span>
+        <span class="quote-chip"><span class="sym">YEN (JPY/USD)</span><span class="val" id="tapeJpy">—</span></span>
+        <span class="quote-time-tag" id="tapeUpdated">Actualizando...</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Cinta Inferior de Noticias en Tiempo Real -->
   <div class="news-ticker-bar">
     <div class="news-badge"><i class="fa-solid fa-satellite-dish"></i> ÚLTIMAS NOTICIAS</div>
@@ -1583,9 +1736,10 @@
 
   <script>
     // =========================================================
-    // CONFIGURACIÓN DE WORKER IA Y PROTECCIÓN
+    // CONFIGURACIÓN DE WORKERS Y PROTECCIÓN
     // =========================================================
     const WORKER_URL = "https://mazz-terminal-ai.jmartin-mazz.workers.dev";
+    const WORKER_QUOTES_URL = "https://mazz-cotizaciones-api.jmartin-mazz.workers.dev/";
     const AI_INTERVAL_MINS = 5;
 
     function escapeHtml(str) {
@@ -1638,6 +1792,70 @@
     });
 
     // =========================================================
+    // CINTA SUPERIOR DE COTIZACIONES (DÓLAR Y DIVISAS)
+    // =========================================================
+    (function cloneQuotesTickerTrack() {
+      const track = document.getElementById("quotesTickerTrack");
+      if (!track) return;
+      const clone = track.cloneNode(true);
+      clone.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+      track.parentElement.appendChild(clone);
+    })();
+
+    function fmtArs(num) {
+      if (typeof num !== "number" || Number.isNaN(num)) return "—";
+      return `$ ${num.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function fmtFx(num, decimals = 4) {
+      if (typeof num !== "number" || Number.isNaN(num)) return "—";
+      return num.toFixed(decimals);
+    }
+
+    async function cargarCotizacionesDesdeWorker() {
+      try {
+        const res = await fetch(WORKER_QUOTES_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        const cclVenta = data?.dolares?.ccl?.venta;
+        const mepVenta = data?.dolares?.mep?.venta;
+        const blueVenta = data?.dolares?.blue?.venta;
+        const oficialVenta = data?.dolares?.oficial?.venta;
+        const fx = data?.divisasVsUSD || {};
+
+        const cclVal = fmtArs(cclVenta);
+        const mepVal = fmtArs(mepVenta);
+        const blueVal = fmtArs(blueVenta);
+        const oficialVal = fmtArs(oficialVenta);
+        const brlVal = fmtFx(fx.BRL, 4);
+        const eurVal = fmtFx(fx.EUR, 4);
+        const jpyVal = fmtFx(fx.JPY, 2);
+
+        const tracks = document.querySelectorAll(".quotes-ticker-track");
+        tracks.forEach(track => {
+          const chips = track.querySelectorAll(".quote-chip .val");
+          if (chips[0]) chips[0].textContent = cclVal;
+          if (chips[1]) chips[1].textContent = mepVal;
+          if (chips[2]) chips[2].textContent = blueVal;
+          if (chips[3]) chips[3].textContent = oficialVal;
+          if (chips[4]) chips[4].textContent = brlVal;
+          if (chips[5]) chips[5].textContent = eurVal;
+          if (chips[6]) chips[6].textContent = jpyVal;
+
+          const timeTag = track.querySelector(".quote-time-tag");
+          if (timeTag && data?.updatedAtAR) {
+            timeTag.textContent = data.updatedAtAR;
+          }
+        });
+      } catch (e) {
+        document.querySelectorAll(".quote-time-tag").forEach(el => {
+          el.textContent = "Sin conexión";
+        });
+      }
+    }
+
+    // =========================================================
     // CALENDARIO REAL DE MERCADOS TRADICIONALES (FOREX / WALL ST)
     // =========================================================
     function isTraditionalMarketOpen(now = new Date()) {
@@ -1656,6 +1874,7 @@
     let audioEnabled = localStorage.getItem('mazz_terminal_audio') !== 'off';
     let lastWhaleSoundMs = 0;
     let lastWallSoundMs = 0;
+    let lastStructureSoundMs = 0;
     let lastAlertAskPrice = 0;
     let lastAlertBidPrice = 0;
     let lastRenderedAnalysis = '';
@@ -1740,6 +1959,34 @@
       lastWallSoundMs = now;
 
       playTone(932.33, 0, 0.24, 'sine', 0.06);
+    }
+
+    function triggerStructureBreakSound(type, direction) {
+      if (!audioEnabled) return;
+      const now = Date.now();
+      if (now - lastStructureSoundMs < 3500) return;
+      lastStructureSoundMs = now;
+
+      const isBull = direction === 'BULL';
+      if (type === 'CHoCH') {
+        if (isBull) {
+          playTone(523.25, 0, 0.11, 'triangle', 0.095);
+          playTone(659.25, 0.09, 0.11, 'triangle', 0.095);
+          playTone(1046.50, 0.18, 0.22, 'triangle', 0.10);
+        } else {
+          playTone(880.00, 0, 0.11, 'triangle', 0.095);
+          playTone(659.25, 0.09, 0.11, 'triangle', 0.095);
+          playTone(440.00, 0.18, 0.22, 'triangle', 0.10);
+        }
+      } else {
+        if (isBull) {
+          playTone(698.46, 0, 0.10, 'sine', 0.085);
+          playTone(932.33, 0.09, 0.15, 'sine', 0.085);
+        } else {
+          playTone(493.88, 0, 0.10, 'sine', 0.085);
+          playTone(369.99, 0.09, 0.15, 'sine', 0.085);
+        }
+      }
     }
 
     function triggerAnalysisUpdateSound() {
@@ -1830,7 +2077,7 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO + HEATMAP + LIQUIDACIONES + PROYECCIÓN 2:1
+    // MOTOR DE MERCADO + HEATMAP + LIQUIDACIONES + BOS/CHoCH + 2:1
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -1849,6 +2096,10 @@
     let currentSetup2to1 = null;
 
     let allCandles = [];
+    let structureBreaks = [];
+    let latestStructureEvent = null;
+    let lastAlertedStructureKey = '';
+    let showStructureOverlays = localStorage.getItem('mazz_terminal_structure') !== 'off';
     let nextFundingTimeMs = 0;
     let initialAiTimeout = null;
     let tfDebounceTimeout = null;
@@ -1856,6 +2107,28 @@
     let lastTrackedSupply = null;
     let lastTrackedDemand = null;
     let latestOpenInterestUsdNum = 0;
+
+    // Botón mostrar/ocultar BOS y CHoCH
+    const toggleStructureBtn = document.getElementById('toggleStructureBtn');
+    const toggleStructureIcon = document.getElementById('toggleStructureIcon');
+
+    function updateStructureToggleUI() {
+      if (showStructureOverlays) {
+        toggleStructureBtn.classList.remove('off');
+        toggleStructureIcon.className = 'fa-solid fa-eye';
+      } else {
+        toggleStructureBtn.classList.add('off');
+        toggleStructureIcon.className = 'fa-solid fa-eye-slash';
+      }
+    }
+    updateStructureToggleUI();
+
+    toggleStructureBtn.addEventListener('click', () => {
+      showStructureOverlays = !showStructureOverlays;
+      localStorage.setItem('mazz_terminal_structure', showStructureOverlays ? 'on' : 'off');
+      updateStructureToggleUI();
+      renderLiqProfile();
+    });
 
     // Heatmap Canvas con escalado HiDPI para nitidez Full HD
     const heatmapCanvas = document.getElementById('heatmapCanvas');
@@ -2001,7 +2274,129 @@
     });
 
     // =========================================================
-    // MAPA DE LIQUIDACIONES DINÁMICO (BARRAS LIMPIAS HiDPI)
+    // DETECCIÓN DE ESTRUCTURA SMC (GIROS INTERNOS PARA SCALPING)
+    // =========================================================
+    function getAdaptiveSwingLen(tf) {
+      if (tf === '1m' || tf === '5m') return 4;
+      return 5;
+    }
+
+    function detectMarketStructure(candles, swingLen = 4, allowAlert = false) {
+      structureBreaks = [];
+      latestStructureEvent = null;
+
+      if (!candles || candles.length < swingLen * 2 + 5) {
+        updateStructureBadge(null);
+        return;
+      }
+
+      const startIdx = Math.max(swingLen, candles.length - 220);
+      const endIdx = candles.length - 1;
+
+      let activeSwingHigh = null;
+      let activeSwingLow = null;
+      let trend = null; // 'BULL' | 'BEAR'
+
+      for (let i = startIdx; i <= endIdx; i++) {
+        const pIdx = i - swingLen;
+        if (pIdx >= swingLen) {
+          let isSwingHigh = true;
+          let isSwingLow = true;
+          const pHigh = candles[pIdx].high;
+          const pLow = candles[pIdx].low;
+
+          for (let j = pIdx - swingLen; j <= pIdx + swingLen; j++) {
+            if (j === pIdx) continue;
+            if (candles[j].high >= pHigh) isSwingHigh = false;
+            if (candles[j].low <= pLow) isSwingLow = false;
+          }
+
+          // Actualiza siempre al último pivote interno (Lower High / Higher Low)
+          // para capturar giros rápidos de scalping sin quedar atado al extremo macro
+          if (isSwingHigh) {
+            activeSwingHigh = {
+              price: pHigh,
+              time: candles[pIdx].time,
+              broken: false
+            };
+          }
+          if (isSwingLow) {
+            activeSwingLow = {
+              price: pLow,
+              time: candles[pIdx].time,
+              broken: false
+            };
+          }
+        }
+
+        const c = candles[i];
+
+        // Ruptura alcista sobre el último Swing High (interno o externo)
+        if (activeSwingHigh && !activeSwingHigh.broken && c.close > activeSwingHigh.price) {
+          activeSwingHigh.broken = true;
+          const type = trend === 'BEAR' ? 'CHoCH' : 'BOS';
+          trend = 'BULL';
+          structureBreaks.push({
+            type,
+            direction: 'BULL',
+            price: activeSwingHigh.price,
+            startTime: activeSwingHigh.time,
+            breakTime: c.time
+          });
+        }
+
+        // Ruptura bajista bajo el último Swing Low (interno o externo)
+        if (activeSwingLow && !activeSwingLow.broken && c.close < activeSwingLow.price) {
+          activeSwingLow.broken = true;
+          const type = trend === 'BULL' ? 'CHoCH' : 'BOS';
+          trend = 'BEAR';
+          structureBreaks.push({
+            type,
+            direction: 'BEAR',
+            price: activeSwingLow.price,
+            startTime: activeSwingLow.time,
+            breakTime: c.time
+          });
+        }
+      }
+
+      if (structureBreaks.length > 10) {
+        structureBreaks = structureBreaks.slice(-10);
+      }
+
+      latestStructureEvent = structureBreaks.length > 0
+        ? structureBreaks[structureBreaks.length - 1]
+        : null;
+
+      updateStructureBadge(latestStructureEvent);
+
+      if (latestStructureEvent) {
+        const eventKey = `${currentSymbol}_${currentTimeframe}_${latestStructureEvent.type}_${latestStructureEvent.direction}_${latestStructureEvent.breakTime}`;
+        if (!allowAlert) {
+          lastAlertedStructureKey = eventKey;
+        } else if (eventKey !== lastAlertedStructureKey) {
+          lastAlertedStructureKey = eventKey;
+          triggerStructureBreakSound(latestStructureEvent.type, latestStructureEvent.direction);
+        }
+      }
+    }
+
+    function updateStructureBadge(ev) {
+      const badge = document.getElementById('structureBadge');
+      if (!badge) return;
+      if (!ev) {
+        badge.textContent = 'ESTRUCTURA: RANGO';
+        badge.className = 'struct-tag';
+        return;
+      }
+      const decimals = ev.price < 10 ? 4 : 2;
+      const arrow = ev.direction === 'BULL' ? '▲' : '▼';
+      badge.textContent = `${ev.type} ${arrow} ${ev.price.toFixed(decimals)}`;
+      badge.className = ev.direction === 'BULL' ? 'struct-tag' : 'struct-tag bearish';
+    }
+
+    // =========================================================
+    // MAPA DE LIQUIDACIONES DINÁMICO + DIBUJO BOS / CHoCH HiDPI
     // =========================================================
     const liqCanvas = document.getElementById('liqProfileCanvas');
     const liqCtx = liqCanvas.getContext('2d');
@@ -2056,6 +2451,74 @@
       }));
     }
 
+    function renderStructureOverlays(rightEdge, h) {
+      if (!showStructureOverlays || !structureBreaks || structureBreaks.length === 0) return;
+
+      structureBreaks.forEach((sb, idx) => {
+        const y = candleSeries.priceToCoordinate(sb.price);
+        if (y === null || y < 16 || y > h - 30) return;
+
+        const x1Raw = chart.timeScale().timeToCoordinate(sb.startTime);
+        const x2Raw = chart.timeScale().timeToCoordinate(sb.breakTime);
+
+        if (x2Raw === null || x2Raw < 0) return;
+        const x1 = x1Raw !== null ? Math.max(6, x1Raw) : Math.max(6, x2Raw - 65);
+        const x2 = Math.min(rightEdge - 4, x2Raw);
+        if (x2 <= x1 + 6) return;
+
+        const isLatest = idx === structureBreaks.length - 1;
+        const isChoch = sb.type === 'CHoCH';
+        const isBull = sb.direction === 'BULL';
+
+        let strokeColor;
+        if (isChoch) {
+          strokeColor = isBull ? '#00cfb4' : '#facc15';
+        } else {
+          strokeColor = isBull ? '#10B981' : '#ef4444';
+        }
+
+        liqCtx.save();
+        liqCtx.globalAlpha = isLatest ? 0.95 : 0.6;
+        liqCtx.strokeStyle = strokeColor;
+        liqCtx.lineWidth = isLatest ? 1.6 : 1.1;
+
+        if (isChoch) {
+          liqCtx.setLineDash([4, 3]);
+        } else {
+          liqCtx.setLineDash([]);
+        }
+
+        liqCtx.beginPath();
+        liqCtx.moveTo(x1, y);
+        liqCtx.lineTo(x2, y);
+        liqCtx.stroke();
+        liqCtx.setLineDash([]);
+
+        const label = `${sb.type} ${isBull ? '▲' : '▼'}`;
+        liqCtx.font = '800 9.5px Montserrat, sans-serif';
+        const textW = liqCtx.measureText(label).width;
+        const midX = (x1 + x2) / 2;
+        const boxW = textW + 8;
+        const boxH = 14;
+        const boxX = Math.max(4, Math.min(rightEdge - boxW - 4, midX - boxW / 2));
+        const boxY = isBull ? y - boxH - 3 : y + 3;
+
+        liqCtx.fillStyle = 'rgba(6, 6, 8, 0.88)';
+        liqCtx.fillRect(boxX, boxY, boxW, boxH);
+
+        liqCtx.strokeStyle = strokeColor;
+        liqCtx.lineWidth = 0.9;
+        liqCtx.strokeRect(boxX, boxY, boxW, boxH);
+
+        liqCtx.fillStyle = strokeColor;
+        liqCtx.textAlign = 'center';
+        liqCtx.textBaseline = 'middle';
+        liqCtx.fillText(label, boxX + boxW / 2, boxY + boxH / 2 + 0.5);
+
+        liqCtx.restore();
+      });
+    }
+
     function renderLiqProfile() {
       if (!liqCanvas || !chartContainer) return;
       const rect = chartContainer.getBoundingClientRect();
@@ -2073,30 +2536,35 @@
       const h = rect.height;
       liqCtx.clearRect(0, 0, w, h);
 
-      if (!liqClusters.length || !allCandles.length) return;
+      if (!allCandles.length) return;
 
       const priceScaleW = chart.priceScale('right').width() || 72;
       const rightEdge = w - priceScaleW;
-      const maxBarW = Math.min(130, rightEdge * 0.18);
-      const currentPrice = allCandles[allCandles.length - 1].close;
 
-      const y0 = candleSeries.priceToCoordinate(liqClusters[0].price);
-      const y1 = candleSeries.priceToCoordinate(liqClusters[1].price);
-      const barH = (y0 !== null && y1 !== null) ? Math.max(4, Math.abs(y0 - y1) * 0.84) : 7;
+      if (liqClusters.length) {
+        const maxBarW = Math.min(130, rightEdge * 0.18);
+        const currentPrice = allCandles[allCandles.length - 1].close;
 
-      liqClusters.forEach(lvl => {
-        const y = candleSeries.priceToCoordinate(lvl.price);
-        if (y === null || y < 4 || y > h - 26) return;
+        const y0 = candleSeries.priceToCoordinate(liqClusters[0].price);
+        const y1 = candleSeries.priceToCoordinate(liqClusters[1].price);
+        const barH = (y0 !== null && y1 !== null) ? Math.max(4, Math.abs(y0 - y1) * 0.84) : 7;
 
-        const barW = lvl.norm * maxBarW;
-        const isShortZone = lvl.price >= currentPrice;
+        liqClusters.forEach(lvl => {
+          const y = candleSeries.priceToCoordinate(lvl.price);
+          if (y === null || y < 4 || y > h - 26) return;
 
-        liqCtx.fillStyle = isShortZone
-          ? `rgba(217, 119, 6, ${0.22 + lvl.norm * 0.34})`
-          : `rgba(180, 83, 9, ${0.22 + lvl.norm * 0.34})`;
+          const barW = lvl.norm * maxBarW;
+          const isShortZone = lvl.price >= currentPrice;
 
-        liqCtx.fillRect(rightEdge - barW, y - barH / 2, barW, barH);
-      });
+          liqCtx.fillStyle = isShortZone
+            ? `rgba(217, 119, 6, ${0.22 + lvl.norm * 0.34})`
+            : `rgba(180, 83, 9, ${0.22 + lvl.norm * 0.34})`;
+
+          liqCtx.fillRect(rightEdge - barW, y - barH / 2, barW, barH);
+        });
+      }
+
+      renderStructureOverlays(rightEdge, h);
     }
 
     chart.timeScale().subscribeVisibleLogicalRangeChange(() => {
@@ -2428,6 +2896,8 @@
           chart.timeScale().fitContent();
         }
 
+        detectMarketStructure(allCandles, getAdaptiveSwingLen(tf), false);
+
         const recent = allCandles.slice(-30);
         const sup = Math.min(...recent.map(c => c.low));
         const resLvl = Math.max(...recent.map(c => c.high));
@@ -2639,6 +3109,9 @@
         low24h: document.getElementById('statLow24h')?.textContent || '--',
         vol24h: document.getElementById('statVol24h')?.textContent || '--',
         ema50: document.getElementById('emaStatusBadge')?.textContent || '--',
+        structureEvent: latestStructureEvent
+          ? `${latestStructureEvent.type}_${latestStructureEvent.direction} @ ${latestStructureEvent.price.toFixed(decimals)}`
+          : 'RANGO_SIN_QUIEBRE',
         supplyZone: document.getElementById('aiSupplyZone')?.textContent || '--',
         demandZone: document.getElementById('aiDemandZone')?.textContent || '--',
         atr14,
@@ -2816,6 +3289,7 @@
             updateEma50Badge(bar.close, latestEmaPoint.value);
           }
 
+          detectMarketStructure(allCandles, getAdaptiveSwingLen(tf), true);
           buildLiquidationClusters();
           renderLiqProfile();
         }
@@ -3169,6 +3643,7 @@
       loadDerivativesData(currentSymbol);
       loadFearAndGreed();
       refreshMacroOnly(currentSymbol);
+      cargarCotizacionesDesdeWorker();
 
       if (initialAiTimeout) clearTimeout(initialAiTimeout);
       initialAiTimeout = setTimeout(() => {
@@ -3189,6 +3664,7 @@
     setInterval(() => {
       updateMultiTimeframeRSI(currentSymbol);
       refreshMacroOnly(currentSymbol);
+      cargarCotizacionesDesdeWorker();
     }, 60000);
     setInterval(updateMarketSessions, 30000);
     setInterval(loadFearAndGreed, 300000);
