@@ -1028,6 +1028,7 @@
             <span class="quote-chip"><span class="sym">REAL (BRL/USD)</span><span class="val" id="tapeBrl">—</span></span>
             <span class="quote-chip"><span class="sym">EURO (EUR/USD)</span><span class="val" id="tapeEur">—</span></span>
             <span class="quote-chip"><span class="sym">YEN (JPY/USD)</span><span class="val" id="tapeJpy">—</span></span>
+            <span class="quote-chip"><span class="sym">RIESGO PAÍS</span><span class="val" id="tapeRiesgoPais">—</span></span>
             <span class="quote-time-tag" id="tapeUpdated">Actualizando...</span>
         </div>
     </div>
@@ -1555,7 +1556,7 @@
             return num.toFixed(decimals);
         }
 
-        async function cargarCotizacionesDesdeWorker() {
+                async function cargarCotizacionesDesdeWorker() {
             try {
                 const res = await fetch(WORKER_QUOTES_URL);
                 if (!res.ok) return;
@@ -1566,6 +1567,7 @@
                 const blueVenta = data?.dolares?.blue?.venta;
                 const oficialVenta = data?.dolares?.oficial?.venta;
                 const fx = data?.divisasVsUSD || {};
+                const riesgoValor = data?.riesgoPais?.valor;
 
                 const cclVal = fmtArs(cclVenta);
                 const mepVal = fmtArs(mepVenta);
@@ -1574,6 +1576,9 @@
                 const brlVal = fmtFx(fx.BRL, 4);
                 const eurVal = fmtFx(fx.EUR, 4);
                 const jpyVal = fmtFx(fx.JPY, 2);
+                const riesgoVal = (typeof riesgoValor === "number" && !Number.isNaN(riesgoValor))
+                    ? `${Math.round(riesgoValor)} pb`
+                    : "—";
 
                 const tracks = document.querySelectorAll(".quotes-ticker-track");
                 tracks.forEach(track => {
@@ -1585,6 +1590,7 @@
                     if (chips[4]) chips[4].textContent = brlVal;
                     if (chips[5]) chips[5].textContent = eurVal;
                     if (chips[6]) chips[6].textContent = jpyVal;
+                    if (chips[7]) chips[7].textContent = riesgoVal;
 
                     const timeTag = track.querySelector(".quote-time-tag");
                     if (timeTag && data?.updatedAtAR) {
@@ -1597,6 +1603,7 @@
                 });
             }
         }
+
 
         function toggleFixedMenu(e) {
             if (e) e.stopPropagation();
