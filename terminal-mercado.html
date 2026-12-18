@@ -1941,20 +1941,25 @@
       osc.stop(now + duration + 0.02);
     }
 
-    function triggerWhaleFlowSound(isSell) {
+        function triggerWhaleFlowSound(isSell) {
       if (!audioEnabled) return;
       const now = Date.now();
       if (now - lastWhaleSoundMs < 3000) return;
       lastWhaleSoundMs = now;
 
       if (isSell) {
-        playTone(390, 0, 0.13, 'triangle', 0.09);
-        playTone(250, 0.11, 0.18, 'triangle', 0.09);
+        // Arpegio descendente (La menor: A4 -> E4 -> C4) para venta ballena
+        playTone(440.00, 0, 0.12, 'triangle', 0.085);
+        playTone(329.63, 0.08, 0.14, 'triangle', 0.09);
+        playTone(261.63, 0.16, 0.24, 'triangle', 0.10);
       } else {
-        playTone(540, 0, 0.12, 'sine', 0.085);
-        playTone(810, 0.10, 0.17, 'sine', 0.085);
+        // Arpegio ascendente (Do mayor: C5 -> E5 -> G5) para compra ballena
+        playTone(523.25, 0, 0.12, 'sine', 0.085);
+        playTone(659.25, 0.08, 0.14, 'sine', 0.09);
+        playTone(783.99, 0.16, 0.24, 'sine', 0.10);
       }
     }
+
 
     function triggerHeatmapWallSound() {
       if (!audioEnabled) return;
