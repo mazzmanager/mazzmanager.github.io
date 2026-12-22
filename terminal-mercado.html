@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terminal de Mercado Cripto en Vivo | Mazz Manager©</title>
-  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas, EMA 50, BOS y CHoCH de giros internos, Mapa de Liquidaciones dinámico, proyección técnica 2:1, análisis cuantitativo IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
+  <meta name="description" content="Monitor institucional en tiempo real con gráfico de velas, EMA 50, BOS y CHoCH de giros internos, Mapa de Liquidaciones dinámico, proyección técnica 2:1, Sniper Entry/Exit, análisis cuantitativo IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
   <meta name="author" content="Mazz Manager" />
   <meta name="robots" content="noindex, nofollow" />
 
@@ -14,12 +14,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mazzmanager.com.ar/terminal-mercado.html" />
   <meta property="og:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, BOS/CHoCH, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
+  <meta property="og:description" content="Gráfico en tiempo real con EMA 50, BOS/CHoCH, Mapa de Liquidaciones, proyección 2:1, Sniper Entry/Exit, Análisis IA cada 5 min, Heatmap de liquidez, Live Flow, Derivados y Correlación Macro." />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Terminal de Mercado Cripto en Vivo | Mazz Manager©" />
-  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, BOS/CHoCH, Mapa de Liquidaciones, proyección 2:1, Análisis IA cada 5 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
+  <meta name="twitter:description" content="Gráfico en tiempo real con EMA 50, BOS/CHoCH, Mapa de Liquidaciones, proyección 2:1, Sniper Entry/Exit, Análisis IA cada 5 min, Heatmap, Live Flow, Derivados y Correlación Macro." />
 
   <link rel="icon" type="image/png" href="logo-mazzmanager.png" />
 
@@ -471,6 +471,7 @@
       border-bottom: 1px solid var(--grid-line);
       border-left: 3px solid var(--brand-red);
       min-width: 0;
+      flex-wrap: wrap;
     }
 
     .sec-title {
@@ -810,6 +811,25 @@
       color: var(--accent-gold);
     }
 
+    /* Barra de switches de capas del gráfico */
+    .layers-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      background: var(--bg-surface-alt);
+      border-bottom: 1px solid var(--grid-line);
+      flex-wrap: wrap;
+    }
+
+    .layers-lbl {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-right: 4px;
+      letter-spacing: 0.4px;
+    }
+
     .chart-main-wrap {
       position: relative;
       width: 100%;
@@ -868,7 +888,7 @@
       border: 1px solid var(--accent-cyan);
       color: var(--accent-cyan);
       font-family: 'Lexend', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 500;
       padding: 2px 7px;
       text-transform: uppercase;
@@ -877,6 +897,7 @@
       align-items: center;
       gap: 4px;
       white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
     .struct-toggle-btn.off {
@@ -1520,18 +1541,28 @@
           </div>
         </div>
 
-        <!-- Barra del Gráfico -->
+        <!-- Barra Principal del Gráfico -->
         <div class="sec-bar">
-          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio • BOS / CHoCH • Liquidaciones • 2:1</h2>
+          <h2 class="sec-title"><i class="fa-solid fa-chart-candlestick"></i> Acción del Precio</h2>
           <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
-            <button type="button" class="struct-toggle-btn" id="toggleStructureBtn" aria-label="Mostrar u ocultar BOS y CHoCH">
-              <i class="fa-solid fa-eye" id="toggleStructureIcon"></i>
-              <span>BOS/CHoCH</span>
-            </button>
             <span class="struct-tag" id="structureBadge">ESTRUCTURA: --</span>
             <span class="ema-tag" id="emaStatusBadge">EMA 50: --</span>
             <span class="sec-meta" id="chartSubtitle">BTCUSDT • 5M</span>
           </div>
+        </div>
+
+        <!-- Barra Independiente de Capas (Switches ON/OFF) -->
+        <div class="layers-bar">
+          <span class="layers-lbl"><i class="fa-solid fa-sliders"></i> Capas:</span>
+          <button type="button" class="struct-toggle-btn" id="toggleStructureBtn">BOS/CHoCH</button>
+          <button type="button" class="struct-toggle-btn" id="toggleEma50Btn">EMA 50</button>
+          <button type="button" class="struct-toggle-btn" id="toggleZonesBtn">ZONAS</button>
+          <button type="button" class="struct-toggle-btn" id="toggleRRBtn">2:1</button>
+          <button type="button" class="struct-toggle-btn" id="toggleLiqBtn">LIQ</button>
+          <span style="color:var(--grid-line); margin:0 2px;">|</span>
+          <button type="button" class="struct-toggle-btn off" id="toggleSniperEmasBtn">S-EMAs (9/21)</button>
+          <button type="button" class="struct-toggle-btn off" id="toggleVwapBtn">VWAP</button>
+          <button type="button" class="struct-toggle-btn off" id="toggleSniperSignalsBtn">S-SEÑAL &amp; TP</button>
         </div>
 
         <!-- Gráfico Principal + Canvas Superpuesto de Liquidaciones y BOS/CHoCH -->
@@ -1941,7 +1972,7 @@
       osc.stop(now + duration + 0.02);
     }
 
-        function triggerWhaleFlowSound(isSell) {
+    function triggerWhaleFlowSound(isSell) {
       if (!audioEnabled) return;
       const now = Date.now();
       if (now - lastWhaleSoundMs < 3000) return;
@@ -1959,7 +1990,6 @@
         playTone(783.99, 0.16, 0.24, 'sine', 0.10);
       }
     }
-
 
     function triggerHeatmapWallSound() {
       if (!audioEnabled) return;
@@ -2086,7 +2116,33 @@
     });
 
     // =========================================================
-    // MOTOR DE MERCADO + HEATMAP + LIQUIDACIONES + BOS/CHoCH + 2:1
+    // ESTADO DE CAPAS (SWITCHES INDEPENDIENTES EN LOCALSTORAGE)
+    // =========================================================
+    const layerState = {
+      structure: localStorage.getItem('mazz_l_struct') !== 'off',
+      ema50: localStorage.getItem('mazz_l_ema50') !== 'off',
+      zones: localStorage.getItem('mazz_l_zones') !== 'off',
+      rr: localStorage.getItem('mazz_l_rr') !== 'off',
+      liq: localStorage.getItem('mazz_l_liq') !== 'off',
+      sniperEmas: localStorage.getItem('mazz_l_semas') === 'on',
+      vwap: localStorage.getItem('mazz_l_vwap') === 'on',
+      sniperSignals: localStorage.getItem('mazz_l_ssig') === 'on'
+    };
+
+    function bindLayerToggle(btnId, key, storageKey, onChange) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.classList.toggle('off', !layerState[key]);
+      btn.addEventListener('click', () => {
+        layerState[key] = !layerState[key];
+        localStorage.setItem(storageKey, layerState[key] ? 'on' : 'off');
+        btn.classList.toggle('off', !layerState[key]);
+        onChange();
+      });
+    }
+
+    // =========================================================
+    // MOTOR DE MERCADO + HEATMAP + LIQUIDACIONES + BOS/CHoCH + 2:1 + SNIPER
     // =========================================================
     let currentSymbol = 'BTCUSDT';
     let currentTimeframe = '5m';
@@ -2111,7 +2167,6 @@
     let structureBreaks = [];
     let latestStructureEvent = null;
     let lastAlertedStructureKey = '';
-    let showStructureOverlays = localStorage.getItem('mazz_terminal_structure') !== 'off';
     let nextFundingTimeMs = 0;
     let initialAiTimeout = null;
     let tfDebounceTimeout = null;
@@ -2120,28 +2175,6 @@
     let lastTrackedSupply = null;
     let lastTrackedDemand = null;
     let latestOpenInterestUsdNum = 0;
-
-    // Botón mostrar/ocultar BOS y CHoCH
-    const toggleStructureBtn = document.getElementById('toggleStructureBtn');
-    const toggleStructureIcon = document.getElementById('toggleStructureIcon');
-
-    function updateStructureToggleUI() {
-      if (showStructureOverlays) {
-        toggleStructureBtn.classList.remove('off');
-        toggleStructureIcon.className = 'fa-solid fa-eye';
-      } else {
-        toggleStructureBtn.classList.add('off');
-        toggleStructureIcon.className = 'fa-solid fa-eye-slash';
-      }
-    }
-    updateStructureToggleUI();
-
-    toggleStructureBtn.addEventListener('click', () => {
-      showStructureOverlays = !showStructureOverlays;
-      localStorage.setItem('mazz_terminal_structure', showStructureOverlays ? 'on' : 'off');
-      updateStructureToggleUI();
-      renderLiqProfile();
-    });
 
     // Heatmap Canvas con escalado HiDPI para nitidez Full HD
     const heatmapCanvas = document.getElementById('heatmapCanvas');
@@ -2246,7 +2279,7 @@
       }
     }
 
-    // Gráfico TradingView con margen derecho despejado para etiquetas y mapa de liquidaciones
+    // Gráfico TradingView
     const chartContainer = document.getElementById('tvChart');
     const chart = LightweightCharts.createChart(chartContainer, {
       width: Math.max(300, chartContainer.clientWidth),
@@ -2285,6 +2318,53 @@
       priceLineVisible: false,
       lastValueVisible: false
     });
+
+    // --- SERIES INDICADOR SNIPER ENTRY/EXIT ---
+    const ema9Series = chart.addLineSeries({
+      color: 'rgba(16, 185, 129, 0.85)',
+      lineWidth: 1,
+      priceLineVisible: false,
+      lastValueVisible: false
+    });
+
+    const ema21Series = chart.addLineSeries({
+      color: 'rgba(239, 68, 68, 0.85)',
+      lineWidth: 1,
+      priceLineVisible: false,
+      lastValueVisible: false
+    });
+
+    const vwapSeries = chart.addLineSeries({
+      lineWidth: 2,
+      priceLineVisible: false,
+      lastValueVisible: false
+    });
+
+    let sniperLines = [];
+
+    // Vincular todos los switches de capas
+    bindLayerToggle('toggleStructureBtn', 'structure', 'mazz_l_struct', () => renderLiqProfile());
+    bindLayerToggle('toggleLiqBtn', 'liq', 'mazz_l_liq', () => renderLiqProfile());
+    bindLayerToggle('toggleEma50Btn', 'ema50', 'mazz_l_ema50', () => {
+      if (layerState.ema50 && allCandles.length) {
+        ema50Series.setData(buildEMA50Points(allCandles, 50));
+      } else {
+        ema50Series.setData([]);
+      }
+    });
+    bindLayerToggle('toggleZonesBtn', 'zones', 'mazz_l_zones', () => {
+      if (currentDemandNumeric > 0 && currentSupplyNumeric > 0) {
+        drawZonesOnChart(currentDemandNumeric, currentSupplyNumeric);
+      }
+    });
+    bindLayerToggle('toggleRRBtn', 'rr', 'mazz_l_rr', () => {
+      if (currentDemandNumeric > 0 && currentSupplyNumeric > 0) {
+        computeAndDrawRiskReward2to1(currentDemandNumeric, currentSupplyNumeric);
+      }
+    });
+    bindLayerToggle('toggleSniperEmasBtn', 'sniperEmas', 'mazz_l_semas', () => updateSniperIndicator(allCandles));
+    bindLayerToggle('toggleVwapBtn', 'vwap', 'mazz_l_vwap', () => updateSniperIndicator(allCandles));
+    bindLayerToggle('toggleSniperSignalsBtn', 'sniperSignals', 'mazz_l_ssig', () => updateSniperIndicator(allCandles));
 
     // =========================================================
     // DETECCIÓN DE ESTRUCTURA SMC (GIROS INTERNOS PARA SCALPING)
@@ -2461,7 +2541,7 @@
     }
 
     function renderStructureOverlays(rightEdge, h) {
-      if (!showStructureOverlays || !structureBreaks || structureBreaks.length === 0) return;
+      if (!layerState.structure || !structureBreaks || structureBreaks.length === 0) return;
 
       structureBreaks.forEach((sb, idx) => {
         const y = candleSeries.priceToCoordinate(sb.price);
@@ -2550,7 +2630,7 @@
       const priceScaleW = chart.priceScale('right').width() || 72;
       const rightEdge = w - priceScaleW;
 
-      if (liqClusters.length) {
+      if (layerState.liq && liqClusters.length) {
         const maxBarW = Math.min(130, rightEdge * 0.18);
         const currentPrice = allCandles[allCandles.length - 1].close;
 
@@ -2628,6 +2708,129 @@
         });
       }
       return points;
+    }
+
+    function calcEMAArray(candles, period) {
+      if (!candles || candles.length < period) return [];
+      const k = 2 / (period + 1);
+      let ema = candles.slice(0, period).reduce((s, c) => s + c.close, 0) / period;
+      const out = [];
+      for (let i = period - 1; i < candles.length; i++) {
+        if (i > period - 1) ema = (candles[i].close - ema) * k + ema;
+        out.push({ time: candles[i].time, value: ema });
+      }
+      return out;
+    }
+
+    function clearSniperLines() {
+      sniperLines.forEach(l => candleSeries.removePriceLine(l));
+      sniperLines = [];
+    }
+
+    function updateSniperIndicator(candles, atrMult = 1.5) {
+      if (!candles || candles.length < 30) {
+        ema9Series.setData([]);
+        ema21Series.setData([]);
+        vwapSeries.setData([]);
+        candleSeries.setMarkers([]);
+        clearSniperLines();
+        return;
+      }
+
+      const e9Arr = calcEMAArray(candles, 9);
+      const e21Arr = calcEMAArray(candles, 21);
+
+      // 1. EMA 9 y EMA 21 (Switch independiente)
+      if (layerState.sniperEmas) {
+        ema9Series.setData(e9Arr);
+        ema21Series.setData(e21Arr);
+      } else {
+        ema9Series.setData([]);
+        ema21Series.setData([]);
+      }
+
+      // 2. VWAP intradía (Switch independiente)
+      if (layerState.vwap) {
+        let cumPV = 0, cumVol = 0, lastDay = -1;
+        const vwapData = candles.map(c => {
+          const day = Math.floor(c.time / 86400);
+          if (day !== lastDay) { cumPV = 0; cumVol = 0; lastDay = day; }
+          const hlc3 = (c.high + c.low + c.close) / 3;
+          const v = c.volume || 0;
+          cumPV += hlc3 * v;
+          cumVol += v;
+          const vwap = cumVol > 0 ? cumPV / cumVol : c.close;
+          return { time: c.time, value: vwap, color: c.close > vwap ? '#10B981' : '#ef4444' };
+        });
+        vwapSeries.setData(vwapData);
+      } else {
+        vwapSeries.setData([]);
+      }
+
+      // 3. Señales BUY/SELL y líneas ENTRY/SL/TP1..TP5 (Switch independiente)
+      clearSniperLines();
+      if (!layerState.sniperSignals) {
+        candleSeries.setMarkers([]);
+        return;
+      }
+
+      const e9Map = new Map(e9Arr.map(p => [p.time, p.value]));
+      const e21Map = new Map(e21Arr.map(p => [p.time, p.value]));
+      const markers = [];
+      let state = 0, entry = 0, sl = 0, tps = [0,0,0,0,0], hits = [false,false,false,false,false];
+
+      for (let i = 22; i < candles.length; i++) {
+        const c = candles[i], p = candles[i - 1];
+        const e9 = e9Map.get(c.time), pe9 = e9Map.get(p.time);
+        const e21 = e21Map.get(c.time), pe21 = e21Map.get(p.time);
+        if (e9 == null || pe9 == null || e21 == null || pe21 == null) continue;
+
+        const buyCond = pe9 <= pe21 && e9 > e21;
+        const sellCond = pe9 >= pe21 && e9 < e21;
+
+        if (buyCond && state <= 0) {
+          state = 1; entry = c.close;
+          const risk = (calculateATR(candles.slice(0, i + 1), 14) || c.close * 0.0025) * atrMult;
+          sl = entry - risk;
+          tps = [1,2,3,4,5].map(m => entry + risk * m);
+          hits = [false,false,false,false,false];
+          markers.push({ time: c.time, position: 'belowBar', color: '#10B981', shape: 'arrowUp', text: 'BUY' });
+        } else if (sellCond && state >= 0) {
+          state = -1; entry = c.close;
+          const risk = (calculateATR(candles.slice(0, i + 1), 14) || c.close * 0.0025) * atrMult;
+          sl = entry + risk;
+          tps = [1,2,3,4,5].map(m => entry - risk * m);
+          hits = [false,false,false,false,false];
+          markers.push({ time: c.time, position: 'aboveBar', color: '#ef4444', shape: 'arrowDown', text: 'SELL' });
+        }
+
+        if (state === 1) tps.forEach((tp, idx) => { if (c.high >= tp) hits[idx] = true; });
+        if (state === -1) tps.forEach((tp, idx) => { if (c.low <= tp) hits[idx] = true; });
+      }
+
+      candleSeries.setMarkers(markers.slice(-30));
+
+      if (state !== 0) {
+        const dec = entry < 10 ? 4 : 2;
+        sniperLines.push(candleSeries.createPriceLine({
+          price: entry, color: '#3b82f6', lineWidth: 2, lineStyle: 0,
+          axisLabelVisible: true, title: `ENTRY ${entry.toFixed(dec)}`
+        }));
+        sniperLines.push(candleSeries.createPriceLine({
+          price: sl, color: '#ef4444', lineWidth: 2, lineStyle: 0,
+          axisLabelVisible: true, title: `SL ${sl.toFixed(dec)}`
+        }));
+        tps.forEach((tp, idx) => {
+          sniperLines.push(candleSeries.createPriceLine({
+            price: tp,
+            color: hits[idx] ? '#40E0D0' : (idx >= 3 ? '#15803d' : '#10B981'),
+            lineWidth: idx === 4 ? 2 : 1,
+            lineStyle: idx >= 3 ? 0 : 2,
+            axisLabelVisible: true,
+            title: `TP${idx + 1} ${tp.toFixed(dec)}${hits[idx] ? ' 🔥' : ''}`
+          }));
+        });
+      }
     }
 
     // =========================================================
@@ -2713,7 +2916,6 @@
       const sup = parseFloat(support);
       const res = parseFloat(resistance);
 
-      // Banda muerta de 0.25 ATR alrededor de la EMA 50 para evitar latigazos en rango lateral
       const neutralBand = atr * 0.25;
       const isLongBias = lockedRRSetup
         ? (lockedRRSetup.side === 'LONG'
@@ -2793,6 +2995,8 @@
       if (rrTargetLine) candleSeries.removePriceLine(rrTargetLine);
       if (rrStopLine) candleSeries.removePriceLine(rrStopLine);
 
+      if (!layerState.rr) return shouldRecalculate;
+
       const distToStopPct = Math.abs(lockedRRSetup.invalidation1R - currentPrice) / currentPrice;
       const showStopAxisLabel = distToStopPct >= 0.0012;
 
@@ -2847,6 +3051,8 @@
       if (rrTargetLine) candleSeries.removePriceLine(rrTargetLine);
       if (rrStopLine) candleSeries.removePriceLine(rrStopLine);
 
+      if (!layerState.rr) return;
+
       const statusTag = serverSetup.statusTag || (serverSetup.compressed ? 'COMPRESIÓN' : serverSetup.side);
       const distToStopPct = currentPrice > 0
         ? Math.abs(serverSetup.invalidation1R - currentPrice) / currentPrice
@@ -2878,23 +3084,25 @@
       if (supplyLine) candleSeries.removePriceLine(supplyLine);
       if (demandLine) candleSeries.removePriceLine(demandLine);
 
-      supplyLine = candleSeries.createPriceLine({
-        price: currentSupplyNumeric,
-        color: '#DC2626',
-        lineWidth: 2,
-        lineStyle: LightweightCharts.LineStyle.Dashed,
-        axisLabelVisible: true,
-        title: 'SUPPLY'
-      });
+      if (layerState.zones) {
+        supplyLine = candleSeries.createPriceLine({
+          price: currentSupplyNumeric,
+          color: '#DC2626',
+          lineWidth: 2,
+          lineStyle: LightweightCharts.LineStyle.Dashed,
+          axisLabelVisible: true,
+          title: 'SUPPLY'
+        });
 
-      demandLine = candleSeries.createPriceLine({
-        price: currentDemandNumeric,
-        color: '#10B981',
-        lineWidth: 2,
-        lineStyle: LightweightCharts.LineStyle.Dashed,
-        axisLabelVisible: true,
-        title: 'DEMAND'
-      });
+        demandLine = candleSeries.createPriceLine({
+          price: currentDemandNumeric,
+          color: '#10B981',
+          lineWidth: 2,
+          lineStyle: LightweightCharts.LineStyle.Dashed,
+          axisLabelVisible: true,
+          title: 'DEMAND'
+        });
+      }
 
       computeAndDrawRiskReward2to1(currentDemandNumeric, currentSupplyNumeric);
       renderLiqProfile();
@@ -2925,7 +3133,11 @@
         candleSeries.setData(allCandles);
 
         const emaPoints = buildEMA50Points(allCandles, 50);
-        ema50Series.setData(emaPoints);
+        if (layerState.ema50) {
+          ema50Series.setData(emaPoints);
+        } else {
+          ema50Series.setData([]);
+        }
         if (emaPoints.length > 0) {
           const lastCandle = allCandles[allCandles.length - 1];
           const lastPoint = emaPoints[emaPoints.length - 1];
@@ -2950,6 +3162,7 @@
         document.getElementById('aiDemandZone').textContent = formatUSD(sup);
         drawZonesOnChart(sup, resLvl);
 
+        updateSniperIndicator(allCandles);
         buildLiquidationClusters();
         fitChartAndHeatmap();
       } catch (err) {
@@ -3331,11 +3544,12 @@
           const emaPoints = buildEMA50Points(allCandles, 50);
           if (emaPoints.length > 0) {
             const latestEmaPoint = emaPoints[emaPoints.length - 1];
-            ema50Series.update(latestEmaPoint);
+            if (layerState.ema50) {
+              ema50Series.update(latestEmaPoint);
+            }
             updateEma50Badge(bar.close, latestEmaPoint.value);
           }
 
-          // Re-evaluar el setup 2:1 en vivo; omitir refresco forzado de IA si está en rango lateral (COMPRESIÓN)
           if (currentDemandNumeric > 0 && currentSupplyNumeric > 0) {
             const setupFlipped = computeAndDrawRiskReward2to1(currentDemandNumeric, currentSupplyNumeric);
             const nowMs = Date.now();
@@ -3345,6 +3559,7 @@
             }
           }
 
+          updateSniperIndicator(allCandles);
           detectMarketStructure(allCandles, getAdaptiveSwingLen(tf), true);
           buildLiquidationClusters();
           renderLiqProfile();
